@@ -1,0 +1,1164 @@
+{
+ "titel": "Mein Schreibtisch",
+ "fa": "میزِ کارِ من",
+ "aufgaben": [
+  {
+   "id": "vermieter",
+   "icon": "📱",
+   "titel": "Nachricht vom Vermieter",
+   "fa": "پیامِ صاحب‌خونه",
+   "rahmen": "handy",
+   "min": 10,
+   "intro": "Dein Vermieter, Herr Karimi, schreibt dir. Antworte höflich – die Nachrichten sind umgangssprachlich (ugs.).",
+   "chatName": "آقای کریمی (صاحب‌خونه)",
+   "chatEmoji": "👨🏻‍🦳",
+   "teile": [
+    {
+     "typ": "chat",
+     "verlauf": [
+      {
+       "er": "سلام، وقتتون بخیر. کریمی هستم، صاحب‌خونه.",
+       "de": "Hallo, guten Tag. Hier ist Karimi, der Vermieter."
+      },
+      {
+       "er": "فردا ساعتِ ده لوله‌کش میاد واسه‌ی آبگرمکن. خونه هستید؟",
+       "de": "Morgen um zehn kommt der Klempner wegen des Boilers. Sind Sie zu Hause?"
+      },
+      {
+       "wahl": {
+        "frage": "Was antwortest du? Du arbeitest morgen bis 12 Uhr.",
+        "o": [
+         "نه.",
+         "سلام آقای کریمی، ممنون که خبر دادید. متأسفانه فردا تا ساعتِ دوازده سرِ کارم.",
+         "آبگرمکن خوبه، لازم نیست."
+        ],
+        "r": 1,
+        "de": [
+         "Nein.",
+         "Hallo Herr Karimi, danke für die Info. Leider bin ich morgen bis zwölf bei der Arbeit.",
+         "Der Boiler ist gut, nicht nötig."
+        ],
+        "fb": [
+         "Zu knapp – gegenüber dem Vermieter wirkt das unhöflich.",
+         "Höflich und klar – sehr gut!",
+         "Er hat nicht gefragt, ob es nötig ist – der Termin steht schon."
+        ],
+        "fa": true
+       }
+      },
+      {
+       "er": "آهان، باشه. پس ساعتِ چند خوبه؟",
+       "de": "Ah, okay. Um wie viel Uhr passt es dann?"
+      },
+      {
+       "wahl": {
+        "frage": "Was schlägst du vor?",
+        "o": [
+         "ساعتِ ده خوبه.",
+         "هر وقت شما بگید.",
+         "از ساعتِ یک به بعد خونه‌م. ساعتِ دو چطوره؟"
+        ],
+        "r": 2,
+        "de": [
+         "Zehn Uhr ist gut.",
+         "Wann immer Sie sagen.",
+         "Ab eins bin ich zu Hause. Wie wäre es um zwei?"
+        ],
+        "fb": [
+         "Da bist du doch bei der Arbeit!",
+         "Freundlich – aber du bist bis 12 weg. Ein konkreter Vorschlag hilft mehr.",
+         "Genau – ein konkreter Vorschlag!"
+        ],
+        "fa": true
+       }
+      },
+      {
+       "er": "باشه، ساعتِ دو بهش می‌گم. چیزِ دیگه‌ای هم هست؟",
+       "de": "Okay, ich sage ihm zwei Uhr. Gibt es noch etwas?"
+      },
+      {
+       "schreib": {
+        "auftrag": "Schreib Herrn Karimi (3–4 Sätze, ugs. erlaubt): Die Heizung im Schlafzimmer wird nicht warm. Frag, ob der Klempner sie auch anschauen kann. Bedank dich.",
+        "woerter": [
+         [
+          "شوفاژ",
+          "Heizkörper"
+         ],
+         [
+          "اتاق‌خواب",
+          "Schlafzimmer"
+         ],
+         [
+          "گرم نمی‌شه",
+          "wird nicht warm (ugs.)"
+         ],
+         [
+          "یه نگاه بندازه",
+          "einen Blick drauf werfen (ugs.)"
+         ]
+        ],
+        "anfaenge": [
+         "آره، راستش …",
+         "شوفاژِ اتاق‌خواب …",
+         "می‌شه لوله‌کش … هم …؟",
+         "خیلی ممنون، …"
+        ],
+        "check": [
+         "Einstieg (آره / راستش …)",
+         "Problem: Heizung im Schlafzimmer",
+         "Bitte: Kann der Klempner auch …?",
+         "Dank / Gruß"
+        ],
+        "muster": "آره، راستش شوفاژِ اتاق‌خواب گرم نمی‌شه. می‌شه لوله‌کش فردا یه نگاهی هم به اون بندازه؟ خیلی ممنون، روزتون بخیر!"
+       }
+      },
+      {
+       "er": "حتماً، بهش می‌گم. روزتون خوش! 🙏",
+       "de": "Klar, ich sage es ihm. Einen schönen Tag!"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "einkauf",
+   "icon": "🧾",
+   "titel": "Einkaufsliste für Freitag",
+   "fa": "لیستِ خرید",
+   "rahmen": "papier",
+   "min": 10,
+   "intro": "Am Freitag kommen sechs Gäste. Du machst Kuku Sabzi. Lies das Rezept, schau in den Kühlschrank – und kauf nur, was fehlt!",
+   "teile": [
+    {
+     "typ": "dokument",
+     "stil": "rezept",
+     "titel": "کوکو سبزی – برای شش نفر",
+     "zeilen": [
+      [
+       "سبزیِ کوکو: نیم کیلو",
+       "Kräuter für Kuku: ein halbes Kilo"
+      ],
+      [
+       "تخم‌مرغ: شش تا",
+       "Eier: sechs"
+      ],
+      [
+       "گردو: صد گرم",
+       "Walnüsse: 100 g"
+      ],
+      [
+       "زرشک: پنجاه گرم",
+       "Berberitzen: 50 g"
+      ],
+      [
+       "زردچوبه و نمک",
+       "Kurkuma und Salz"
+      ],
+      [
+       "روغن",
+       "Öl"
+      ],
+      [
+       "با نونِ سنگک و ماست سرو کنید.",
+       "Mit Sangak-Brot und Joghurt servieren."
+      ]
+     ]
+    },
+    {
+     "typ": "dokument",
+     "stil": "kuehlschrank",
+     "titel": "🧊 تو یخچال و کابینت",
+     "zeilen": [
+      [
+       "ده تا تخم‌مرغ",
+       "zehn Eier"
+      ],
+      [
+       "ماست",
+       "Joghurt"
+      ],
+      [
+       "روغن",
+       "Öl"
+      ],
+      [
+       "نمک و زردچوبه",
+       "Salz und Kurkuma"
+      ],
+      [
+       "کره و شیر",
+       "Butter und Milch"
+      ]
+     ]
+    },
+    {
+     "typ": "liste",
+     "frage": "Was musst du kaufen? Tippe alles an, was fehlt.",
+     "items": [
+      [
+       "🌿",
+       "سبزیِ کوکو",
+       "Kräuter",
+       true
+      ],
+      [
+       "🥚",
+       "تخم‌مرغ",
+       "Eier",
+       false
+      ],
+      [
+       "🌰",
+       "گردو",
+       "Walnüsse",
+       true
+      ],
+      [
+       "🍒",
+       "زرشک",
+       "Berberitzen",
+       true
+      ],
+      [
+       "🫓",
+       "نونِ سنگک",
+       "Sangak-Brot",
+       true
+      ],
+      [
+       "🥣",
+       "ماست",
+       "Joghurt",
+       false
+      ],
+      [
+       "🫒",
+       "روغن",
+       "Öl",
+       false
+      ],
+      [
+       "🧂",
+       "نمک",
+       "Salz",
+       false
+      ],
+      [
+       "🍌",
+       "موز",
+       "Bananen",
+       false
+      ],
+      [
+       "🥩",
+       "گوشتِ چرخ‌کرده",
+       "Hackfleisch",
+       false
+      ],
+      [
+       "🍚",
+       "برنج",
+       "Reis",
+       false
+      ],
+      [
+       "🧀",
+       "پنیر",
+       "Käse",
+       false
+      ],
+      [
+       "🥔",
+       "سیب‌زمینی",
+       "Kartoffeln",
+       false
+      ],
+      [
+       "🥛",
+       "شیر",
+       "Milch",
+       false
+      ]
+     ]
+    },
+    {
+     "typ": "chat",
+     "name": "🧑🏻‍🌾 فروشنده",
+     "laden": true,
+     "verlauf": [
+      {
+       "er": "بفرمایید، چی لازم دارید؟",
+       "de": "Bitte schön, was brauchen Sie?"
+      },
+      {
+       "wahl": {
+        "frage": "Du suchst Berberitzen.",
+        "o": [
+         "زرشک بده!",
+         "ببخشید، زرشک دارید؟",
+         "زرشک چنده؟ نمی‌خوام."
+        ],
+        "r": 1,
+        "de": [
+         "Gib Berberitzen!",
+         "Entschuldigung, haben Sie Berberitzen?",
+         "Was kosten Berberitzen? Ich will keine."
+        ],
+        "fb": [
+         "Das klingt wie ein Befehl – lieber höflich fragen.",
+         "Höflich – perfekt.",
+         "Du willst doch welche!"
+        ],
+        "fa": true
+       }
+      },
+      {
+       "er": "بله، داریم. چقدر می‌خواید؟",
+       "de": "Ja, haben wir. Wie viel möchten Sie?"
+      },
+      {
+       "wahl": {
+        "frage": "Wie viel steht im Rezept?",
+        "o": [
+         "پنج کیلو",
+         "صد گرم",
+         "پنجاه گرم"
+        ],
+        "r": 2,
+        "de": [
+         "fünf Kilo",
+         "100 Gramm",
+         "50 Gramm"
+        ],
+        "fb": [
+         "Das reicht für ein ganzes Dorf 😄",
+         "100 g sind die Walnüsse.",
+         "Richtig – 50 g!"
+        ],
+        "fa": true
+       }
+      },
+      {
+       "er": "بفرمایید. چیزِ دیگه‌ای؟",
+       "de": "Bitte schön. Noch etwas?"
+      },
+      {
+       "wahl": {
+        "frage": "Noch etwas?",
+        "o": [
+         "نه، ممنون. چقدر می‌شه؟",
+         "آره، تخم‌مرغ هم می‌خوام.",
+         "آره، موز."
+        ],
+        "r": 0,
+        "de": [
+         "Nein, danke. Was macht das?",
+         "Ja, ich will auch Eier.",
+         "Ja, Bananen."
+        ],
+        "fb": [
+         "Genau so.",
+         "Du hast zehn Eier im Kühlschrank!",
+         "Bananen stehen nicht auf deiner Liste."
+        ],
+        "fa": true
+       }
+      },
+      {
+       "er": "می‌شه چهل و پنج تومن. 🙂",
+       "de": "Das macht 45 Toman."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kalender",
+   "icon": "📅",
+   "titel": "Sprachnachrichten & Kalender",
+   "fa": "تقویم",
+   "rahmen": "kalender",
+   "min": 8,
+   "intro": "Heute ist Samstag (شنبه). Vier Sprachnachrichten warten auf dich. Hör sie an und trag jeden Termin in den Kalender ein.",
+   "teile": [
+    {
+     "typ": "kalender",
+     "tage": [
+      "شنبه",
+      "یکشنبه",
+      "دوشنبه",
+      "سه‌شنبه",
+      "چهارشنبه",
+      "پنجشنبه",
+      "جمعه"
+     ],
+     "tageDe": [
+      "Sa",
+      "So",
+      "Mo",
+      "Di",
+      "Mi",
+      "Do",
+      "Fr"
+     ],
+     "zeiten": [
+      "9:00",
+      "10:00",
+      "11:00",
+      "14:00",
+      "16:00",
+      "16:30",
+      "18:00",
+      "20:00",
+      "20:30"
+     ],
+     "nachrichten": [
+      {
+       "wer": "🦷 مطبِ دکتر صالحی",
+       "fa": "سلام، از مطبِ دکتر صالحی تماس می‌گیرم. نوبتِ شما برای دوشنبه ساعتِ چهار و نیمِ بعدازظهره. لطفاً ده دقیقه زودتر بیاید.",
+       "de": "Hallo, hier ist die Praxis Dr. Salehi. Ihr Termin ist am Montag um halb fünf nachmittags. Bitte kommen Sie zehn Minuten früher.",
+       "was": "Zahnarzt",
+       "tag": 2,
+       "zeit": "16:30"
+      },
+      {
+       "wer": "👩🏻 سارا",
+       "fa": "سلام عزیزم! پنجشنبه شب تولدِ نداست، یادت نره! ساعتِ هشت، خونه‌ی خودش.",
+       "de": "Hallo Liebes! Donnerstagabend ist Nedas Geburtstag, vergiss es nicht! Um acht, bei ihr zu Hause.",
+       "was": "Nedas Geburtstag",
+       "tag": 5,
+       "zeit": "20:00"
+      },
+      {
+       "wer": "🏫 آموزشگاهِ زبان",
+       "fa": "سلام، از آموزشگاهِ زبان تماس می‌گیرم. کلاسِ سه‌شنبه‌ی این هفته کنسله؛ به جاش چهارشنبه ساعتِ شیشِ عصر تشکیل می‌شه.",
+       "de": "Hallo, hier ist die Sprachschule. Der Kurs am Dienstag fällt diese Woche aus; stattdessen findet er am Mittwoch um 18 Uhr statt.",
+       "was": "Sprachkurs",
+       "tag": 4,
+       "zeit": "18:00"
+      },
+      {
+       "wer": "👨🏻‍💼 همکار – رضا",
+       "fa": "سلام، رضام. جلسه‌ی فردا صبح عقب افتاد؛ شد یکشنبه‌ی بعد… نه ببخشید، همین یکشنبه، ساعتِ یازده.",
+       "de": "Hallo, hier ist Reza. Das Meeting morgen früh ist verschoben … auf nächsten Sonntag … nein, sorry, diesen Sonntag, um elf.",
+       "was": "Meeting",
+       "tag": 1,
+       "zeit": "11:00"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rechnung",
+   "icon": "💡",
+   "titel": "Die Stromrechnung",
+   "fa": "قبضِ برق",
+   "rahmen": "papier",
+   "min": 6,
+   "intro": "Ein Umschlag mit der Stromrechnung. Lies sie genau – Achtung: Rial und Toman!",
+   "teile": [
+    {
+     "typ": "dokument",
+     "stil": "rechnung",
+     "titel": "قبضِ برق – آبان",
+     "zeilen": [
+      [
+       "شرکتِ توزیعِ نیروی برقِ تهرانِ بزرگ",
+       "Stromversorger Groß-Teheran"
+      ],
+      [
+       "مشترک: واحدِ ۸، طبقه‌ی سوم",
+       "Kunde: Wohnung 8, 3. Stock"
+      ],
+      [
+       "مصرفِ این دوره: ۲۱۰ کیلووات‌ساعت",
+       "Verbrauch dieser Periode: 210 kWh"
+      ],
+      [
+       "مصرفِ دوره‌ی قبل: ۱۸۰ کیلووات‌ساعت",
+       "Verbrauch der letzten Periode: 180 kWh"
+      ],
+      [
+       "مبلغِ قابلِ پرداخت: ۴۸۵٬۰۰۰ ریال",
+       "Zu zahlender Betrag: 485.000 Rial"
+      ],
+      [
+       "مهلتِ پرداخت: ۱۵ آذر",
+       "Zahlungsfrist: 15. Āzar"
+      ],
+      [
+       "پرداخت از طریقِ اپلیکیشن یا بانک",
+       "Bezahlung per App oder Bank"
+      ]
+     ]
+    },
+    {
+     "typ": "fragen",
+     "fragen": [
+      {
+       "frage": "Wie viel musst du bezahlen? (10 Rial = 1 Toman)",
+       "o": [
+        "۴۸۵٬۰۰۰ تومان",
+        "۴٬۸۵۰ تومان",
+        "۴۸٬۵۰۰ تومان"
+       ],
+       "r": 2,
+       "fa": true
+      },
+      {
+       "frage": "Bis wann musst du bezahlen?",
+       "o": [
+        "sofort",
+        "bis zum 15. Āzar",
+        "bis Ende Ābān"
+       ],
+       "r": 1
+      },
+      {
+       "frage": "Hast du mehr oder weniger Strom verbraucht als letztes Mal?",
+       "o": [
+        "mehr – 210 statt 180 kWh",
+        "weniger",
+        "genauso viel"
+       ],
+       "r": 0
+      },
+      {
+       "frage": "Wie kannst du bezahlen?",
+       "o": [
+        "nur bar im Büro",
+        "per Post",
+        "per App oder bei der Bank"
+       ],
+       "r": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "postits",
+   "icon": "🗒️",
+   "titel": "Post-it-Chaos",
+   "fa": "یادداشت‌ها",
+   "rahmen": "pinnwand",
+   "min": 7,
+   "intro": "Überall kleben Zettel! Sortiere: Was muss heute passieren, was hat Zeit – und was kann weg?",
+   "teile": [
+    {
+     "typ": "sortieren",
+     "kategorien": [
+      "🔥 امروز – heute",
+      "📆 بعداً – später",
+      "🗑️ انجام شد / بی‌خیال – erledigt / weg"
+     ],
+     "items": [
+      [
+       "امروز ساعتِ پنج بلیتِ قطارِ اصفهان بخرم!",
+       "Heute um fünf das Zugticket nach Isfahan kaufen!",
+       0
+      ],
+      [
+       "گل‌ها رو آب بدم – امروز!!",
+       "Die Blumen gießen – heute!!",
+       0
+      ],
+      [
+       "تولدِ مامان: ۲۰ آذر – کادو؟",
+       "Mamas Geburtstag: 20. Āzar – Geschenk?",
+       1
+      ],
+      [
+       "✅ قبضِ گاز رو دادم.",
+       "✅ Gasrechnung bezahlt.",
+       2
+      ],
+      [
+       "کتابخونه: کتاب‌ها رو تا ماهِ بعد پس بدم.",
+       "Bibliothek: Bücher bis nächsten Monat zurückgeben.",
+       1
+      ],
+      [
+       "شیر تموم شده – امشب بخرم.",
+       "Milch ist alle – heute Abend kaufen.",
+       0
+      ],
+      [
+       "نمایشگاهِ کتاب – پارسال بود!",
+       "Buchmesse – war letztes Jahr!",
+       2
+      ],
+      [
+       "به مهدی زنگ بزنم – فوری!",
+       "Mehdi anrufen – dringend!",
+       0
+      ],
+      [
+       "سفرِ نوروز رو برنامه‌ریزی کنیم.",
+       "Die Nouruz-Reise planen.",
+       1
+      ],
+      [
+       "✅ شارژِ گوشی رو خریدم.",
+       "✅ Handyguthaben gekauft.",
+       2
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "paket",
+   "icon": "📦",
+   "titel": "Zettel an der Tür",
+   "fa": "یادداشتِ همسایه",
+   "rahmen": "zettel",
+   "min": 8,
+   "intro": "Ein Zettel klebt an deiner Wohnungstür. Lies ihn – und antworte mit einem kleinen Dankeszettel.",
+   "teile": [
+    {
+     "typ": "dokument",
+     "stil": "zettel",
+     "zeilen": [
+      [
+       "سلام همسایه‌ی عزیز!",
+       "Hallo, liebe/r Nachbar/in!"
+      ],
+      [
+       "امروز صبح پستچی اومد، شما خونه نبودید.",
+       "Heute Morgen kam der Postbote, Sie waren nicht zu Hause."
+      ],
+      [
+       "بسته‌تون پیشِ منه – طبقه‌ی سوم، واحدِ هشت.",
+       "Ihr Paket ist bei mir – 3. Stock, Wohnung 8."
+      ],
+      [
+       "من بعد از ساعتِ شیشِ عصر خونه‌م.",
+       "Ich bin ab 18 Uhr zu Hause."
+      ],
+      [
+       "– مریم احمدی",
+       "– Maryam Ahmadi"
+      ]
+     ]
+    },
+    {
+     "typ": "fragen",
+     "fragen": [
+      {
+       "frage": "Wo ist dein Paket?",
+       "o": [
+        "bei der Post",
+        "beim Hausmeister",
+        "bei Frau Ahmadi"
+       ],
+       "r": 2
+      },
+      {
+       "frage": "In welchem Stock wohnt sie?",
+       "o": [
+        "im 3. Stock",
+        "im 8. Stock",
+        "im Erdgeschoss"
+       ],
+       "r": 0
+      },
+      {
+       "frage": "Wann kannst du das Paket holen?",
+       "o": [
+        "vormittags",
+        "ab 18 Uhr",
+        "bis 18 Uhr"
+       ],
+       "r": 1
+      }
+     ]
+    },
+    {
+     "typ": "schreib",
+     "auftrag": "Schreib Frau Ahmadi einen kurzen Zettel (ugs.): Bedank dich, sag, wann du vorbeikommst (nach 18 Uhr!), und biete ihr eine Kleinigkeit an.",
+     "woerter": [
+      [
+       "دستتون درد نکنه",
+       "vielen Dank (für die Mühe) (ugs.)"
+      ],
+      [
+       "میام دنبالش",
+       "ich komme es holen (ugs.)"
+      ],
+      [
+       "زحمت کشیدید",
+       "Sie haben sich Mühe gemacht"
+      ],
+      [
+       "یه کیکِ کوچیک",
+       "ein kleiner Kuchen (ugs.)"
+      ]
+     ],
+     "anfaenge": [
+      "سلام خانم احمدی، …",
+      "دستتون درد نکنه که …",
+      "ساعتِ … میام دنبالش.",
+      "یه … هم براتون …"
+     ],
+     "check": [
+      "Anrede",
+      "Dank",
+      "Uhrzeit (nach 18 Uhr)",
+      "kleine Aufmerksamkeit / Gruß"
+     ],
+     "muster": "سلام خانم احمدی، دستتون درد نکنه که بسته‌م رو گرفتید! ساعتِ هفت میام دنبالش. یه کیکِ کوچیک هم براتون پختم. 🙂"
+    }
+   ]
+  },
+  {
+   "id": "email",
+   "icon": "💻",
+   "titel": "E-Mail an die Sprachschule",
+   "fa": "ایمیل",
+   "rahmen": "mail",
+   "min": 10,
+   "intro": "Am Montag hast du um 16:30 den Zahnarzttermin – genau dann ist Kurs. Schreib der Sprachschule eine formelle E-Mail (Schriftsprache!).",
+   "teile": [
+    {
+     "typ": "fragen",
+     "fragen": [
+      {
+       "frage": "Welche Anrede passt in eine formelle E-Mail?",
+       "o": [
+        "سلام عزیزم!",
+        "چطوری؟",
+        "با سلام و احترام،"
+       ],
+       "r": 2,
+       "fa": true
+      },
+      {
+       "frage": "Welcher Satz ist Schriftsprache – nicht ugs.?",
+       "o": [
+        "نمی‌تونم بیام.",
+        "نمی‌توانم بیایم.",
+        "نمیام."
+       ],
+       "r": 1,
+       "fa": true
+      },
+      {
+       "frage": "Welcher Schluss passt?",
+       "o": [
+        "با تشکر و احترام،",
+        "قربونت برم!",
+        "فعلاً!"
+       ],
+       "r": 0,
+       "fa": true
+      }
+     ]
+    },
+    {
+     "typ": "schreib",
+     "mail": {
+      "an": "info@parsiran-language.ir",
+      "betreff": "عدمِ حضور در کلاسِ دوشنبه"
+     },
+     "auftrag": "Schreib die E-Mail (5–6 Sätze, Schriftsprache): Anrede · wer du bist und welcher Kurs · du kannst am Montag nicht kommen, weil du einen Arzttermin hast · Bitte um die Hausaufgaben · Dank & Gruß.",
+     "woerter": [
+      [
+       "اینجانب",
+       "ich (sehr formell)"
+      ],
+      [
+       "زبان‌آموزِ کلاسِ …",
+       "Teilnehmer/in des Kurses …"
+      ],
+      [
+       "نوبتِ دندان‌پزشکی",
+       "Zahnarzttermin"
+      ],
+      [
+       "تکالیف",
+       "Hausaufgaben"
+      ],
+      [
+       "پیشاپیش سپاسگزارم",
+       "vielen Dank im Voraus"
+      ]
+     ],
+     "anfaenge": [
+      "با سلام و احترام،",
+      "اینجانب … هستم، زبان‌آموزِ کلاسِ …",
+      "متأسفانه روزِ دوشنبه نمی‌توانم در کلاس شرکت کنم، زیرا …",
+      "لطفاً تکالیف را برایم … .",
+      "پیشاپیش از لطفِ شما سپاسگزارم.",
+      "با تشکر،"
+     ],
+     "check": [
+      "Formelle Anrede",
+      "Vorstellung + Kurs",
+      "Absage + Grund",
+      "Bitte um Hausaufgaben",
+      "Dank + Grußformel"
+     ],
+     "muster": "با سلام و احترام،\nاینجانب سارا مولر هستم، زبان‌آموزِ کلاسِ فارسیِ سطحِ دو. متأسفانه روزِ دوشنبه نمی‌توانم در کلاس شرکت کنم، زیرا ساعتِ چهار و نیم نوبتِ دندان‌پزشکی دارم. لطفاً تکالیفِ این جلسه را برایم ایمیل کنید. پیشاپیش از لطفِ شما سپاسگزارم.\nبا تشکر،\nسارا مولر"
+    }
+   ]
+  },
+  {
+   "id": "einladung",
+   "icon": "🎂",
+   "titel": "Eine Einladung",
+   "fa": "دعوت‌نامه",
+   "rahmen": "karte",
+   "min": 8,
+   "intro": "Neda hat dir eine Einladung geschickt. Lies sie und antworte ihr.",
+   "teile": [
+    {
+     "typ": "dokument",
+     "stil": "einladung",
+     "titel": "🎉 دعوتید!",
+     "zeilen": [
+      [
+       "تولدِ سی سالگیِ ندا",
+       "Nedas 30. Geburtstag"
+      ],
+      [
+       "پنجشنبه، ساعتِ هشتِ شب",
+       "Donnerstag, 20 Uhr"
+      ],
+      [
+       "خونه‌ی ندا – خیابونِ ولیعصر، کوچه‌ی بهار، پلاکِ ۱۲",
+       "Bei Neda – Valiasr-Straße, Bahar-Gasse, Nr. 12"
+      ],
+      [
+       "لطفاً تا سه‌شنبه خبر بدید.",
+       "Bitte bis Dienstag Bescheid geben."
+      ],
+      [
+       "بیاید با هم برقصیم! 💃🕺",
+       "Lasst uns zusammen tanzen!"
+      ]
+     ]
+    },
+    {
+     "typ": "fragen",
+     "fragen": [
+      {
+       "frage": "Bis wann sollst du Bescheid geben?",
+       "o": [
+        "bis Donnerstag",
+        "bis Dienstag",
+        "bis heute Abend"
+       ],
+       "r": 1
+      },
+      {
+       "frage": "Wie alt wird Neda?",
+       "o": [
+        "13",
+        "20",
+        "30"
+       ],
+       "r": 2
+      }
+     ]
+    },
+    {
+     "typ": "schreib",
+     "auftrag": "Antworte Neda (ugs.): Sag zu, gratuliere schon mal vorab und frag, ob du etwas mitbringen sollst.",
+     "woerter": [
+      [
+       "حتماً میام",
+       "ich komme auf jeden Fall (ugs.)"
+      ],
+      [
+       "پیشاپیش تولدت مبارک",
+       "schon mal alles Gute zum Geburtstag"
+      ],
+      [
+       "چیزی لازم داری بیارم؟",
+       "Brauchst du etwas, soll ich etwas mitbringen? (ugs.)"
+      ]
+     ],
+     "anfaenge": [
+      "سلام ندا جون! …",
+      "ممنون که دعوتم کردی!",
+      "حتماً میام.",
+      "چیزی لازم داری بیارم؟",
+      "تا پنجشنبه! 😘"
+     ],
+     "check": [
+      "Begrüßung",
+      "Dank + Zusage",
+      "Glückwunsch",
+      "Frage: etwas mitbringen?"
+     ],
+     "muster": "سلام ندا جون! ممنون که دعوتم کردی. حتماً میام! پیشاپیش تولدت مبارک 🎂 چیزی لازم داری بیارم؟ تا پنجشنبه! 😘"
+    }
+   ]
+  },
+  {
+   "id": "anrufe",
+   "icon": "📞",
+   "titel": "Der Anrufbeantworter",
+   "fa": "پیام‌گیر",
+   "rahmen": "handy",
+   "min": 6,
+   "intro": "Drei Nachrichten auf dem Anrufbeantworter. Was musst du jeweils tun?",
+   "teile": [
+    {
+     "typ": "zuordnen",
+     "aktionen": [
+      "Die neue Bankkarte abholen",
+      "Die Essensdose zurückbringen",
+      "Das Auto aus der Werkstatt holen",
+      "Beim Arzt zurückrufen"
+     ],
+     "items": [
+      {
+       "wer": "🏦 بانک",
+       "fa": "سلام، از بانک تماس می‌گیرم. کارتِ جدیدتون آماده‌ست؛ لطفاً با کارتِ شناسایی به شعبه مراجعه کنید.",
+       "de": "Hallo, hier ist die Bank. Ihre neue Karte ist fertig; bitte kommen Sie mit Ausweis in die Filiale.",
+       "r": 0
+      },
+      {
+       "wer": "👦🏻 علی",
+       "fa": "سلام، علی‌ام. ظرفِ غذای مامانم هنوز پیشِ توئه؟ هر وقت تونستی بیارش، عجله‌ای نیست.",
+       "de": "Hallo, ich bin's, Ali. Ist die Essensdose meiner Mama noch bei dir? Bring sie mit, wann immer du kannst, keine Eile.",
+       "r": 1
+      },
+      {
+       "wer": "🔧 تعمیرگاه",
+       "fa": "سلام، از تعمیرگاه تماس می‌گیرم. ماشینتون آماده‌ست؛ تا ساعتِ هفت باز هستیم.",
+       "de": "Hallo, hier ist die Werkstatt. Ihr Auto ist fertig; wir haben bis sieben Uhr geöffnet.",
+       "r": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "schluessel",
+   "icon": "🔑",
+   "titel": "Der Schlüssel für die Nachbarin",
+   "fa": "کلید",
+   "rahmen": "handy",
+   "min": 6,
+   "intro": "Du fährst eine Woche nach Isfahan. Frau Ahmadi soll deine Blumen gießen. Bring das Gespräch in die richtige Reihenfolge.",
+   "teile": [
+    {
+     "typ": "ordnen",
+     "zeilen": [
+      [
+       "تو",
+       "سلام خانم احمدی! ببخشید، یه خواهشی داشتم.",
+       "Hallo Frau Ahmadi! Entschuldigung, ich hätte eine Bitte."
+      ],
+      [
+       "احمدی",
+       "سلام! بفرمایید، چی شده؟",
+       "Hallo! Bitte, was ist los?"
+      ],
+      [
+       "تو",
+       "من از جمعه یه هفته می‌رم اصفهان. می‌شه به گل‌هام آب بدید؟",
+       "Ich fahre ab Freitag eine Woche nach Isfahan. Könnten Sie meine Blumen gießen?"
+      ],
+      [
+       "احمدی",
+       "آره، حتماً! کلید رو کی بهم می‌دید؟",
+       "Ja, natürlich! Wann geben Sie mir den Schlüssel?"
+      ],
+      [
+       "تو",
+       "پنجشنبه صبح براتون میارمش.",
+       "Ich bringe ihn Ihnen Donnerstagmorgen."
+      ],
+      [
+       "احمدی",
+       "باشه، پس پنجشنبه می‌بینمتون. سفر خوش بگذره!",
+       "Gut, dann sehen wir uns Donnerstag. Gute Reise!"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tee",
+   "icon": "☕",
+   "titel": "Teepause: Sprichwörter",
+   "fa": "چای و ضرب‌المثل",
+   "rahmen": "karte",
+   "min": 5,
+   "intro": "Kurze Pause! Drei persische Sprichwörter rund um Zeit. Was bedeuten sie?",
+   "teile": [
+    {
+     "typ": "fragen",
+     "fragen": [
+      {
+       "frage": "<span class='fa'>کارِ امروز را به فردا مینداز.</span>",
+       "o": [
+        "Morgen, morgen, nur nicht heute.",
+        "Was du heute kannst besorgen, das verschiebe nicht auf morgen.",
+        "Morgenstund hat Gold im Mund."
+       ],
+       "r": 1
+      },
+      {
+       "frage": "<span class='fa'>دیر رسیدن بهتر از هرگز نرسیدن است.</span>",
+       "o": [
+        "Besser spät als nie.",
+        "Wer zu spät kommt, den bestraft das Leben.",
+        "Zeit ist Geld."
+       ],
+       "r": 0
+      },
+      {
+       "frage": "<span class='fa'>قطره قطره جمع گردد، وانگهی دریا شود.</span>",
+       "o": [
+        "Stille Wasser sind tief.",
+        "Ein Unglück kommt selten allein.",
+        "Kleinvieh macht auch Mist – viele Tropfen werden zum Meer."
+       ],
+       "r": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tagebuch",
+   "icon": "📓",
+   "titel": "Mein Tagebuch",
+   "fa": "دفترِ خاطرات",
+   "rahmen": "papier",
+   "min": 8,
+   "zuletzt": true,
+   "intro": "Der Schreibtisch ist fast leer! Schreib zum Schluss in dein Tagebuch, was du heute alles erledigt hast.",
+   "teile": [
+    {
+     "typ": "schreib",
+     "auftrag": "Schreib 5–6 Sätze in der Vergangenheit: Was hast du heute gemacht? (Vermieter, Einkauf, Termine, Nachbarin, Einladung …)",
+     "woerter": [
+      [
+       "اول … بعد …",
+       "zuerst … dann …"
+      ],
+      [
+       "آخرِ سر",
+       "zum Schluss"
+      ],
+      [
+       "قرار گذاشتم",
+       "ich habe verabredet"
+      ],
+      [
+       "جواب دادم",
+       "ich habe geantwortet"
+      ]
+     ],
+     "anfaenge": [
+      "امروز صبح …",
+      "اول به آقای کریمی …",
+      "بعد لیستِ خرید …",
+      "برای دوشنبه …",
+      "آخرِ سر …",
+      "الان میزم تمیزه! 😌"
+     ],
+     "check": [
+      "mindestens 5 Sätze",
+      "Vergangenheit",
+      "zuerst / dann / zum Schluss"
+     ],
+     "muster": "امروز صبح اول به آقای کریمی جواب دادم و برای ساعتِ دو با لوله‌کش قرار گذاشتم. بعد لیستِ خرید رو نوشتم و زرشک خریدم. همه‌ی قرارها رو تو تقویم نوشتم. به سارا هم گفتم که پنجشنبه به تولدِ ندا می‌رم. آخرِ سر برای خانم احمدی یه یادداشت نوشتم. الان میزم تمیزه! 😌"
+    }
+   ]
+  }
+ ],
+ "redewendungen": [
+  {
+   "fa": "دستت درد نکنه!",
+   "tr": "dastet dard nakone!",
+   "de": "„Deine Hand soll nicht schmerzen!“ – Danke für deine Mühe!",
+   "bsp": "یه چای برات آوردم. – دستت درد نکنه!"
+  },
+  {
+   "fa": "سرم شلوغه.",
+   "tr": "saram schelūghe.",
+   "de": "„Mein Kopf ist voll.“ – Ich habe viel zu tun.",
+   "bsp": "این هفته خیلی سرم شلوغه، نمی‌تونم بیام."
+  },
+  {
+   "fa": "از این گوش می‌گیره، از اون گوش در می‌کنه.",
+   "tr": "az īn gūsch mīgīre, az ūn gūsch dar mīkone.",
+   "de": "Zum einen Ohr rein, zum anderen raus.",
+   "bsp": "هر چی بهش می‌گم، از این گوش می‌گیره، از اون گوش در می‌کنه!"
+  },
+  {
+   "fa": "کار از کار گذشته.",
+   "tr": "kār az kār gozaschte.",
+   "de": "Es ist schon zu spät – da ist nichts mehr zu machen.",
+   "bsp": "قطار رفت؛ دیگه کار از کار گذشته."
+  },
+  {
+   "fa": "یه دست صدا نداره.",
+   "tr": "ye dast sedā nadāre.",
+   "de": "„Eine Hand macht kein Geräusch.“ – Allein schafft man es nicht.",
+   "bsp": "بیاید با هم کار کنیم؛ یه دست صدا نداره!"
+  },
+  {
+   "fa": "ماهی رو هر وقت از آب بگیری تازه‌ست.",
+   "tr": "māhī ro har waght az āb begīrī tāzast.",
+   "de": "„Den Fisch kannst du immer frisch fangen.“ – Es ist nie zu spät.",
+   "bsp": "پنجاه سالگی فارسی یاد گرفتی؟ آفرین! ماهی رو هر وقت از آب بگیری تازه‌ست."
+  },
+  {
+   "fa": "جوجه رو آخرِ پاییز می‌شمرن.",
+   "tr": "dschūdsche ro āchar-e pāyīz mīschomoran.",
+   "de": "„Die Küken zählt man am Ende des Herbstes.“ – Man soll den Tag nicht vor dem Abend loben.",
+   "bsp": "هنوز امتحان تموم نشده؛ جوجه رو آخرِ پاییز می‌شمرن!"
+  },
+  {
+   "fa": "کار از محکم‌کاری عیب نمی‌کنه.",
+   "tr": "kār az mohkamkārī ʿeyb nemīkone.",
+   "de": "Doppelt genäht hält besser.",
+   "bsp": "در رو دو بار قفل کردم – کار از محکم‌کاری عیب نمی‌کنه."
+  },
+  {
+   "fa": "دمت گرم!",
+   "tr": "damet garm!",
+   "de": "„Dein Atem sei warm!“ – Super, danke! (ugs.)",
+   "bsp": "برام بلیت خریدی؟ دمت گرم!"
+  },
+  {
+   "fa": "چشمت روزِ بد نبینه!",
+   "tr": "tscheschmet rūz-e bad nabīne!",
+   "de": "„Deine Augen sollen keinen schlechten Tag sehen!“ – Das wünsche ich dir nicht! (bei einem Unglück)",
+   "bsp": "ماشینم تو راه خراب شد – چشمت روزِ بد نبینه!"
+  },
+  {
+   "fa": "سنگِ مفت، گنجشکِ مفت.",
+   "tr": "sang-e moft, gondschischk-e moft.",
+   "de": "„Der Stein ist gratis, der Spatz ist gratis.“ – Probieren kostet nichts.",
+   "bsp": "بهش زنگ بزن و بپرس؛ سنگِ مفت، گنجشکِ مفت!"
+  },
+  {
+   "fa": "آب از آب تکون نخورد.",
+   "tr": "āb az āb tekūn nachord.",
+   "de": "„Das Wasser bewegte sich nicht.“ – Nichts hat sich verändert / niemand hat reagiert.",
+   "bsp": "کلی شکایت کردیم، ولی آب از آب تکون نخورد."
+  },
+  {
+   "fa": "هر گُلی یه بویی داره.",
+   "tr": "har golī ye būyī dāre.",
+   "de": "„Jede Blume hat ihren eigenen Duft.“ – Jeder Mensch ist anders.",
+   "bsp": "خواهرم آرومه، برادرم شلوغ – هر گُلی یه بویی داره."
+  },
+  {
+   "fa": "دیر و زود داره، سوخت و سوز نداره.",
+   "tr": "dīr o zūd dāre, sūcht o sūz nadāre.",
+   "de": "„Es kommt früher oder später, aber es verbrennt nicht.“ – Es kommt sicher, nur wann ist offen.",
+   "bsp": "جوابِ نامه هنوز نیومده؟ نگران نباش، دیر و زود داره، سوخت و سوز نداره."
+  }
+ ]
+}

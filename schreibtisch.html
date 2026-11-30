@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="de" translate="no" class="notranslate">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Mein Schreibtisch · Farsi-Lernpfad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=Vazirmatn:wght@400;600;800&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+<style>
+  .wrap{max-width:980px}
+  .fa{font-family:var(--fa)}
+  /* ---------- Schreibtisch ---------- */
+  .sd-kopf{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:14px 0 8px}
+  .sd-kopf h2{margin:0;font-size:1.35rem}
+  .sd-kopf .fa{color:var(--tinte2);font-size:1.05rem}
+  .sd-fort{flex:1 1 220px;max-width:360px}
+  .sd-balken{height:10px;border-radius:99px;background:#e9e3d8;overflow:hidden}
+  .sd-balken i{display:block;height:100%;background:linear-gradient(90deg,var(--tuerkis),var(--gruen));border-radius:99px;transition:width .6s}
+  .sd-info{font-size:.85rem;color:var(--tinte2);margin-top:3px;display:flex;justify-content:space-between;gap:8px}
+  .ablage{display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:#fff;border:1px dashed #cdbfa9;border-radius:14px;padding:6px 10px;min-height:46px;margin-bottom:10px}
+  .ablage .t{font-size:.8rem;font-weight:800;color:var(--tinte2);margin-right:4px}
+  .ablage button{border:0;background:var(--gruen-hell);border-radius:10px;padding:4px 7px;font-size:1.25rem;cursor:pointer;position:relative}
+  .ablage button .neu{position:absolute;top:-5px;right:-5px;background:var(--granat);color:#fff;border-radius:99px;font-size:.6rem;padding:1px 5px;font-weight:800}
+  .tisch{position:relative;border-radius:22px;padding:22px 14px 26px;min-height:520px;overflow:hidden;
+    background:
+      radial-gradient(ellipse at 20% 0%,rgba(255,240,210,.55),transparent 55%),
+      repeating-linear-gradient(92deg,rgba(120,80,40,.05) 0 2px,transparent 2px 9px),
+      repeating-linear-gradient(88deg,rgba(90,55,25,.04) 0 1px,transparent 1px 23px),
+      linear-gradient(160deg,#d8b78f,#c9a275 60%,#bd9566);
+    box-shadow:inset 0 2px 0 rgba(255,255,255,.35),inset 0 -8px 24px rgba(80,45,15,.18),0 10px 28px rgba(60,40,20,.18)}
+  .deko{position:absolute;pointer-events:none;user-select:none;filter:drop-shadow(0 6px 6px rgba(60,35,10,.25))}
+  .objekte{position:relative;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:20px 16px;z-index:1}
+  .obj{position:relative;border:0;cursor:pointer;font:inherit;color:inherit;background:#fffdf8;border-radius:14px;padding:16px 10px 12px;text-align:center;
+    transform:rotate(var(--r,0deg)) translateY(var(--y,0px));box-shadow:0 2px 0 #eee3cf,0 10px 18px rgba(70,40,10,.22);transition:transform .25s,box-shadow .25s}
+  .obj:hover,.obj:focus-visible{transform:rotate(0deg) translateY(-6px) scale(1.04);box-shadow:0 2px 0 #eee3cf,0 18px 26px rgba(70,40,10,.28);outline:none}
+  .obj .e{font-size:2.9rem;line-height:1;display:block;margin-bottom:8px;filter:drop-shadow(0 3px 3px rgba(0,0,0,.15))}
+  .obj .n{font-weight:800;font-size:.95rem;display:block}
+  .obj .f{font-family:var(--fa);color:var(--tinte2);font-size:.95rem;display:block;margin-top:2px}
+  .obj .m{position:absolute;top:-9px;right:10px;background:var(--safran);color:#fff;font-size:.7rem;font-weight:800;border-radius:99px;padding:2px 7px}
+  .obj.r-zettel{background:#fff6b8}.obj.r-karte{background:#ffe9ef}.obj.r-mail{background:#eef6ff}.obj.r-handy{background:#eef3f1}.obj.r-pinnwand{background:#fdf0e0}
+  .obj.r-zettel::before,.obj.r-karte::before{content:"";position:absolute;top:-8px;left:50%;width:54px;height:16px;margin-left:-27px;background:rgba(255,255,255,.65);transform:rotate(-3deg);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+  .obj.zu{opacity:.55;filter:grayscale(.6);cursor:not-allowed}
+  .obj.fliegt{transition:transform .7s cubic-bezier(.5,-0.3,.7,1),opacity .7s;transform:translate(var(--dx),var(--dy)) scale(.15) rotate(40deg);opacity:0}
+  .leer{text-align:center;color:#5b3d1e;padding:60px 10px}
+  .leer .e{font-size:4rem}
+  .leer h2{font-family:var(--fa);font-size:2rem;margin:10px 0 4px}
+  /* ---------- Sheet ---------- */
+  #sheet{position:fixed;inset:0;z-index:60;background:rgba(40,30,20,.45);display:none;align-items:flex-end;justify-content:center;backdrop-filter:blur(2px)}
+  #sheet.an{display:flex}
+  .blatt{background:var(--papier,#f7f4ee);width:100%;max-width:760px;max-height:94vh;overflow:auto;border-radius:22px 22px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.25);animation:hoch .28s ease-out}
+  @media (min-width:800px){#sheet{align-items:center}.blatt{border-radius:22px;max-height:90vh}}
+  @keyframes hoch{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+  .blatt-kopf{position:sticky;top:0;z-index:2;background:var(--papier,#f7f4ee);display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--linie)}
+  .blatt-kopf .e{font-size:2rem}
+  .blatt-kopf h3{margin:0;font-size:1.15rem}
+  .blatt-kopf .x{margin-left:auto;border:0;background:#fff;border-radius:99px;width:38px;height:38px;font-size:1.1rem;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+  .blatt-inhalt{padding:14px 16px 30px}
+  .intro{background:var(--safran-hell);border-radius:12px;padding:10px 12px;margin-bottom:12px}
+  .teil{margin:14px 0}
+  .knopf-reihe{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .klein-h{font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--tinte2);font-weight:800;margin:12px 0 6px}
+  .say{border:0;background:var(--lapis-hell);border-radius:99px;width:30px;height:30px;cursor:pointer;flex:none;font-size:.85rem}
+  /* Dokumente */
+  .doc{position:relative;background:#fff;border-radius:6px;padding:18px 18px 14px;box-shadow:0 1px 0 #e6e0d4,0 8px 22px rgba(60,40,20,.14)}
+  .doc .z{display:flex;gap:8px;align-items:center;justify-content:flex-end;margin:5px 0}
+  .doc .z .t{font-family:var(--fa);direction:rtl;font-size:1.2rem;line-height:1.8;text-align:right}
+  .doc .de{font-size:.82rem;color:var(--tinte2);text-align:right;margin:-4px 38px 4px 0;display:none}
+  .doc.zeige-de .de{display:block}
+  .doc h4{font-family:var(--fa);direction:rtl;text-align:center;font-size:1.35rem;margin:0 0 8px}
+  .doc.rezept{background:#fffaf0;border:1px solid #f0e2c4;background-image:repeating-linear-gradient(#fffaf0 0 33px,#f1e6cf 33px 34px)}
+  .doc.kuehlschrank{background:linear-gradient(#eef7fb,#e3f0f6);border:2px solid #cfe2ec;border-radius:16px}
+  .doc.rechnung{border-top:8px solid #2f6f9a;font-variant-numeric:tabular-nums}
+  .doc.rechnung::after{content:"قبض";position:absolute;left:14px;top:10px;font-family:var(--fa);color:#2f6f9a;opacity:.18;font-size:2.6rem;font-weight:800}
+  .doc.zettel{background:#fff6b8;transform:rotate(-1deg);border-radius:2px;box-shadow:0 12px 20px rgba(80,60,10,.18)}
+  .doc.zettel .t{font-size:1.3rem}
+  .doc.einladung{background:radial-gradient(circle at 15% 15%,#ffd6e2,transparent 40%),radial-gradient(circle at 85% 85%,#d9ecff,transparent 45%),#fff;border:2px dashed #f2a7bd;text-align:center;border-radius:18px}
+  .doc.einladung .z{justify-content:center}
+  .doc.einladung .t{text-align:center}
+  .de-knopf{font-size:.8rem}
+  /* Handy */
+  .handy{max-width:420px;margin:0 auto;background:#1f2321;border-radius:34px;padding:10px;box-shadow:0 14px 30px rgba(0,0,0,.25)}
+  .handy .schirm{background:#ece5dd;border-radius:26px;overflow:hidden;display:flex;flex-direction:column;min-height:440px}
+  .handy .hk{background:#2f5d62;color:#fff;padding:12px 14px;display:flex;gap:10px;align-items:center;font-weight:800}
+  .handy .hk .av{width:34px;height:34px;border-radius:50%;background:#fff3;display:flex;align-items:center;justify-content:center;font-size:1.2rem}
+  .handy .hk .hn{font-family:var(--fa);font-size:1rem}
+  .handy .hk .hs{font-size:.72rem;font-weight:400;opacity:.85}
+  .verlauf{flex:1;padding:12px 10px;display:flex;flex-direction:column;gap:6px;background-image:radial-gradient(rgba(0,0,0,.035) 1px,transparent 1px);background-size:14px 14px}
+  .bl{max-width:84%;padding:7px 10px 6px;border-radius:12px;font-family:var(--fa);direction:rtl;text-align:right;font-size:1.12rem;line-height:1.75;box-shadow:0 1px 1px rgba(0,0,0,.12);position:relative;animation:pop .25s ease-out}
+  @keyframes pop{from{transform:scale(.9);opacity:0}to{transform:none;opacity:1}}
+  .bl.er{align-self:flex-start;background:#fff;border-top-left-radius:4px}
+  .bl.ich{align-self:flex-end;background:#d9fdd3;border-top-right-radius:4px}
+  .bl .u{display:block;font-family:var(--ui,inherit);direction:ltr;text-align:left;font-size:.78rem;color:var(--tinte2);margin-top:2px;display:none}
+  .bl.de-an .u{display:block}
+  .bl .wk{display:flex;gap:6px;justify-content:flex-start;margin-top:2px}
+  .bl .wk button{border:0;background:none;font-size:.75rem;color:var(--tinte2);cursor:pointer;padding:0}
+  .tippt{align-self:flex-start;background:#fff;border-radius:12px;padding:8px 12px;font-size:1.2rem;letter-spacing:2px;color:#999}
+  .tippt span{animation:blink 1s infinite}.tippt span:nth-child(2){animation-delay:.2s}.tippt span:nth-child(3){animation-delay:.4s}
+  @keyframes blink{50%{opacity:.2}}
+  .antworten{background:#f6f6f3;padding:10px;display:grid;gap:7px;border-top:1px solid #ddd}
+  .antworten .f{font-size:.85rem;font-weight:800;color:var(--tinte2)}
+  .chip{border:1.5px solid var(--linie);background:#fff;border-radius:14px;padding:8px 10px;font:inherit;cursor:pointer;text-align:right;color:inherit}
+  .chip .fa{display:block;font-size:1.08rem;direction:rtl;line-height:1.7}
+  .chip .d{display:block;font-size:.78rem;color:var(--tinte2);text-align:left}
+  .chip.nein{border-color:var(--granat);background:var(--granat-hell);opacity:.75}
+  .fbk{font-size:.85rem;border-radius:10px;padding:6px 10px;background:var(--granat-hell)}
+  .fbk.gut{background:var(--gruen-hell)}
+  /* MC */
+  .mc{background:#fff;border:1px solid var(--linie);border-radius:14px;padding:12px;margin:10px 0}
+  .mc .q{font-weight:800;margin-bottom:8px}
+  .mc .q .fa{font-size:1.25rem;font-weight:600}
+  .mc .o{display:block;width:100%;text-align:left;border:1.5px solid var(--linie);background:#fff;border-radius:12px;padding:9px 12px;margin:6px 0;font:inherit;cursor:pointer;color:inherit}
+  .mc .o.fa{text-align:right;direction:rtl;font-family:var(--fa);font-size:1.15rem}
+  .mc .o.ok{border-color:var(--gruen);background:var(--gruen-hell)}.mc .o.nein{border-color:var(--granat);background:var(--granat-hell)}
+  .mc .o:disabled{cursor:default}
+  /* Schreiben */
+  .auftrag{background:#fff;border-left:4px solid var(--lapis);border-radius:10px;padding:10px 12px}
+  .mailkopf{background:#fff;border:1px solid var(--linie);border-radius:12px 12px 0 0;padding:8px 12px;font-size:.9rem}
+  .mailkopf div{padding:3px 0;border-bottom:1px solid #f0eee8}.mailkopf div:last-child{border:0}
+  .mailkopf b{display:inline-block;min-width:60px;color:var(--tinte2)}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;direction:rtl}
+  .chips button{border:1px solid var(--linie);background:#f6f6f3;border-radius:999px;padding:4px 10px;font-family:var(--fa);font-size:1.02rem;cursor:pointer}
+  .chips button small{font-family:var(--ui,inherit);color:var(--tinte2);font-size:.72rem;margin-right:4px}
+  textarea.fa-ein{width:100%;min-height:140px;font-family:var(--fa);font-size:1.25rem;direction:rtl;line-height:1.9;box-sizing:border-box;border:1.5px solid var(--linie);border-radius:12px;padding:10px;background:#fff;margin-top:8px}
+  .mail textarea.fa-ein{border-radius:0 0 12px 12px;margin-top:0;border-top:0}
+  .check label{display:flex;gap:8px;align-items:center;margin:4px 0;font-size:.92rem;cursor:pointer}
+  .muster{background:var(--gruen-hell);border-radius:12px;padding:10px 12px;font-family:var(--fa);direction:rtl;text-align:right;font-size:1.15rem;line-height:1.9;white-space:pre-line}
+  .meintext{background:#fff;border:1px solid var(--linie);border-radius:12px;padding:10px 12px;font-family:var(--fa);direction:rtl;text-align:right;font-size:1.15rem;line-height:1.9;white-space:pre-line}
+  .tast{background:#eceae4;border-radius:12px;padding:6px;margin-top:6px;direction:rtl}
+  .tast .z{display:flex;gap:3px;justify-content:center;margin:3px 0;flex-wrap:wrap}
+  .tast button{min-width:30px;height:38px;border:0;border-radius:7px;background:#fff;font-family:var(--fa);font-size:1.15rem;cursor:pointer;box-shadow:0 1px 0 #ccc}
+  .tast button.breit{min-width:80px;font-family:var(--ui,inherit);font-size:.8rem}
+  .wbbox{background:#fff;border:1px solid var(--linie);border-radius:12px;padding:10px;margin-top:6px}
+  .lk-notiz{background:var(--safran-hell);border-radius:12px;padding:8px 12px;margin-top:8px}
+  /* Liste */
+  .kacheln{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}
+  .kachel{border:2px solid var(--linie);background:#fff;border-radius:14px;padding:8px 6px;text-align:center;cursor:pointer;font:inherit;color:inherit;transition:transform .15s}
+  .kachel:active{transform:scale(.96)}
+  .kachel .e{font-size:1.8rem;display:block}.kachel .fa{display:block;font-size:1.05rem}.kachel .d{font-size:.72rem;color:var(--tinte2)}
+  .kachel.an{border-color:var(--lapis);background:var(--lapis-hell)}
+  .kachel.ok{border-color:var(--gruen);background:var(--gruen-hell)}.kachel.nein{border-color:var(--granat);background:var(--granat-hell)}
+  /* Kalender */
+  .vn{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--linie);border-radius:14px;padding:10px;margin:8px 0;flex-wrap:wrap}
+  .vn .play{width:44px;height:44px;border-radius:50%;border:0;background:var(--lapis);color:#fff;font-size:1.1rem;cursor:pointer;flex:none}
+  .vn .welle{display:flex;gap:2px;align-items:center;height:26px;flex:1;min-width:90px}
+  .vn .welle i{display:block;width:3px;border-radius:2px;background:#b9c9cb}
+  .vn .welle.spielt i{background:var(--lapis);animation:welle .9s infinite alternate}
+  @keyframes welle{to{transform:scaleY(.4)}}
+  .vn .wer{font-family:var(--fa);font-weight:600;width:100%;direction:rtl;text-align:right}
+  .vn .sel{display:flex;gap:6px;flex-wrap:wrap;width:100%}
+  .vn select{border:1.5px solid var(--linie);border-radius:10px;padding:6px;font:inherit;background:#fff;flex:1;min-width:120px}
+  .vn select.ok{border-color:var(--gruen);background:var(--gruen-hell)}.vn select.nein{border-color:var(--granat);background:var(--granat-hell)}
+  .vn .txt{width:100%;display:none}.vn.txt-an .txt{display:block}
+  .woche{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:10px;direction:rtl}
+  .woche>div{background:#fff;border-radius:8px;min-height:84px;padding:4px;font-size:.72rem;border:1px solid var(--linie)}
+  .woche .tg{font-family:var(--fa);font-weight:800;text-align:center;font-size:.85rem;border-bottom:1px solid #eee;margin-bottom:3px}
+  .woche .tg small{display:block;font-family:var(--ui,inherit);font-weight:400;color:var(--tinte2)}
+  .woche .ev{background:var(--tuerkis-hell);border-radius:5px;padding:2px 3px;margin:2px 0;direction:ltr;text-align:left}
+  .woche>div.heute{background:var(--safran-hell)}
+  /* Pinnwand */
+  .pinn{background:#c8a27a;background-image:radial-gradient(rgba(0,0,0,.07) 1.5px,transparent 1.5px);background-size:9px 9px;border-radius:14px;padding:14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;box-shadow:inset 0 0 0 6px #a07b55}
+  .pi{background:#fff6b8;padding:12px 10px 8px;transform:rotate(var(--r));box-shadow:0 8px 12px rgba(60,40,10,.25);position:relative;transition:transform .2s}
+  .pi:nth-child(3n+2){background:#ffd9e6}.pi:nth-child(3n){background:#d5f1ff}
+  .pi::before{content:"📌";position:absolute;top:-10px;left:50%;margin-left:-8px}
+  .pi .t{font-family:var(--fa);direction:rtl;text-align:right;font-size:1.1rem;line-height:1.7}
+  .pi .u{font-size:.72rem;color:#6b6250;display:none}.pinn.de-an .u{display:block}
+  .pi .k{display:flex;gap:4px;margin-top:6px}
+  .pi .k button{flex:1;border:1.5px solid rgba(0,0,0,.12);background:rgba(255,255,255,.6);border-radius:8px;padding:4px 0;cursor:pointer;font-size:1rem}
+  .pi .k button.an{background:#fff;border-color:var(--lapis);box-shadow:0 0 0 2px var(--lapis-hell)}
+  .pi.ok{outline:3px solid var(--gruen)}.pi.nein{outline:3px solid var(--granat)}
+  /* Ordnen */
+  .pool{display:grid;gap:6px;margin-top:10px}
+  .pool .chip{text-align:right}
+  .pool .chip .wer{font-size:.75rem;color:var(--tinte2);display:block;text-align:left}
+  .wackel{animation:wackel .35s}
+  @keyframes wackel{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+  .ergebnis{text-align:center;padding:16px 8px}
+  .ergebnis .e{font-size:3.4rem}
+  .sterne{font-size:1.6rem;letter-spacing:3px}
+  .konfetti{position:fixed;inset:0;pointer-events:none;z-index:80;overflow:hidden}
+  .konfetti i{position:absolute;top:-20px;width:10px;height:14px;border-radius:2px;animation:fall 2.6s linear forwards}
+  @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+  .rw{position:relative;background:linear-gradient(#fbf4e2,#f6ead0);border:1px solid #e5d2a6;border-radius:16px;padding:12px 14px 12px 58px;margin-bottom:10px;box-shadow:0 4px 12px rgba(120,90,30,.12)}
+  .rw::before{content:"📜";position:absolute;left:14px;top:12px;font-size:2rem}
+  .rw .h{font-size:.75rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#8a6a2a}
+  .rw .fa-g{font-family:var(--fa);direction:rtl;text-align:right;font-size:1.45rem;line-height:1.8;display:flex;gap:8px;justify-content:flex-end;align-items:center}
+  .rw details{margin-top:4px}
+  /* Leitung */
+  .lk-tab{width:100%;border-collapse:collapse;font-size:.9rem;background:#fff;border-radius:12px;overflow:hidden}
+  .lk-tab th,.lk-tab td{padding:6px;border-bottom:1px solid var(--linie);text-align:center}
+  .lk-tab th:first-child,.lk-tab td:first-child{text-align:left}
+  .lk-tab td.zelle{cursor:pointer}.lk-tab td.zelle:hover{background:var(--lapis-hell)}
+  .lk-tab .ok{color:var(--gruen);font-weight:800}
+  .lk-code{font-size:2.6rem;letter-spacing:.25em;font-weight:800;color:var(--lapis)}
+  .lk-grid{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center}
+  @media (max-width:640px){.lk-grid{grid-template-columns:1fr}}
+  .lk-detail .tx{margin:8px 0}
+</style>
+</head>
+<body>
+<header class="kopf">
+  <div class="wrap">
+    <a href="index.html" class="medaillon" style="text-decoration:none">فا</a>
+    <div><h1 id="kopfTitel">🗂️ Mein Schreibtisch</h1><div class="unter">Aufräumen auf Persisch · Konversation · Farsi-Lernpfad</div></div>
+    <div class="rechts"><span class="kopf-btn" id="kopfInfo" style="background:transparent;border-color:transparent"></span></div>
+  </div>
+</header>
+<main class="wrap" style="padding-bottom:60px"><div id="app"><p class="muted" style="margin-top:30px">Lade …</p></div></main>
+<div id="sheet"><div class="blatt" id="blatt"></div></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="assets/core.js"></script>
+<script src="assets/live-tools.js"></script>
+<script src="assets/schreiben/werkzeuge.js"></script>
+<script src="assets/woerterbuch.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+(function () {
+  const F = window.FARSI, { $, $$, esc, toast } = F, SW = window.SCHREIB_WERKZEUGE, WB = window.WOERTERBUCH, LT = window.LIVE_TOOLS;
+  const qs = new URLSearchParams(location.search);
+  const LEITUNG = !!qs.get("leitung"), PROBE = !!qs.get("probe");
+  let CODE = (qs.get("code") || "").replace(/\D/g, "") || null;
+  const gRef = c => F.ref(`live/schreibtisch/${c}`);
+  const app = () => $("#app");
+  let D = null, ME = null, ST = { a: {} }, KOMM = {}, G = null, BIS = null;
+  const AUFG = () => D.aufgaben;
+  const hash = s => { let h = 2166136261; for (const c of String(s)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
+  function rng(seed) { let a = hash(seed); return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  const mischen = (arr, seed) => { const a = arr.slice(), r = rng(seed); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const lsGet = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
+  const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } };
+  const sayBtn = t => `<button class="say" data-say="${esc(t)}" title="vorlesen">🔊</button>`;
+  const pidVon = n => "p_" + n.trim().toLowerCase().replace(/[.#$\[\]\/\s]+/g, "_").slice(0, 30);
+  const fertigAnz = () => AUFG().filter(a => ST.a[a.id]).length;
+  const rwIndex = (spieler, id) => { const r = D.redewendungen.length, ids = Object.keys(spieler || {}).sort((x, y) => ((spieler[x].ts || 0) - (spieler[y].ts || 0)) || (x < y ? -1 : 1)), i = ids.indexOf(id); return (i < 0 ? hash(id) : i) % r; };
+  const LS_KEY = () => `farsi_sd_${CODE || "frei"}_${ME.id}`;
+  function verdrahteSay(el) { $$("[data-say]", el).forEach(b => b.onclick = e => { e.stopPropagation(); F.sprich(b.dataset.say); }); }
+
+  async function laden() { if (!D) D = await F.ladeJSON("assets/schreibtisch/aufgaben.json"); return D; }
+
+  /* =====================================================================
+     TEILNEHMENDE
+     ===================================================================== */
+  function zeichneStart(meld) {
+    const name = lsGet("farsi_sd_name", "");
+    app().innerHTML = `<div class="karte" style="margin-top:20px;max-width:520px;margin-inline:auto;text-align:center">
+      <div style="font-size:3.4rem">🗂️</div><h2 style="margin:4px 0 0">Mein Schreibtisch</h2><div class="fa" style="font-size:1.3rem;color:var(--tinte2)">میزِ کارِ من</div>
+      <p>Dein Schreibtisch ist voll: Nachrichten, Zettel, eine Rechnung, eine Einladung … Erledige alle <b>12 Aufträge auf Persisch</b> – dann ist der Tisch aufgeräumt!</p>
+      <p class="klein muted">Hausaufgabe · ca. 90 Minuten · du kannst jederzeit aufhören und später weitermachen (mit demselben Code und Vornamen).</p>
+      <div style="display:grid;gap:10px;max-width:280px;margin:14px auto 0">
+        <input class="feld" id="code" inputmode="numeric" maxlength="4" placeholder="Code" value="${esc(CODE || "")}" style="text-align:center;font-size:1.4rem;letter-spacing:.2em">
+        <input class="feld" id="name" maxlength="20" placeholder="Vorname" value="${esc(name)}" style="text-align:center;font-size:1.15rem">
+        <button class="btn" id="los">Los geht’s ➜</button>
+        <button class="btn zwei klein" id="frei">Ohne Code ausprobieren</button></div>
+      <p class="klein" style="color:var(--granat);min-height:1.2em">${meld || ""}</p></div>`;
+    $("#los").onclick = () => beitreten($("#code").value.replace(/\D/g, ""), $("#name").value.trim());
+    $("#frei").onclick = () => { CODE = null; starteTisch({ id: "frei", name: $("#name").value.trim() || "Gast" }); };
+    $$("#code,#name").forEach(i => i.addEventListener("keydown", e => { if (e.key === "Enter") $("#los").click(); }));
+  }
+  async function beitreten(c, n) {
+    if (!/^\d{4}$/.test(c)) return zeichneStart("Der Code hat vier Ziffern.");
+    if (!n) return zeichneStart("Bitte gib deinen Vornamen ein.");
+    n = n.split(/\s+/)[0].slice(0, 20);
+    let g; try { g = (await F.mitTimeout(gRef(c).once("value"), 8000)).val(); } catch (e) { return zeichneStart("Keine Verbindung – bitte noch einmal versuchen."); }
+    if (!g || !g.phase) return zeichneStart("Diesen Code gibt es nicht.");
+    CODE = c; lsSet("farsi_sd_name", n); history.replaceState(null, "", "?code=" + c);
+    const id = pidVon(n);
+    try { if (!(g.spieler || {})[id]) await gRef(c).child("spieler/" + id).set({ name: n, ts: Date.now() }); } catch (e) { }
+    const fb = ((g.teams || {})[id]) || {};
+    let sp = g.spieler || {}; try { sp = (await gRef(c).child("spieler").once("value")).val() || sp; } catch (e) { }
+    starteTisch({ id, name: n, rw: rwIndex(sp, id) }, fb);
+    gRef(c).child("kommentar/" + id).on("value", s => { KOMM = s.val() || {}; if (!$("#sheet").classList.contains("an")) zeichneTisch(); });
+    gRef(c).child("bis").on("value", s => { BIS = s.val(); });
+  }
+  function starteTisch(me, fbStand) {
+    ME = me; if (ME.rw == null) ME.rw = hash(ME.name || ME.id) % D.redewendungen.length; const lok = lsGet(LS_KEY(), { a: {} });
+    ST = { a: Object.assign({}, lok.a || {}, fbStand || {}) };
+    lsSet(LS_KEY(), ST);
+    $("#kopfInfo").textContent = "👤 " + ME.name + (CODE ? " · " + CODE : "");
+    zeichneTisch();
+  }
+  function speichere(id, erg) {
+    ST.a[id] = erg; lsSet(LS_KEY(), ST);
+    if (CODE && !PROBE) gRef(CODE).child(`teams/${ME.id}/${id}`).set(erg).catch(() => toast("⚠️ Nicht gespeichert – bitte Verbindung prüfen."));
+  }
+  const DEKO = [["🪴", "right:-8px;top:-12px;font-size:5.4rem"], ["☕", "left:12px;bottom:6px;font-size:2.6rem;opacity:.9"], ["🖊️", "right:24px;bottom:12px;font-size:2.4rem;transform:rotate(25deg)"], ["📎", "left:46%;bottom:4px;font-size:1.8rem;transform:rotate(-30deg)"], ["🎧", "left:-6px;top:38%;font-size:2.6rem;transform:rotate(-15deg)"]];
+  function zeichneTisch() {
+    const A = AUFG(), n = fertigAnz(), offen = A.filter(a => !ST.a[a.id]), rest = offen.reduce((s, a) => s + a.min, 0);
+    const neuK = id => KOMM[id] && (!ST.a[id] || !ST.a[id].gelesen || ST.a[id].gelesen < KOMM[id].ts);
+    let h = `<div class="sd-kopf"><div><h2>🗂️ Mein Schreibtisch</h2><span class="fa">میزِ کارِ من</span></div>
+      <div class="sd-fort"><div class="sd-balken"><i style="width:${Math.round(100 * n / A.length)}%"></i></div><div class="sd-info"><span>✓ ${n} von ${A.length} erledigt</span><span>${rest ? "⏱ noch ca. " + rest + " Min." : "🎉 fertig!"}</span></div></div></div>
+      ${BIS ? `<p class="klein muted" style="margin:0 0 8px">📌 Abgabe bis: <b>${esc(BIS)}</b></p>` : ""}
+      ${rwHtml()}
+      <div class="ablage"><span class="t">📥 Ablage</span>${A.filter(a => ST.a[a.id]).map(a => `<button data-rev="${a.id}" title="${esc(a.titel)}">${a.icon}${neuK(a.id) ? `<span class="neu">💬</span>` : ""}</button>`).join("") || '<span class="klein muted">Hier landet alles, was du erledigt hast.</span>'}</div>
+      <div class="tisch">${DEKO.map(([e, s]) => `<span class="deko" style="${s}">${e}</span>`).join("")}`;
+    if (!offen.length) h += `<div class="leer"><div class="e">✨</div><h2>میزم تمیزه!</h2><p><b>Mein Schreibtisch ist aufgeräumt!</b><br>Alle Aufträge erledigt – deine Lehrkraft sieht deine Texte. Tippe oben in der Ablage auf ein Symbol, um deine Arbeiten und Rückmeldungen anzusehen.</p></div>`;
+    else h += `<div class="objekte">${offen.map(a => { const zu = a.zuletzt && n < A.length - 4; const r = (hash(a.id) % 9) - 4, y = (hash(a.id + "y") % 14) - 7;
+      return `<button class="obj r-${a.rahmen} ${zu ? "zu" : ""}" data-auf="${a.id}" style="--r:${r}deg;--y:${y}px"><span class="m">~${a.min} Min.</span><span class="e">${zu ? "🔒" : a.icon}</span><span class="n">${esc(a.titel)}</span><span class="f">${esc(a.fa)}</span>${zu ? `<span class="klein muted" style="display:block;margin-top:4px">zum Schluss</span>` : ""}</button>`; }).join("")}</div>`;
+    h += `</div>`;
+    app().innerHTML = h; verdrahteSay(app());
+    $$("[data-auf]").forEach(b => b.onclick = () => { if (b.classList.contains("zu")) return toast("📓 Das Tagebuch schreibst du zum Schluss – erst noch ein paar Aufträge erledigen!"); oeffne(A.find(a => a.id === b.dataset.auf), b); });
+    $$("[data-rev]").forEach(b => b.onclick = () => rueckblick(A.find(a => a.id === b.dataset.rev)));
+    if (!offen.length && !zeichneTisch.gefeiert) { zeichneTisch.gefeiert = true; konfetti(); }
+  }
+  function rwHtml() {
+    const w = D.redewendungen[ME.rw];
+    return `<div class="rw"><div class="h">Deine Redewendung für den nächsten Unterricht</div><div class="fa-g">${esc(w.fa)} ${sayBtn(w.fa)}</div>
+      <details><summary class="klein"><b>Was bedeutet das? – Dein Auftrag</b></summary><p class="klein" style="margin:6px 0"><i>${esc(w.tr)}</i><br>${esc(w.de)}</p><p class="fa" style="direction:rtl;text-align:right;font-size:1.1rem;margin:4px 0">${esc(w.bsp)} ${sayBtn(w.bsp)}</p>
+      <p class="klein" style="margin:6px 0 0">🎤 <b>Im Unterricht erzählst du:</b> Was bedeutet die Redewendung wörtlich – und was meint man damit? Wann sagt man sie? Erzähl auf Persisch eine kleine Situation (1–2 Minuten), in der du sie benutzen würdest.</p></details></div>`;
+  }
+  function konfetti() { const k = document.createElement("div"); k.className = "konfetti"; const f = ["#2f6f9a", "#b58a2c", "#3c7a5a", "#b5525a", "#7aa6c2"]; for (let i = 0; i < 70; i++) { const s = document.createElement("i"); s.style.left = Math.random() * 100 + "%"; s.style.background = f[i % f.length]; s.style.animationDelay = Math.random() * 0.8 + "s"; k.appendChild(s); } document.body.appendChild(k); setTimeout(() => k.remove(), 3800); }
+
+  /* ---------- Auftrag öffnen ---------- */
+  let T = null; /* aktueller Auftrag: {a, teil, p, n, txt:{}, el, objEl} */
+  function schliessen() { $("#sheet").classList.remove("an"); document.body.style.overflow = ""; T = null; zeichneTisch(); }
+  function blatt(a, inhalt) {
+    $("#blatt").innerHTML = `<div class="blatt-kopf"><span class="e">${a.icon}</span><div><h3>${esc(a.titel)}</h3><div class="fa klein muted">${esc(a.fa)}</div></div><button class="x" id="zu" title="schließen">✕</button></div><div class="blatt-inhalt" id="bi">${inhalt}</div>`;
+    $("#sheet").classList.add("an"); document.body.style.overflow = "hidden"; $("#blatt").scrollTop = 0;
+    $("#zu").onclick = () => { if (T && T.teil > 0 && !confirm("Auftrag abbrechen? Dein Fortschritt in diesem Auftrag geht verloren (Texte bleiben als Entwurf).")) return; schliessen(); };
+  }
+  function oeffne(a, objEl) {
+    T = { a, teil: 0, p: 0, n: 0, txt: {}, objEl };
+    blatt(a, `<div class="intro">${esc(a.intro)}</div><div id="teile"></div>`);
+    naechsterTeil();
+  }
+  function naechsterTeil() {
+    const a = T.a; if (T.teil >= a.teile.length) return abschluss();
+    const t = a.teile[T.teil], box = document.createElement("div"); box.className = "teil"; $("#teile").appendChild(box);
+    const fertig = (p, n) => { T.p += p || 0; T.n += n || 0; T.teil++; setTimeout(naechsterTeil, 250); };
+    const R = RENDER[t.typ]; if (!R) { box.textContent = "?"; return fertig(); }
+    R(t, box, fertig);
+    if (T.teil > 0) setTimeout(() => box.scrollIntoView({ behavior: "smooth", block: "start" }), 80);
+  }
+  function abschluss() {
+    const a = T.a, quote = T.n ? T.p / T.n : 1, sterne = T.n ? (quote >= .9 ? 3 : quote >= .6 ? 2 : 1) : 3;
+    const erg = { p: T.p, n: T.n, ts: Date.now() }; if (Object.keys(T.txt).length) erg.txt = T.txt;
+    const box = document.createElement("div"); box.className = "ergebnis";
+    box.innerHTML = `<div class="e">${["", "👍", "👏", "🌟"][sterne]}</div><div class="sterne">${"★".repeat(sterne)}${"☆".repeat(3 - sterne)}</div>
+      <h3 style="margin:6px 0">${T.n ? `${T.p} von ${T.n} beim ersten Versuch richtig` : "Geschafft!"}</h3>${Object.keys(T.txt).length ? `<p class="klein muted">Deine Texte gehen an deine Lehrkraft. Rückmeldungen siehst du später in der 📥 Ablage.</p>` : ""}
+      <button class="btn" id="ablegen" style="margin-top:8px">📥 Ablegen – Tisch aufräumen</button>`;
+    $("#teile").appendChild(box); box.scrollIntoView({ behavior: "smooth", block: "center" });
+    speichere(a.id, erg);
+    $("#ablegen").onclick = () => { const o = T.objEl; schliessen(); fliegen(a.id); };
+  }
+  function fliegen(id) { /* kleines Abschiedsbild: Symbol fliegt in die Ablage */
+    const ab = $(".ablage"), btn = ab && ab.querySelector(`[data-rev="${id}"]`); if (!btn) return;
+    btn.animate([{ transform: "scale(2.4) translateY(80px)", opacity: 0 }, { transform: "scale(1)", opacity: 1 }], { duration: 650, easing: "cubic-bezier(.2,.8,.3,1.2)" });
+  }
+
+  /* ---------- Bausteine ---------- */
+  function mcHtml(q, key) {
+    const ord = mischen(q.o.map((_, i) => i), key);
+    return `<div class="mc" data-mc="${key}"><div class="q">${q.frage}</div>${ord.map(i => `<button class="o ${q.fa ? "fa" : ""}" data-o="${i}">${esc(q.o[i])}${q.de && q.de[i] && !q.fa ? "" : ""}</button>`).join("")}<div class="fbx"></div></div>`;
+  }
+  function mcVerdrahten(el, q, fertig) {
+    let erst = true;
+    $$("[data-o]", el).forEach(b => b.onclick = () => {
+      const i = +b.dataset.o, ok = i === q.r, fb = q.fb && q.fb[i];
+      if (ok) { b.classList.add("ok"); $$("[data-o]", el).forEach(x => x.disabled = true); $(".fbx", el).innerHTML = `<div class="fbk gut">✅ ${fb ? esc(fb) : "Richtig!"}${q.de && q.de[i] ? `<br><span class="klein">${esc(q.de[i])}</span>` : ""}</div>`; fertig(erst ? 1 : 0, 1); }
+      else { b.classList.add("nein"); b.disabled = true; erst = false; $(".fbx", el).innerHTML = `<div class="fbk">❌ ${fb ? esc(fb) : "Leider nicht – versuch es noch einmal."}</div>`; b.classList.add("wackel"); }
+    });
+  }
+  const tastHtml = () => `<div class="tast">${SW.TASTATUR.map(z => `<div class="z">${z.map(k => `<button type="button" data-taste="${esc(k)}">${esc(k)}</button>`).join("")}</div>`).join("")}<div class="z"><button type="button" class="breit" data-taste="⌫">⌫ löschen</button><button type="button" class="breit" data-taste="${SW.ZWNJ}">Halbabstand</button><button type="button" class="breit" data-taste=" " style="min-width:150px">Leerzeichen</button></div></div>`;
+  function einfuegen(ta, txt) { const s = ta.selectionStart ?? ta.value.length, e = ta.selectionEnd ?? s; ta.value = ta.value.slice(0, s) + txt + ta.value.slice(e); const p = s + txt.length; ta.focus(); ta.setSelectionRange(p, p); ta.dispatchEvent(new Event("input")); }
+
+  /* Schreibbox – im Chat, als Zettel oder als E-Mail */
+  function schreibBox(t, el, fertig, opt = {}) {
+    const key = `farsi_sd_entwurf_${T.a.id}_${T.teil}`, entwurf = lsGet(key, "");
+    el.innerHTML = `${opt.ohneAuftrag ? "" : `<div class="auftrag">✍️ ${esc(t.auftrag)}</div>`}
+      ${t.woerter ? `<div class="klein-h">Nützliche Wörter – antippen = einfügen</div><div class="chips">${t.woerter.map(([fa, de]) => `<button data-ein="${esc(fa)}">${esc(fa)}<small>${esc(de)}</small></button>`).join("")}</div>` : ""}
+      ${t.anfaenge ? `<div class="klein-h">Satzanfänge</div><div class="chips">${t.anfaenge.map(fa => `<button data-ein="${esc(fa)}">${esc(fa)}</button>`).join("")}</div>` : ""}
+      <div class="${t.mail ? "mail" : ""}" style="margin-top:10px">${t.mail ? `<div class="mailkopf"><div><b>An:</b> ${esc(t.mail.an)}</div><div><b>Betreff:</b> <span class="fa">${esc(t.mail.betreff)}</span></div></div>` : ""}
+      <textarea class="fa-ein" placeholder="اینجا بنویس …" dir="rtl">${esc(entwurf)}</textarea></div>
+      <div class="knopf-reihe"><button class="btn zwei klein" data-tg="tast">⌨️ persische Tastatur</button><button class="btn zwei klein" data-tg="wb">📖 Wörterbuch</button></div>
+      <div class="tastbox" style="display:none">${tastHtml()}</div><div class="wbbox" style="display:none"></div>
+      ${t.check ? `<div class="klein-h">Hast du an alles gedacht?</div><div class="check">${t.check.map((c, i) => `<label><input type="checkbox" data-ck="${i}"> ${esc(c)}</label>`).join("")}</div>` : ""}
+      <button class="btn" data-senden style="margin-top:12px;width:100%">📤 ${opt.chat ? "Senden" : "Fertig – abgeben"}</button>`;
+    const ta = $("textarea", el);
+    ta.addEventListener("input", () => lsSet(key, ta.value));
+    $$("[data-ein]", el).forEach(b => { b.onmousedown = e => e.preventDefault(); b.onclick = () => { const v = ta.value, s = ta.selectionStart ?? v.length; einfuegen(ta, (v && s && !/\s$/.test(v.slice(0, s)) ? " " : "") + b.dataset.ein.replace(/ …$/, " ").replace(/…/g, "")); }; });
+    $$("[data-taste]", el).forEach(b => { b.onmousedown = e => e.preventDefault(); b.onclick = () => { const k = b.dataset.taste; if (k === "⌫") { const s = ta.selectionStart, e = ta.selectionEnd; if (s !== e) { ta.value = ta.value.slice(0, s) + ta.value.slice(e); ta.setSelectionRange(s, s); } else if (s > 0) { ta.value = ta.value.slice(0, s - 1) + ta.value.slice(s); ta.setSelectionRange(s - 1, s - 1); } ta.dispatchEvent(new Event("input")); } else einfuegen(ta, k.replace(/^ـ/, "")); }; });
+    let wbDa = false;
+    $$("[data-tg]", el).forEach(b => b.onclick = () => { const box = $(b.dataset.tg === "tast" ? ".tastbox" : ".wbbox", el), an = box.style.display === "none"; box.style.display = an ? "" : "none"; b.classList.toggle("an", an);
+      if (b.dataset.tg === "wb" && an && !wbDa) { wbDa = true; WB.einbauen(box, { titel: "📖 Wörterbuch – antippen = vorlesen", sofort: true }); } });
+    $("[data-senden]", el).onclick = () => {
+      const txt = ta.value.trim(); if (txt.length < 15) { toast("Schreib bitte noch etwas mehr 🙂"); ta.focus(); return; }
+      const ck = $$("[data-ck]", el); if (ck.length && ck.some(c => !c.checked) && !confirm("Noch nicht alles abgehakt. Trotzdem abgeben?")) return;
+      T.txt["t" + T.teil] = txt; lsSet(key, "");
+      if (opt.chat) return fertig(txt);
+      el.innerHTML = `<div class="klein-h">Dein Text</div><div class="meintext">${esc(txt)}</div><div class="klein-h">So könnte man es auch schreiben</div><div class="muster">${esc(t.muster)} ${""}</div><div class="knopf-reihe">${sayBtn(t.muster)}<span class="klein muted">Vergleiche: Was hast du anders gemacht? Deine Lehrkraft gibt dir noch Rückmeldung.</span></div>`;
+      verdrahteSay(el); fertig(0, 0);
+    };
+  }
+
+  const RENDER = {
+    dokument(t, el, fertig) {
+      el.innerHTML = `<div class="doc ${t.stil || ""}">${t.titel ? `<h4>${esc(t.titel)}</h4>` : ""}${t.zeilen.map(([fa, de]) => `<div class="z"><span class="t">${esc(fa)}</span>${sayBtn(fa)}</div><div class="de">${esc(de)}</div>`).join("")}</div>
+        <div class="knopf-reihe"><button class="btn zwei klein de-knopf">🇩🇪 Übersetzung zeigen</button></div>`;
+      const d = $(".doc", el); $(".de-knopf", el).onclick = e => { d.classList.toggle("zeige-de"); e.target.textContent = d.classList.contains("zeige-de") ? "🇩🇪 Übersetzung ausblenden" : "🇩🇪 Übersetzung zeigen"; };
+      verdrahteSay(el); fertig(0, 0);
+    },
+    fragen(t, el, fertig) {
+      let i = 0, p = 0;
+      const weiter = () => {
+        if (i >= t.fragen.length) return fertig(p, t.fragen.length);
+        const q = t.fragen[i], box = document.createElement("div"); box.innerHTML = mcHtml(q, T.a.id + T.teil + "q" + i); el.appendChild(box);
+        mcVerdrahten(box, q, (pp) => { p += pp; i++; setTimeout(weiter, 650); });
+      };
+      weiter();
+    },
+    schreib(t, el, fertig) { schreibBox(t, el, fertig); },
+    chat(t, el, fertig) {
+      const a = T.a, name = t.name || a.chatName || "", av = t.name ? "" : (a.chatEmoji || "👤");
+      el.innerHTML = `<div class="handy"><div class="schirm"><div class="hk"><span class="av">${av || "🛒"}</span><div><div class="hn">${esc(name)}</div><div class="hs">${t.laden ? "im Laden 🛒" : "online"}</div></div></div><div class="verlauf"></div><div class="antworten" style="display:none"></div></div></div>`;
+      const V = $(".verlauf", el), ANT = $(".antworten", el); let i = 0, p = 0, n = 0;
+      const blase = (wer, fa, de) => { const b = document.createElement("div"); b.className = "bl " + wer; b.innerHTML = `${esc(fa)}${de ? `<span class="u">${esc(de)}</span>` : ""}<span class="wk"><button data-sp>🔊</button>${de ? `<button data-de>DE</button>` : ""}</span>`; V.appendChild(b);
+        $("[data-sp]", b).onclick = () => F.sprich(fa); const dd = $("[data-de]", b); if (dd) dd.onclick = () => b.classList.toggle("de-an"); b.scrollIntoView({ behavior: "smooth", block: "nearest" }); };
+      const schritt = () => {
+        if (i >= t.verlauf.length) { ANT.style.display = "none"; return fertig(p, n); }
+        const s = t.verlauf[i];
+        if (s.er) { const tp = document.createElement("div"); tp.className = "tippt"; tp.innerHTML = "<span>•</span><span>•</span><span>•</span>"; V.appendChild(tp); tp.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          setTimeout(() => { tp.remove(); blase("er", s.er, s.de); i++; schritt(); }, 700 + Math.min(1400, s.er.length * 18)); return; }
+        if (s.wahl) { const q = s.wahl, ord = mischen(q.o.map((_, k) => k), a.id + "c" + i); let erst = true; n++;
+          ANT.style.display = ""; ANT.innerHTML = `<div class="f">${q.frage}</div>${ord.map(k => `<button class="chip" data-c="${k}"><span class="fa">${esc(q.o[k])}</span>${q.de && q.de[k] ? `<span class="d">${esc(q.de[k])}</span>` : ""}</button>`).join("")}<div class="fbx"></div>`;
+          ANT.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          $$("[data-c]", ANT).forEach(b => b.onclick = () => { const k = +b.dataset.c, fb = q.fb && q.fb[k];
+            if (k === q.r) { if (erst) p++; ANT.style.display = "none"; blase("ich", q.o[k], q.de && q.de[k]); if (fb) toast("✅ " + fb); i++; setTimeout(schritt, 400); }
+            else { erst = false; b.classList.add("nein", "wackel"); b.disabled = true; $(".fbx", ANT).innerHTML = `<div class="fbk">❌ ${esc(fb || "Hmm – passt nicht so gut. Versuch es noch einmal.")}</div>`; } });
+          return; }
+        if (s.schreib) { ANT.style.display = ""; schreibBox(s.schreib, ANT, txt => { ANT.style.display = "none"; blase("ich", txt); i++; setTimeout(schritt, 500);
+            const m = document.createElement("details"); m.innerHTML = `<summary class="klein">💡 Beispiel-Antwort ansehen</summary><div class="muster" style="margin-top:6px">${esc(s.schreib.muster)}</div>`; el.appendChild(m); }, { chat: true });
+          ANT.scrollIntoView({ behavior: "smooth", block: "nearest" }); return; }
+        i++; schritt();
+      };
+      schritt();
+    },
+    liste(t, el, fertig) {
+      const ord = mischen(t.items.map((_, i) => i), T.a.id + "l"), an = new Set(); let versuch = 0;
+      el.innerHTML = `<div class="klein-h">🧾 ${esc(t.frage)}</div><div class="kacheln">${ord.map(i => { const [e, fa, de] = t.items[i]; return `<button class="kachel" data-k="${i}"><span class="e">${e}</span><span class="fa">${esc(fa)}</span><span class="d">${esc(de)}</span></button>`; }).join("")}</div>
+        <div class="fbx" style="margin-top:8px"></div><button class="btn" data-pr style="margin-top:10px;width:100%">✔ Liste prüfen</button>`;
+      $$("[data-k]", el).forEach(b => b.onclick = () => { const i = +b.dataset.k; an.has(i) ? an.delete(i) : an.add(i); b.classList.toggle("an"); $$(".kachel", el).forEach(x => x.classList.remove("ok", "nein")); });
+      $("[data-pr]", el).onclick = () => {
+        versuch++; let fehler = 0;
+        $$("[data-k]", el).forEach(b => { const i = +b.dataset.k, soll = t.items[i][3], ist = an.has(i); if (soll !== ist) { fehler++; if (ist) b.classList.add("nein"); } else if (ist) b.classList.add("ok"); });
+        if (versuch === 1) T._liste = t.items.length - fehler;
+        if (!fehler) { $(".fbx", el).innerHTML = `<div class="fbk gut">✅ Perfekt! Deine Einkaufsliste: ${t.items.filter(x => x[3]).map(x => x[0] + " " + `<span class="fa">${esc(x[1])}</span>`).join(" · ")}</div>`; $("[data-pr]", el).remove(); $$("[data-k]", el).forEach(b => b.disabled = true); fertig(T._liste, t.items.length); }
+        else $(".fbx", el).innerHTML = `<div class="fbk">❌ ${fehler} ${fehler === 1 ? "Sache stimmt" : "Sachen stimmen"} noch nicht. Rot = brauchst du nicht. Fehlt noch etwas? Schau ins Rezept und in den Kühlschrank!</div>`;
+      };
+    },
+    kalender(t, el, fertig) {
+      const wahl = {}; let versuch = 0;
+      const welle = k => `<span class="welle">${Array.from({ length: 26 }, (_, j) => `<i style="height:${6 + (hash(k + j) % 20)}px"></i>`).join("")}</span>`;
+      el.innerHTML = t.nachrichten.map((m, k) => `<div class="vn" data-vn="${k}"><div class="wer">${esc(m.wer)}</div><button class="play" data-play="${k}">▶</button>${welle(m.wer)}<button class="btn zwei klein" data-txt="${k}">Text</button>
+          <div class="txt"><div class="fa" style="direction:rtl;text-align:right;font-size:1.1rem;line-height:1.8">${esc(m.fa)}</div><details><summary class="klein">Übersetzung</summary><div class="klein muted">${esc(m.de)}</div></details></div>
+          <div class="sel"><select data-tag="${k}"><option value="">Tag …</option>${t.tage.map((d, i) => `<option value="${i}">${t.tageDe[i]} – ${d}</option>`).join("")}</select><select data-zeit="${k}"><option value="">Uhrzeit …</option>${t.zeiten.map(z => `<option>${z}</option>`).join("")}</select></div></div>`).join("")
+        + `<div class="klein-h">📅 Deine Woche</div><div class="woche"></div><div class="fbx" style="margin-top:8px"></div><button class="btn" data-pr style="margin-top:10px;width:100%">✔ Kalender prüfen</button>`;
+      const woche = () => { $(".woche", el).innerHTML = t.tage.map((d, i) => `<div class="${i === 0 ? "heute" : ""}"><div class="tg">${d}<small>${t.tageDe[i]}${i === 0 ? " · heute" : ""}</small></div>${t.nachrichten.map((m, k) => wahl[k] && wahl[k].tag === i ? `<div class="ev">${wahl[k].zeit || "?"} ${esc(m.was)}</div>` : "").join("")}</div>`).join(""); };
+      woche();
+      $$("[data-play]", el).forEach(b => b.onclick = () => { const k = +b.dataset.play, w = b.nextElementSibling; F.sprich(t.nachrichten[k].fa); w.classList.add("spielt"); b.textContent = "🔊"; setTimeout(() => { w.classList.remove("spielt"); b.textContent = "▶"; }, Math.min(12000, 1500 + t.nachrichten[k].fa.length * 70)); });
+      $$("[data-txt]", el).forEach(b => b.onclick = () => b.closest(".vn").classList.toggle("txt-an"));
+      $$("[data-tag],[data-zeit]", el).forEach(s => s.onchange = () => { const k = +(s.dataset.tag ?? s.dataset.zeit); wahl[k] = wahl[k] || {}; if (s.dataset.tag != null) wahl[k].tag = s.value === "" ? null : +s.value; else wahl[k].zeit = s.value; s.classList.remove("ok", "nein"); woche(); });
+      $("[data-pr]", el).onclick = () => {
+        versuch++; let ok = 0;
+        t.nachrichten.forEach((m, k) => { const w = wahl[k] || {}, st = $(`[data-tag="${k}"]`, el), sz = $(`[data-zeit="${k}"]`, el), a1 = w.tag === m.tag, a2 = w.zeit === m.zeit; st.classList.add(a1 ? "ok" : "nein"); sz.classList.add(a2 ? "ok" : "nein"); if (a1 && a2) ok++; });
+        if (versuch === 1) T._kal = ok;
+        if (ok === t.nachrichten.length) { $(".fbx", el).innerHTML = `<div class="fbk gut">✅ Alle Termine stehen richtig im Kalender!</div>`; $("[data-pr]", el).remove(); $$("select", el).forEach(s => s.disabled = true); fertig(T._kal, t.nachrichten.length); }
+        else $(".fbx", el).innerHTML = `<div class="fbk">❌ ${t.nachrichten.length - ok} Termin(e) stimmen noch nicht. Hör noch einmal genau hin – vor allem auf Tag und Uhrzeit!</div>`;
+      };
+    },
+    sortieren(t, el, fertig) {
+      const ord = mischen(t.items.map((_, i) => i), T.a.id + "s"), wahl = {}; let versuch = 0;
+      el.innerHTML = `<div class="klein-h">Ordne jeden Zettel zu: ${t.kategorien.map(k => esc(k)).join(" · ")}</div>
+        <div class="pinn">${ord.map(i => `<div class="pi" data-pi="${i}" style="--r:${(hash("p" + i) % 7) - 3}deg"><div class="t">${esc(t.items[i][0])}</div><div class="u">${esc(t.items[i][1])}</div><div class="k">${t.kategorien.map((k, j) => `<button data-kat="${i}|${j}" title="${esc(k)}">${k.split(" ")[0]}</button>`).join("")}</div></div>`).join("")}</div>
+        <div class="knopf-reihe"><button class="btn zwei klein" data-de>🇩🇪 Übersetzung zeigen</button></div><div class="fbx" style="margin-top:8px"></div><button class="btn" data-pr style="margin-top:10px;width:100%">✔ Prüfen</button>`;
+      $("[data-de]", el).onclick = () => $(".pinn", el).classList.toggle("de-an");
+      $$("[data-kat]", el).forEach(b => b.onclick = () => { const [i, j] = b.dataset.kat.split("|").map(Number); wahl[i] = j; const pi = b.closest(".pi"); pi.classList.remove("ok", "nein"); $$("button", pi).forEach(x => x.classList.toggle("an", x === b)); });
+      $("[data-pr]", el).onclick = () => {
+        if (Object.keys(wahl).length < t.items.length) return toast("Bitte erst alle Zettel zuordnen.");
+        versuch++; let ok = 0; t.items.forEach((it, i) => { const pi = $(`[data-pi="${i}"]`, el), r = wahl[i] === it[2]; pi.classList.toggle("ok", r); pi.classList.toggle("nein", !r); if (r) ok++; });
+        if (versuch === 1) T._sort = ok;
+        if (ok === t.items.length) { $(".fbx", el).innerHTML = `<div class="fbk gut">✅ Alles sortiert! Die 🗑️-Zettel kannst du jetzt wegwerfen.</div>`; $("[data-pr]", el).remove(); $$("[data-kat]", el).forEach(b => b.disabled = true); fertig(T._sort, t.items.length); }
+        else $(".fbx", el).innerHTML = `<div class="fbk">❌ ${t.items.length - ok} Zettel ${t.items.length - ok === 1 ? "hängt" : "hängen"} noch falsch (rot). Tipp: Achte auf امروز, امشب, فوری – und auf ✅.</div>`;
+      };
+    },
+    zuordnen(t, el, fertig) {
+      const wahl = {}; let versuch = 0;
+      el.innerHTML = t.items.map((m, k) => `<div class="vn"><div class="wer">${esc(m.wer)}</div><button class="play" data-play="${k}">▶</button><span class="welle">${Array.from({ length: 26 }, (_, j) => `<i style="height:${6 + (hash(m.wer + j) % 20)}px"></i>`).join("")}</span><button class="btn zwei klein" data-txt="${k}">Text</button>
+          <div class="txt"><div class="fa" style="direction:rtl;text-align:right;font-size:1.1rem;line-height:1.8">${esc(m.fa)}</div><details><summary class="klein">Übersetzung</summary><div class="klein muted">${esc(m.de)}</div></details></div>
+          <div class="sel"><select data-z="${k}"><option value="">Was musst du tun? …</option>${mischen(t.aktionen.map((_, i) => i), T.a.id + k).map(i => `<option value="${i}">${esc(t.aktionen[i])}</option>`).join("")}</select></div></div>`).join("")
+        + `<div class="fbx" style="margin-top:8px"></div><button class="btn" data-pr style="margin-top:10px;width:100%">✔ Prüfen</button>`;
+      $$("[data-play]", el).forEach(b => b.onclick = () => { const k = +b.dataset.play, w = b.nextElementSibling; F.sprich(t.items[k].fa); w.classList.add("spielt"); setTimeout(() => w.classList.remove("spielt"), Math.min(12000, 1500 + t.items[k].fa.length * 70)); });
+      $$("[data-txt]", el).forEach(b => b.onclick = () => b.closest(".vn").classList.toggle("txt-an"));
+      $$("[data-z]", el).forEach(s => s.onchange = () => { wahl[+s.dataset.z] = s.value === "" ? null : +s.value; s.classList.remove("ok", "nein"); });
+      $("[data-pr]", el).onclick = () => {
+        versuch++; let ok = 0; t.items.forEach((m, k) => { const s = $(`[data-z="${k}"]`, el), r = wahl[k] === m.r; s.classList.add(r ? "ok" : "nein"); if (r) ok++; });
+        if (versuch === 1) T._zu = ok;
+        if (ok === t.items.length) { $(".fbx", el).innerHTML = `<div class="fbk gut">✅ Alles klar – du weißt, was zu tun ist!</div>`; $("[data-pr]", el).remove(); $$("select", el).forEach(s => s.disabled = true); fertig(T._zu, t.items.length); }
+        else $(".fbx", el).innerHTML = `<div class="fbk">❌ Noch nicht ganz. Hör dir die rot markierten Nachrichten noch einmal an.</div>`;
+      };
+    },
+    ordnen(t, el, fertig) {
+      const ord = mischen(t.zeilen.map((_, i) => i), T.a.id + "o"); let pos = 0, fehler = 0;
+      el.innerHTML = `<div class="handy"><div class="schirm"><div class="hk"><span class="av">🏢</span><div><div class="hn">خانم احمدی</div><div class="hs">im Treppenhaus</div></div></div><div class="verlauf"></div></div></div>
+        <div class="klein-h">Welcher Satz kommt als Nächstes? Tippe an.</div><div class="pool">${ord.map(i => `<button class="chip" data-z="${i}"><span class="wer">${t.zeilen[i][0] === "تو" ? "🙋 du" : "👩🏻 " + esc(t.zeilen[i][0])}</span><span class="fa">${esc(t.zeilen[i][1])}</span><span class="d">${esc(t.zeilen[i][2])}</span></button>`).join("")}</div>`;
+      const V = $(".verlauf", el);
+      $$("[data-z]", el).forEach(b => b.onclick = () => {
+        const i = +b.dataset.z;
+        if (i !== pos) { fehler++; b.classList.remove("wackel"); void b.offsetWidth; b.classList.add("wackel"); toast("Hmm – passt noch nicht. Was kommt davor?"); return; }
+        const z = t.zeilen[i], bl = document.createElement("div"); bl.className = "bl " + (z[0] === "تو" ? "ich" : "er"); bl.innerHTML = `${esc(z[1])}<span class="wk"><button>🔊</button></span>`; $("button", bl).onclick = () => F.sprich(z[1]); V.appendChild(bl); b.remove(); pos++;
+        if (pos === t.zeilen.length) fertig(Math.max(0, t.zeilen.length - fehler), t.zeilen.length);
+      });
+    }
+  };
+
+  /* ---------- Rückblick: erledigte Aufträge & Rückmeldungen ---------- */
+  function rueckblick(a) {
+    const e = ST.a[a.id] || {}, k = KOMM[a.id];
+    let h = `<div class="intro">${e.n ? `✅ ${e.p} von ${e.n} beim ersten Versuch richtig` : "✅ erledigt"} · ${new Date(e.ts || Date.now()).toLocaleDateString("de-DE")}</div>`;
+    const schreibTeile = []; a.teile.forEach((t, i) => { if (t.typ === "schreib") schreibTeile.push([i, t]); (t.verlauf || []).forEach(s => { if (s.schreib) schreibTeile.push([i, s.schreib]); }); });
+    schreibTeile.forEach(([i, t]) => { const txt = (e.txt || {})["t" + i]; if (!txt) return; h += `<div class="klein-h">Dein Text</div><div class="meintext">${esc(txt)}</div><div class="klein-h">Beispiel</div><div class="muster">${esc(t.muster)}</div>`; });
+    if (k) h += `<div class="lk-notiz"><b>💬 Rückmeldung deiner Lehrkraft</b>${k.korr ? `<div class="meintext" style="margin-top:6px">${esc(k.korr)}</div>` : ""}${k.text ? `<p style="margin:6px 0 0">${esc(k.text)}</p>` : ""}</div>`;
+    h += `<div class="knopf-reihe"><button class="btn zwei" id="nochmal">🔁 Noch einmal machen</button></div>`;
+    blatt(a, h);
+    if (k) { ST.a[a.id] = Object.assign({}, e, { gelesen: Date.now() }); lsSet(LS_KEY(), ST); }
+    $("#nochmal").onclick = () => oeffne(a);
+  }
+
+  /* =====================================================================
+     LEITUNG
+     ===================================================================== */
+  function startLeitung() {
+    $("#kopfTitel").textContent = "🗂️ Mein Schreibtisch – Leitung";
+    firebase.auth().onAuthStateChanged(u => {
+      if (!u) { app().innerHTML = `<div class="karte" style="margin-top:20px"><h2>Nur für Lehrkräfte</h2><p>Bitte zuerst in der <a href="konsole.html">Konsole</a> anmelden.</p></div>`; return; }
+      if (CODE) return hoereLeitung(CODE);
+      const alt = lsGet("farsi_sd_lk", []);
+      app().innerHTML = `<div class="karte" style="margin-top:18px"><h2 style="margin-top:0">🗂️ Mein Schreibtisch – Hausaufgabe</h2>
+        <p>Jede/r bekommt außerdem eine eigene <b>persische Redewendung</b>, die er/sie im nächsten Unterricht erklärt und mit einer kleinen Geschichte vorstellt.<br>12 Aufträge rund um den Alltag (Vermieter-Chat, Einkaufsliste, Sprachnachrichten & Kalender, Rechnung, Post-its, Nachbarin, formelle E-Mail, Einladung, Anrufbeantworter, Sprichwörter, Tagebuch) – ca. 90 Minuten, jede/r für sich, in Etappen möglich. Du siehst den Fortschritt und alle Texte und kannst Rückmeldung geben.</p>
+        <div class="knopf-reihe"><button class="btn" id="neu">➕ Neue Hausaufgabe anlegen</button><a class="btn zwei" href="schreibtisch.html?probe=1" target="_blank">👀 Selbst ausprobieren</a></div>
+        ${alt.length ? `<div class="klein-h">Frühere Hausaufgaben</div>${alt.map(x => `<div><a href="?leitung=1&code=${x.c}">Code ${x.c}</a> <span class="klein muted">· ${new Date(x.t).toLocaleDateString("de-DE")}</span></div>`).join("")}` : ""}</div>`;
+      $("#neu").onclick = async () => {
+        try { const c = await LT.neueRunde(gRef, { erstellt: Date.now(), phase: "spiel", titel: "Mein Schreibtisch" }); lsSet("farsi_sd_lk", [{ c, t: Date.now() }].concat(alt).slice(0, 12)); location.href = "?leitung=1&code=" + c; }
+        catch (e) { toast("Das hat nicht geklappt: " + (e.message || e)); }
+      };
+    });
+  }
+  let LK_DETAIL = null;
+  function hoereLeitung(c) {
+    gRef(c).on("value", s => { G = s.val(); if (!G) { app().innerHTML = `<div class="karte" style="margin-top:20px">Diesen Code gibt es nicht.</div>`; return; } if (document.activeElement && /TEXTAREA|INPUT/.test(document.activeElement.tagName)) return; zeichneLeitung(); });
+  }
+  function zeichneLeitung() {
+    const A = AUFG(), SPL = G.spieler || {}, TM = G.teams || {}, KM = G.kommentar || {}, url = location.origin + location.pathname + "?code=" + CODE;
+    const ids = Object.keys(SPL).sort((x, y) => (SPL[x].ts || 0) - (SPL[y].ts || 0));
+    let h = `<div class="karte" style="margin-top:16px"><div class="lk-grid"><div><div class="klein muted">Code für die Teilnehmenden</div><div class="lk-code">${CODE}</div>
+        <div class="klein" style="word-break:break-all">${esc(url)}</div>
+        <div class="knopf-reihe"><button class="btn zwei klein" id="kopie">📋 Text für die Gruppe kopieren</button><a class="btn zwei klein" href="schreibtisch.html?probe=1" target="_blank">👀 Vorschau</a></div>
+        <div style="margin-top:10px"><label class="klein">📌 Abgabe bis: <input class="feld" id="bis" style="max-width:200px;padding:4px 8px" value="${esc(G.bis || "")}" placeholder="z. B. Mo, 7.12."></label></div></div><div id="qr"></div></div></div>`;
+    h += `<div class="karte" style="margin-top:12px;overflow:auto"><h3 style="margin-top:0">📊 Fortschritt (${ids.length} TN)</h3>${ids.length ? `<table class="lk-tab"><tr><th>Name</th>${A.map(a => `<th title="${esc(a.titel)}">${a.icon}</th>`).join("")}<th>Σ</th><th style="text-align:right">📜 Redewendung</th></tr>
+      ${ids.map(id => { const e = TM[id] || {}, n = A.filter(a => e[a.id]).length; return `<tr><td><b>${esc(SPL[id].name)}</b></td>${A.map(a => { const x = e[a.id]; if (!x) return `<td class="muted">·</td>`; const tx = x.txt && Object.keys(x.txt).length, km = (KM[id] || {})[a.id]; return `<td class="zelle ${x.n && x.p === x.n ? "ok" : ""}" data-d="${id}|${a.id}">${tx ? (km ? "💬" : "✍️") : x.n ? x.p + "/" + x.n : "✓"}</td>`; }).join("")}<td><b>${n}/${A.length}</b></td><td class="fa" style="text-align:right;white-space:nowrap" title="${esc(D.redewendungen[rwIndex(SPL, id)].de)}">${esc(D.redewendungen[rwIndex(SPL, id)].fa)}</td></tr>`; }).join("")}</table>
+      <p class="klein muted">✍️ = Text abgegeben (antippen zum Lesen & Kommentieren) · 💬 = schon kommentiert · Zahlen = richtig beim ersten Versuch</p>` : `<p class="muted">Noch niemand dabei. Schick den Code an die Gruppe!</p>`}</div><div id="detail"></div>`;
+    app().innerHTML = h;
+    try { new QRCode($("#qr"), { text: url, width: 140, height: 140 }); } catch (e) { }
+    $("#kopie").onclick = () => { const t = `🗂️ Hausaufgabe „Mein Schreibtisch“ (ca. 90 Min., in Etappen möglich)${G.bis ? " – bis " + G.bis : ""}\n${url}\nCode: ${CODE} · mit deinem Vornamen anmelden. Du bekommst dort auch deine persische Redewendung 📜, die du nächste Woche im Unterricht erklärst. Viel Spaß beim Aufräumen! 🙂`; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast("📋 Kopiert!")).catch(() => prompt("Bitte kopieren:", t)); };
+    $("#bis").onchange = e => gRef(CODE).child("bis").set(e.target.value.trim() || null);
+    $$("[data-d]").forEach(z => z.onclick = () => { LK_DETAIL = z.dataset.d; zeigeDetail(); $("#detail").scrollIntoView({ behavior: "smooth" }); });
+    if (LK_DETAIL) zeigeDetail();
+  }
+  function zeigeDetail() {
+    const [id, aid] = LK_DETAIL.split("|"), a = AUFG().find(x => x.id === aid), e = ((G.teams || {})[id] || {})[aid], km = ((G.kommentar || {})[id] || {})[aid] || {};
+    if (!a || !e) return;
+    let h = `<div class="karte lk-detail" style="margin-top:12px"><h3 style="margin-top:0">${a.icon} ${esc(a.titel)} – ${esc(((G.spieler || {})[id] || {}).name || "?")}</h3><p class="klein muted">${e.n ? `${e.p} von ${e.n} beim ersten Versuch richtig · ` : ""}${new Date(e.ts).toLocaleString("de-DE")}</p>`;
+    const auftr = []; a.teile.forEach((t, i) => { if (t.typ === "schreib") auftr.push([i, t]); (t.verlauf || []).forEach(s => { if (s.schreib) auftr.push([i, s.schreib]); }); });
+    const txt = e.txt || {};
+    auftr.forEach(([i, t]) => { if (!txt["t" + i]) return; h += `<div class="klein-h">Auftrag</div><div class="klein">${esc(t.auftrag)}</div><div class="klein-h">Text</div><div class="meintext tx">${esc(txt["t" + i])}</div>`; });
+    if (Object.keys(txt).length) {
+      const ersterText = Object.values(txt)[0];
+      h += `<div class="klein-h">✏️ Korrigierte Fassung (optional)</div><textarea class="fa-ein" id="korr" dir="rtl">${esc(km.korr || ersterText)}</textarea>
+        <div class="tastbox">${tastHtml()}</div>
+        <div class="klein-h">💬 Kommentar</div><textarea class="feld" id="kom" style="width:100%;min-height:70px;box-sizing:border-box" placeholder="z. B. Sehr höflich! Achte auf …">${esc(km.text || "")}</textarea>
+        <div class="knopf-reihe"><button class="btn" id="komSpeichern">💾 Rückmeldung senden</button>${km.ts ? `<span class="klein muted">zuletzt gesendet ${new Date(km.ts).toLocaleString("de-DE")}</span>` : ""}</div>`;
+      if (km.korr) h += `<div class="klein-h">Änderungen</div><div class="meintext">${SW.diff(ersterText, km.korr).map(x => x.art === "gleich" ? esc(x.t) : `<span style="${x.art === "weg" ? "color:var(--granat);text-decoration:line-through" : "color:var(--gruen);font-weight:800"}">${esc(x.t)}</span>`).join(" ")}</div>`;
+    } else h += `<p class="muted">Bei diesem Auftrag gibt es keinen freien Text – nur Übungen mit automatischer Auswertung.</p>`;
+    h += `</div>`;
+    $("#detail").innerHTML = h;
+    const korr = $("#korr");
+    if (korr) {
+      $$("[data-taste]", $("#detail")).forEach(b => { b.onmousedown = ev => ev.preventDefault(); b.onclick = () => { const k = b.dataset.taste; if (k === "⌫") { const s = korr.selectionStart; if (s > 0) { korr.value = korr.value.slice(0, s - 1) + korr.value.slice(s); korr.setSelectionRange(s - 1, s - 1); } } else einfuegen(korr, k.replace(/^ـ/, "")); }; });
+      $("#komSpeichern").onclick = () => { const k = korr.value.trim(), t = $("#kom").value.trim(), orig = Object.values(txt)[0];
+        gRef(CODE).child(`kommentar/${id}/${aid}`).set({ korr: k && k !== orig ? k : null, text: t || null, ts: Date.now() }).then(() => { toast("✅ Rückmeldung gesendet"); document.activeElement.blur(); zeichneLeitung(); }).catch(err => toast("Fehler: " + err.message)); };
+    }
+  }
+
+  /* ---------- Start ---------- */
+  F.initFB();
+  laden().then(() => {
+    if (LEITUNG) return startLeitung();
+    if (PROBE) { $("#kopfInfo").textContent = "👀 Vorschau – wird nicht gespeichert"; CODE = null; return starteTisch({ id: "probe", name: "Vorschau" }); }
+    zeichneStart();
+    const n = lsGet("farsi_sd_name", ""); if (CODE && n) beitreten(CODE, n);
+  }).catch(e => { app().innerHTML = `<div class="karte" style="margin-top:20px">Konnte die Aufgaben nicht laden.<br><span class="klein muted">${esc(e.message || e)}</span></div>`; });
+  $("#sheet").addEventListener("click", e => { if (e.target.id === "sheet") $("#zu") && $("#zu").click(); });
+})();
+</script>
+</body>
+</html>
