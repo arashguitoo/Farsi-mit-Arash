@@ -278,6 +278,218 @@
    ]
   },
   {
+   "id": "s01m",
+   "titel": "Etwa nicht? – مَگَر und چِرا",
+   "vorschau": "مَگَر … ؟",
+   "karten": [
+    {
+     "typ": "info",
+     "titel": "مَگَر – „etwa …?“",
+     "stil": "merke",
+     "text": "<p>Mit <span class='fa'>مَگَر</span> <i>magar</i> am Anfang zeigt die Frage <b>Überraschung</b>: Man hat etwas anderes erwartet. Auf Deutsch: <b>„etwa …?“</b> oder <b>„… denn nicht?“</b></p><p>Besonders oft mit <b>verneintem</b> Verb: <span class='fa'>مَگَر تو قَهوِه نِمی‌نوشی؟</span> – Trinkst du <b>etwa keinen</b> Kaffee? (Ich dachte, du trinkst welchen.)</p><p class='klein'>Umgangssprache: <span class='fa'>مَگه</span> <i>mage</i> (ugs.).</p>",
+     "beispiele": [
+      {
+       "fa": "مَگَر تو قَهوِه نِمی‌نوشی؟",
+       "tr": "magar to ghahwe nemīnūschī?",
+       "de": "Trinkst du etwa keinen Kaffee?",
+       "emoji": "☕"
+      },
+      {
+       "fa": "مَگَر اِمروز کِلاس نَداریم؟",
+       "tr": "magar emrūz kelās nadārīm?",
+       "de": "Haben wir heute etwa keinen Unterricht?",
+       "emoji": "📚"
+      },
+      {
+       "fa": "مَگَر او در تِهران زِندِگی می‌کُنَد؟",
+       "tr": "magar ū dar tehrān zendegī mīkonad?",
+       "de": "Wohnt er/sie etwa in Teheran?",
+       "emoji": "🏙️"
+      },
+      {
+       "fa": "مَگَر تو خَستِه نیستی؟",
+       "tr": "magar to chaste nīstī?",
+       "de": "Bist du etwa nicht müde?",
+       "emoji": "😴"
+      }
+     ]
+    },
+    {
+     "typ": "info",
+     "titel": "Die Antwort: چِرا = doch!",
+     "text": "<p>Auf eine <b>verneinte</b> Frage – mit oder ohne <span class='fa'>مَگَر</span> – antwortet man:</p><p>✅ Das Gegenteil stimmt → <span class='fa'>چِرا</span> <i>tscherā</i> = <b>doch!</b><br>❌ Die Verneinung stimmt → <span class='fa'>نَه</span> <i>na</i> = <b>nein</b></p><p class='klein'>Achtung: Am <b>Anfang einer Frage</b> heißt <span class='fa'>چِرا</span> „warum“: <span class='fa'>چِرا نِمی‌آیی؟</span> – Warum kommst du nicht?</p>",
+     "beispiele": [
+      {
+       "fa": "مَگَر تو آلمانی نیستی؟ – چِرا، آلمانی هَستَم.",
+       "tr": "magar to ālmānī nīstī? – tscherā, ālmānī hastam.",
+       "de": "Bist du etwa kein/e Deutsche/r? – Doch, ich bin Deutsche/r.",
+       "emoji": "🇩🇪"
+      },
+      {
+       "fa": "مَگَر تو آلمانی نیستی؟ – نَه، اُتریشی هَستَم.",
+       "tr": "magar to ālmānī nīstī? – na, otrīschī hastam.",
+       "de": "Bist du etwa kein/e Deutsche/r? – Nein, ich bin Österreicher/in.",
+       "emoji": "🇦🇹"
+      },
+      {
+       "fa": "تو چای نِمی‌نوشی؟ – چِرا، هَر روز می‌نوشَم.",
+       "tr": "to tschāy nemīnūschī? – tscherā, har rūz mīnūscham.",
+       "de": "Trinkst du keinen Tee? – Doch, jeden Tag.",
+       "emoji": "🍵"
+      },
+      {
+       "fa": "چِرا نِمی‌آیی؟ – چون کار دارَم.",
+       "tr": "tscherā nemīāyī? – tschon kār dāram.",
+       "de": "Warum kommst du nicht? – Weil ich zu tun habe.",
+       "emoji": "🤔"
+      }
+     ]
+    },
+    {
+     "typ": "wahl",
+     "titel": "مَگَر, چِرا oder نَه?",
+     "fragen": [
+      {
+       "frage": "„Trinkst du <b>etwa keinen</b> Tee?“",
+       "optionen": [
+        "آیا تو چای می‌نوشی؟",
+        "مَگَر تو چای نِمی‌نوشی؟",
+        "چِرا تو چای نِمی‌نوشی؟"
+       ],
+       "richtig": 1,
+       "optFa": true,
+       "erkl": "<span class='fa'>چِرا</span> am Anfang heißt „warum“ – „etwa“ ist <span class='fa'>مَگَر</span>."
+      },
+      {
+       "frage": "<span class='fa'>مَگَر تو گُرُسنِه نیستی؟</span> – Du <b>bist</b> hungrig. Was antwortest du?",
+       "optionen": [
+        "نَه، گُرُسنِه هَستَم.",
+        "بَله، گُرُسنِه نیستَم.",
+        "چِرا، گُرُسنِه هَستَم."
+       ],
+       "richtig": 2,
+       "optFa": true
+      },
+      {
+       "frage": "<span class='fa'>مَگَر تو گُرُسنِه نیستی؟</span> – Du bist <b>nicht</b> hungrig. Was antwortest du?",
+       "optionen": [
+        "نَه، گُرُسنِه نیستَم.",
+        "چِرا، گُرُسنِه نیستَم.",
+        "چِرا، هَستَم."
+       ],
+       "richtig": 0,
+       "optFa": true
+      },
+      {
+       "frage": "Was bedeutet <span class='fa'>مَگَر</span> am Anfang einer Frage?",
+       "optionen": [
+        "warum",
+        "oder nicht",
+        "etwa (Überraschung)"
+       ],
+       "richtig": 2
+      },
+      {
+       "frage": "<span class='fa'>چِرا نِمی‌آیی؟</span>",
+       "optionen": [
+        "Kommst du etwa nicht?",
+        "Warum kommst du nicht?",
+        "Doch, du kommst."
+       ],
+       "richtig": 1
+      },
+      {
+       "frage": "<span class='fa'>مَگَر اِمروز کِلاس نَداریم؟</span> – Doch, um zehn! Was sagst du?",
+       "optionen": [
+        "چِرا، ساعَتِ دَه.",
+        "نَه، ساعَتِ دَه.",
+        "مَگَر، ساعَتِ دَه."
+       ],
+       "richtig": 0,
+       "optFa": true
+      }
+     ]
+    },
+    {
+     "typ": "paare",
+     "titel": "Frage ↔ Antwort",
+     "links": "x",
+     "paare": [
+      {
+       "fa": "مَگَر تو ماشین نَداری؟",
+       "x": "چِرا، یِک ماشینِ قَدیمی دارَم.",
+       "de": ""
+      },
+      {
+       "fa": "مَگَر او ایرانی نیست؟",
+       "x": "نَه، اَفغانی اَست.",
+       "de": ""
+      },
+      {
+       "fa": "چِرا دیر می‌آیی؟",
+       "x": "چون اُتوبوس دیر می‌آیَد.",
+       "de": ""
+      },
+      {
+       "fa": "تو تِلِویزیون نِمی‌بینی؟",
+       "x": "نَه، هیچ‌وَقت نِمی‌بینَم.",
+       "de": ""
+      }
+     ]
+    },
+    {
+     "typ": "bauen",
+     "titel": "Baue die Frage",
+     "trenner": " ",
+     "woerter": [
+      {
+       "fa": "مَگَر تو فارسی نِمی‌خوانی؟",
+       "tr": "magar to fārsī nemīchānī?",
+       "de": "Lernst du etwa kein Persisch?",
+       "teile": [
+        "مَگَر",
+        "تو",
+        "فارسی",
+        "نِمی‌خوانی؟"
+       ],
+       "extra": [
+        "چِرا"
+       ]
+      },
+      {
+       "fa": "مَگَر شُما فَردا کار نِمی‌کُنید؟",
+       "tr": "magar schomā fardā kār nemīkonīd?",
+       "de": "Arbeiten Sie morgen etwa nicht?",
+       "teile": [
+        "مَگَر",
+        "شُما",
+        "فَردا",
+        "کار",
+        "نِمی‌کُنید؟"
+       ],
+       "extra": [
+        "آیا"
+       ]
+      },
+      {
+       "fa": "چِرا، هَر روز می‌خوانَم.",
+       "tr": "tscherā, har rūz mīchānam.",
+       "de": "Doch, ich lerne jeden Tag.",
+       "teile": [
+        "چِرا،",
+        "هَر",
+        "روز",
+        "می‌خوانَم."
+       ],
+       "extra": [
+        "نَه،"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "s02",
    "titel": "Wer? Was?",
    "vorschau": "چه کَسی؟ چه؟",

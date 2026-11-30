@@ -114,6 +114,16 @@
   .vl-opt .e{font-size:1.6rem}.vl-opt .t{flex:1}.vl-opt .t .fa{font-size:1.15rem;line-height:1.8}
   .vl-opt.an{border-color:var(--lapis);background:var(--lapis-hell)}.vl-opt.ok{border-color:var(--gruen);background:var(--gruen-hell)}.vl-opt.nein{border-color:var(--granat);background:var(--granat-hell)}
   .vl-opt:disabled{cursor:default}
+  .lb-herz{letter-spacing:1px;white-space:nowrap}
+  .lb-tab{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin-top:8px}
+  .lb-tab>div{background:#fff;border:1px solid var(--linie);border-radius:10px;padding:6px 10px;display:flex;justify-content:space-between;gap:6px;font-weight:700}
+  .lb-tab>div.dran{border-color:var(--safran);box-shadow:0 0 0 2px var(--safran)}.lb-tab>div.tot{opacity:.5}
+  .lb-wort{font-family:var(--fa);direction:rtl;text-align:center;font-size:2.2rem;line-height:1.7;margin:6px 0}
+  .lb-o{display:block;width:100%;background:#fff;border:2px solid var(--linie);border-radius:12px;padding:12px 14px;margin:7px 0;font:inherit;font-weight:700;font-size:1.1rem;text-align:left;color:inherit;cursor:pointer}
+  .lb-o b{color:var(--tinte2);margin-right:8px}.lb-o.ok{border-color:var(--gruen);background:var(--gruen-hell)}.lb-o.nein{border-color:var(--granat);background:var(--granat-hell)}.lb-o:disabled{cursor:default}
+  .lg-n{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+  .lg-n button{border:2px solid var(--linie);background:#fff;border-radius:14px;padding:16px 4px;font:inherit;font-size:1.25rem;font-weight:800;cursor:pointer;color:inherit}
+  .lg-n button.an{border-color:var(--lapis);background:var(--lapis-hell)}.lg-n button.ok{border-color:var(--gruen);background:var(--gruen-hell)}.lg-n button.nein{border-color:var(--granat);background:var(--granat-hell)}
   .vl-n{font-weight:800;color:var(--tinte2);font-size:.9rem;white-space:nowrap}
   .vl-text .fa-g{font-size:1.35rem;line-height:2}
 </style>
@@ -141,8 +151,8 @@
 window.UNTERRICHT = (function () {
   const INTERAKTIV = ["paare", "wahl", "bauen", "sortieren", "finden", "lesen", "ordnen", "memory", "tempo", "zuordnen"];
   const TAFEL = ["info", "text", "buchstaben"];
-  const TYP_ICON = { paare: "🔗", wahl: "☑️", bauen: "🧱", sortieren: "🗂️", finden: "🔍", lesen: "📖", ordnen: "🔢", memory: "🃏", tempo: "⚡", zuordnen: "🧩", interview: "🗣️", puzzle: "🧩", sprechen: "🎤", partner: "👥", weg: "🗺️", rolle: "🎭", quiz: "🏆", vorlesen: "📢", dialog: "💬" };
-  const TYP_NAME = { paare: "Paare finden", wahl: "Quiz", bauen: "Bauen", sortieren: "Sortieren", finden: "Finden", lesen: "Lesen", ordnen: "Ordnen", memory: "Memory", tempo: "Blitz", zuordnen: "Zuordnen", interview: "Partner-Interview", puzzle: "Vorlesen & ordnen", sprechen: "Sprechrunde", partner: "Partnergespräch", weg: "Stadtplan-Spiel", rolle: "Rollenspiel mit Geheimauftrag", quiz: "Quiz für alle (wie Kahoot)", vorlesen: "Vorlesen & entscheiden", dialog: "Dialog rekonstruieren (Gruppen)" };
+  const TYP_ICON = { paare: "🔗", wahl: "☑️", bauen: "🧱", sortieren: "🗂️", finden: "🔍", lesen: "📖", ordnen: "🔢", memory: "🃏", tempo: "⚡", zuordnen: "🧩", interview: "🗣️", puzzle: "🧩", sprechen: "🎤", partner: "👥", weg: "🗺️", rolle: "🎭", quiz: "🏆", vorlesen: "📢", dialog: "💬", leben: "❤️", luege: "🕵️" };
+  const TYP_NAME = { leben: "Leben-Spiel", luege: "Lügendetektor", paare: "Paare finden", wahl: "Quiz", bauen: "Bauen", sortieren: "Sortieren", finden: "Finden", lesen: "Lesen", ordnen: "Ordnen", memory: "Memory", tempo: "Blitz", zuordnen: "Zuordnen", interview: "Partner-Interview", puzzle: "Vorlesen & ordnen", sprechen: "Sprechrunde", partner: "Partnergespräch", weg: "Stadtplan-Spiel", rolle: "Rollenspiel mit Geheimauftrag", quiz: "Quiz für alle (wie Kahoot)", vorlesen: "Vorlesen & entscheiden", dialog: "Dialog rekonstruieren (Gruppen)" };
   const hash = s => { let h = 2166136261; for (const c of String(s)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
   function rng(seed) { let a = hash(seed); return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
   function mischen(a, r) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
@@ -437,9 +447,11 @@ window.UNTERRICHT = (function () {
     else if (a.typ === "quiz") h += quizLeitung(a, false);
     else if (a.typ === "vorlesen") h += vlLeitung(a, false);
     else if (a.typ === "dialog") h += dlgLeitung(a, false);
+    else if (a.typ === "leben") h += lbLeitung(a, false);
+    else if (a.typ === "luege") h += lgLeitung(a, false);
     else if (a.typ === "interview" || a.typ === "partner") { const P = U.paare(ids, G.aufgabe.id); h += `<div class="fort">${P.gruppen.map(g => `<span>${g.map(name).join(" ↔ ")}</span>`).join("")}</div>`; }
     const fertig = ids.filter(id => E[id] && E[id].fertig != null || E[id] && E[id].n != null);
-    if (!["puzzle", "sprechen", "weg", "rolle", "quiz", "vorlesen", "dialog"].includes(a.typ)) h += `<div class="fort">${ids.map(id => { const e = E[id]; return `<span class="${e && (e.n != null || e.fertig) ? "ok" : ""}">${esc(name(id))}${e && e.n ? " " + e.p + "/" + e.n : e && e.fertig ? " ✓" : ""}</span>`; }).join("")}</div><p class="klein muted">${fertig.length} von ${ids.length} fertig</p>`;
+    if (!["puzzle", "sprechen", "weg", "rolle", "quiz", "vorlesen", "dialog", "leben", "luege"].includes(a.typ)) h += `<div class="fort">${ids.map(id => { const e = E[id]; return `<span class="${e && (e.n != null || e.fertig) ? "ok" : ""}">${esc(name(id))}${e && e.n ? " " + e.p + "/" + e.n : e && e.fertig ? " ✓" : ""}</span>`; }).join("")}</div><p class="klein muted">${fertig.length} von ${ids.length} fertig</p>`;
     return h + `</div>`;
   }
   /* große Ansicht laufender Spezial-Aufgaben */
@@ -461,6 +473,8 @@ window.UNTERRICHT = (function () {
     if (a.typ === "rolle") return `<h2 style="margin:6px 0">🎭 ${esc(a.titel)}</h2>${rolleStand(a, true)}`;
     if (a.typ === "quiz") return quizLeitung(a, true);
     if (a.typ === "vorlesen") return vlLeitung(a, true);
+    if (a.typ === "leben") return lbLeitung(a, true);
+    if (a.typ === "luege") return lgLeitung(a, true);
     if (a.typ === "dialog") return `<h2 style="margin:6px 0">💬 ${esc(a.titel)}</h2><p>Jede Gruppe hat einen Dialog – aber jede/r nur einen Teil der Sätze. Lest eure Sätze laut vor und findet gemeinsam die Reihenfolge. Wer den nächsten Satz hat, tippt ihn an. Danach spielt ihr den Dialog mit verteilten Rollen.</p>${dlgLeitung(a, true)}`;
     if (a.typ === "sprechen") {
       const g = G.aufgabe.gezogen || [], jetzt = g[g.length - 1];
@@ -587,6 +601,131 @@ window.UNTERRICHT = (function () {
     else if (mein != null) h += `<p class="klein muted" style="text-align:center">Du kannst bis zur Auflösung noch ändern.</p>`;
     return h;
   }
+
+  /* ---------- ❤️ Leben-Spiel: reihum ein Wort, 3 Übersetzungen, jede/r hat 5 Leben ---------- */
+  const lbMax = a => a.leben || 5, lbSek = a => a.sek || 15, lbZiel = a => a.bonusZiel || 4, lbBonusN = a => a.bonus || 5;
+  const lbF = id => ((G.aufgabe.f || {})[id]) || 0, lbOk = id => ((G.aufgabe.ok || {})[id]) || 0, lbBon = id => ((ergebnisse()[id] || {}).bonus) || 0;
+  const lbLeben = (a, id) => Math.max(0, Math.min(lbMax(a), lbMax(a) - lbF(id) + lbBon(id)));
+  const lbHerz = (a, id) => { const n = lbLeben(a, id); return `<span class="lb-herz">${"❤️".repeat(n)}${"🤍".repeat(lbMax(a) - n)}</span>`; };
+  let LBP = null;
+  function lbFrage(a, nr, seed) {
+    if (!LBP || LBP.id !== G.aufgabe.id) LBP = { id: G.aufgabe.id, p: U.mischen(a.pool.map((_, i) => i), U.rng(G.aufgabe.id + "lb")) };
+    const w = seed ? Math.floor(U.rng(seed)() * a.pool.length) : LBP.p[nr % LBP.p.length], it = a.pool[w], r = U.rng((seed || G.aufgabe.id) + "|" + nr);
+    const wz = t => t.split(/\s+/).length, n0 = wz(it.de), alle = a.pool.map((_, i) => i).filter(i => i !== w && a.pool[i].k === it.k && a.pool[i].de !== it.de), nah = alle.filter(i => Math.abs(wz(a.pool[i].de) - n0) <= 1), gleich = nah.length >= 2 ? nah : alle;
+    return { w, it, opts: U.mischen([w].concat(U.mischen(gleich, r).slice(0, 2)), r) };
+  }
+  function lbNaechster(a, nach) { const alle = reihe(), i = alle.indexOf(nach); for (let k = 1; k <= alle.length; k++) { const c = alle[(i + k + alle.length * 2) % alle.length]; if (lbLeben(a, c) > 0) return c; } return null; }
+  function lbRang(a) { return reihe().slice().sort((x, y) => (lbLeben(a, y) - lbLeben(a, x)) || (lbOk(y) - lbOk(x))); }
+  function lbTabelle(a, dran) { return `<div class="lb-tab">${reihe().map(id => `<div class="${id === dran ? "dran" : ""} ${lbLeben(a, id) ? "" : "tot"}"><span>${id === dran ? "👉 " : ""}${esc(name(id))}</span>${lbHerz(a, id)}</div>`).join("")}</div>`; }
+  function lbOptionen(a, Z, modus, kann) {
+    const F = lbFrage(a, Z.nr);
+    return F.opts.map((oi, k) => { let c = ""; if (Z.erg != null) c = oi === F.w ? "ok" : (Z.wahl === oi ? "nein" : ""); return `<button class="lb-o ${c}" data-lb="${oi}" ${kann && Z.erg == null ? "" : "disabled"}><b>${"ABC"[k]}</b>${esc(a.pool[oi].de)}</button>`; }).join("");
+  }
+  function lbErgText(a, Z, ich) { const F = lbFrage(a, Z.nr), wer = ich ? "" : esc(name(Z.pid)) + ": "; return Z.erg === 1 ? `<div class="ich-dran" style="background:var(--gruen)">✅ ${wer}Richtig!</div>` : `<div class="ich-dran" style="background:var(--granat)">${wer}${Z.erg === -1 ? "⏱ Zeit um" : "❌ Falsch"} – ein Leben weniger</div><p style="text-align:center;margin:6px 0"><span class="fa">${esc(F.it.fa)}</span> = <b>${esc(F.it.de)}</b></p>`; }
+  function lbLeitung(a, lw) {
+    const A = G.aufgabe, Z = A.zug, ids = reihe();
+    let h = lw ? `<h2 style="margin:6px 0">❤️ ${esc(a.titel)}</h2>` : "";
+    if (A.ende) { return h + `<h3>🏁 Endstand</h3>` + lbRang(a).map((id, i) => `<div class="qz-rang"><span>${["🥇", "🥈", "🥉"][i] || (i + 1) + "."} ${esc(name(id))}</span><span>${lbHerz(a, id)} · ${lbOk(id)} richtig</span></div>`).join(""); }
+    if (!Z) return h + `<p>Reihum bekommt jede/r ein persisches Wort oder einen Satz mit drei Übersetzungen. Richtig = weiter, falsch = ein Leben weniger. Wer keine Leben mehr hat, holt sich mit einer Extra-Übung auf dem Handy ein Leben zurück.</p>${lbTabelle(a)}<div class="btnreihe" style="margin-top:10px"><button class="btn" data-lbstart="1" ${ids.length ? "" : "disabled"}>▶ Spiel starten</button></div>`;
+    if (!Z.pid) h += `<div class="meldung">😵 Gerade hat niemand mehr Leben – alle machen die Extra-Übung auf dem Handy. Sobald jemand ein Leben zurückhat, geht es weiter.</div>`;
+    else {
+      const F = lbFrage(a, Z.nr);
+      h += `<div class="name-gross" style="font-size:1.6rem">🎯 ${esc(name(Z.pid))}</div><div class="lb-wort">${esc(F.it.fa)}</div>`;
+      if (Z.erg == null) h += `<div class="qz-uhr" data-bis="${Z.t + lbSek(a) * 1000}">${lbSek(a)}</div>`;
+      h += lbOptionen(a, Z, "lk", false);
+      if (Z.erg != null) h += lbErgText(a, Z);
+    }
+    h += lbTabelle(a, Z.pid);
+    const tot = ids.filter(id => !lbLeben(a, id));
+    if (tot.length) h += `<p class="klein muted">🩹 Extra-Übung gerade: ${tot.map(name).map(esc).join(", ")}</p>`;
+    h += `<div class="btnreihe" style="margin-top:8px"><button class="btn zwei klein" data-lbpause="1">${A.pause ? "▶ weiter" : "⏸ Pause"}</button><button class="btn zwei klein" data-lbskip="1">⏭ überspringen</button><button class="btn klein" data-lbende="1">🏁 Spiel beenden</button></div>`;
+    return h;
+  }
+  function lbTN(a) {
+    const A = G.aufgabe, Z = A.zug, leben = lbLeben(a, ME.id);
+    let h = `<div style="text-align:center;margin:6px 0">${lbHerz(a, ME.id)} <span class="klein muted">· ${lbOk(ME.id)} richtig</span></div>`;
+    if (A.ende) { const r = lbRang(a), pl = r.indexOf(ME.id) + 1; return h + `<div class="karte" style="text-align:center"><div style="font-size:3rem">${["🥇", "🥈", "🥉"][pl - 1] || "🎉"}</div><h2>Platz ${pl} von ${r.length}</h2></div>`; }
+    if (!leben) {
+      if (!LOK.lb || LOK.lb.bon !== lbBon(ME.id)) LOK.lb = { bon: lbBon(ME.id), i: 0, ok: 0, seed: ME.id + Date.now(), gew: null };
+      const B = LOK.lb, n = lbBonusN(a);
+      if (B.i >= n) return h + `<div class="karte" style="text-align:center"><h3>🩹 Extra-Übung</h3><p>${B.ok} von ${n} richtig – du brauchst ${lbZiel(a)}.</p><button class="btn" id="lbNeu">🔁 Noch einmal</button></div>`;
+      const F = lbFrage(a, B.i, B.seed);
+      return h + `<div class="meldung">🩹 <b>Keine Leben mehr!</b> Schaff ${lbZiel(a)} von ${n} richtig – dann bekommst du ein Leben zurück.</div><div class="klein muted" style="text-align:center">Frage ${B.i + 1} von ${n} · ${B.ok} richtig</div><div class="lb-wort">${esc(F.it.fa)}</div>
+        ${F.opts.map((oi, k) => { let c = ""; if (B.gew != null) c = oi === F.w ? "ok" : (B.gew === oi ? "nein" : ""); return `<button class="lb-o ${c}" data-lbx="${oi}" ${B.gew != null ? "disabled" : ""}><b>${"ABC"[k]}</b>${esc(a.pool[oi].de)}</button>`; }).join("")}`;
+    }
+    if (!Z) return h + `<div class="karte" style="text-align:center"><div style="font-size:3rem">❤️</div><h2>Gleich geht’s los!</h2><p>Du bekommst ein persisches Wort und tippst die richtige Übersetzung an. Achtung: nur, wenn du dran bist!</p></div>`;
+    if (!Z.pid) return h + `<div class="meldung">Kurze Pause – gleich geht’s weiter.</div>`;
+    const F = lbFrage(a, Z.nr), ich = Z.pid === ME.id;
+    h += ich ? (Z.erg == null ? `<div class="ich-dran">🎯 Du bist dran!</div>` : "") : `<div class="meldung">👀 <b>${esc(name(Z.pid))}</b> ist dran – denk mit!</div>`;
+    h += `<div class="lb-wort">${esc(F.it.fa)}</div>`;
+    if (Z.erg == null) h += `<div class="qz-uhr" data-bis="${Z.t + lbSek(a) * 1000}">${lbSek(a)}</div>`;
+    h += lbOptionen(a, Z, "tn", ich);
+    if (Z.erg != null) h += lbErgText(a, Z, ich);
+    return h;
+  }
+  function verdrahteLeben(a) {
+    const Z = G.aufgabe.zug;
+    $$("[data-lb]").forEach(b => b.onclick = () => { if (!Z || Z.pid !== ME.id || Z.erg != null) return; $$("[data-lb]").forEach(x => { x.disabled = true; }); b.classList.add("an"); tnRef(`teams/r/${G.aufgabe.id}/${ME.id}/z/n${Z.nr}`).set(+b.dataset.lb).catch(() => { });
+      if (PROBE) { const F = lbFrage(a, Z.nr), ok = +b.dataset.lb === F.w; tnRef("aufgabe").update({ "zug/erg": ok ? 1 : 0, "zug/wahl": +b.dataset.lb }); } });
+    $$("[data-lbx]").forEach(b => b.onclick = () => { const B = LOK.lb; if (!B || B.gew != null) return; const F = lbFrage(a, B.i, B.seed); B.gew = +b.dataset.lbx; if (B.gew === F.w) B.ok++; zeichneSpezial(a);
+      setTimeout(() => { B.i++; B.gew = null; if (B.i >= lbBonusN(a) && B.ok >= lbZiel(a)) { tnRef(`teams/r/${G.aufgabe.id}/${ME.id}/bonus`).set(lbBon(ME.id) + 1).catch(() => { }); toast("❤️ Ein Leben zurück!"); } zeichneSpezial(a); }, 1100); });
+    const nb = $("#lbNeu"); if (nb) nb.onclick = () => { LOK.lb = null; zeichneSpezial(a); };
+  }
+  let LB_ZU = null, LB_WEITER = null;
+  function lbTakt() {
+    if (MODUS !== "leitung" || !G || !G.aufgabe || SPIEGEL) return; const a = aufgabeAktiv(); if (!a || a.typ !== "leben") return;
+    const A = G.aufgabe, Z = A.zug; if (!Z || A.ende || A.pause) return;
+    if (!Z.pid) { const n = lbNaechster(a, null); if (n && LB_WEITER !== "w" + Z.nr) { LB_WEITER = "w" + Z.nr; upd({ "aufgabe/zug": { nr: Z.nr, pid: n, t: Date.now() } }); } return; }
+    if (Z.erg == null) {
+      const ant = (((ergebnisse()[Z.pid] || {}).z) || {})["n" + Z.nr];
+      if ((ant != null || Date.now() > Z.t + lbSek(a) * 1000 + 800) && LB_ZU !== Z.nr) {
+        LB_ZU = Z.nr; const ok = ant != null && ant === lbFrage(a, Z.nr).w, o = { "aufgabe/zug/erg": ok ? 1 : (ant == null ? -1 : 0), "aufgabe/zug/wahl": ant == null ? null : ant, "aufgabe/zug/et": Date.now() };
+        if (ok) o["aufgabe/ok/" + Z.pid] = lbOk(Z.pid) + 1; else o["aufgabe/f/" + Z.pid] = lbF(Z.pid) + 1;
+        const t = teamVon(Z.pid); if (ok && t) o[`log/${A.id}_lb${Z.nr}`] = { t, p: 1, grund: "Leben-Spiel", ts: Date.now() };
+        upd(o);
+      }
+    } else if (Date.now() > (Z.et || 0) + 3200 && LB_WEITER !== Z.nr) { LB_WEITER = Z.nr; upd({ "aufgabe/zug": { nr: Z.nr + 1, pid: lbNaechster(a, Z.pid), t: Date.now() } }); }
+  }
+  setInterval(lbTakt, 500);
+
+  /* ---------- 🕵️ Lügendetektor: eine Person sagt 3 Sätze, einer ist gelogen ---------- */
+  const lgN = a => a.aussagen || 3;
+  const lgLuege = rn => (((ergebnisse()[vlLeser(rn)] || {}).l) || {})["r" + rn];
+  function lgPunkte() { const P = {}; reihe().forEach(id => { P[id] = 0; }); const bis = G.aufgabe.aufl ? vlRunde() : vlRunde() - 1;
+    for (let rn = 0; rn <= bis; rn++) { const L = lgLuege(rn), sp = vlLeser(rn); if (L == null) continue; Object.entries(vlStimmen(rn)).forEach(([id, v]) => { if (id === sp || P[id] == null) return; if (v === L) P[id]++; else if (P[sp] != null) P[sp]++; }); } return P; }
+  const lgRahmen = a => `<div class="klein-h">So kannst du anfangen</div>${(a.rahmen || []).map(zeileFa).join("")}${a.verben ? `<div class="klein-h">Verben</div>${a.verben.map(zeileFa).join("")}` : ""}`;
+  function lgLeitung(a, lw) {
+    const rn = vlRunde(), sp = vlLeser(rn), L = lgLuege(rn), S = vlStimmen(rn), aufl = !!G.aufgabe.aufl, ids = reihe(), n = lgN(a);
+    let h = lw ? `<h2 style="margin:6px 0">🕵️ ${esc(a.titel)}</h2>` : "";
+    h += `<p style="margin:4px 0"><b>Runde ${rn + 1}</b> · ${a.text || ""}</p><div class="name-gross" style="font-size:1.6rem">🎤 ${esc(name(sp))}</div>`;
+    h += `<p style="text-align:center">${L != null ? "🤫 Lüge ist heimlich gewählt" : "⏳ " + esc(name(sp)) + " wählt heimlich die Lüge …"} · ${Object.keys(S).filter(id => id !== sp).length} von ${Math.max(0, ids.length - 1)} haben getippt</p>`;
+    if (aufl) { h += `<div class="meldung" style="text-align:center;font-size:1.2rem">🕵️ Gelogen war <b>Satz ${L != null ? L + 1 : "?"}</b></div><div class="lg-n">${Array.from({ length: n }, (_, k) => `<button disabled class="${k === L ? "ok" : ""}">${k + 1}<div class="klein">${Object.entries(S).filter(([id, v]) => id !== sp && v === k).map(([id]) => esc(name(id))).join(", ") || "–"}</div></button>`).join("")}</div>`; }
+    else if (!lw) h += `<div class="fort">${ids.filter(id => id !== sp).map(id => `<span class="${S[id] != null ? "ok" : ""}">${esc(name(id))}</span>`).join("")}</div>`;
+    if (lw && !aufl) h += lgRahmen(a);
+    h += `<div class="btnreihe" style="margin-top:8px">${aufl ? `<button class="btn" data-lgnext="1">▶ Nächste Runde – ${esc(name(vlLeser(rn + 1)))} ist dran</button>` : `<button class="btn" data-lgauf="1">✔ auflösen</button>`}</div>`;
+    if (aufl || rn > 0) { const P = lgPunkte(); h += `<div class="klein-h">Punkte (richtig erkannt + andere getäuscht)</div>` + ids.slice().sort((x, y) => P[y] - P[x]).map(id => `<div class="qz-rang"><span>${esc(name(id))}</span><span>${P[id]}</span></div>`).join(""); }
+    return h;
+  }
+  function lgTN(a) {
+    const rn = vlRunde(), sp = vlLeser(rn), aufl = !!G.aufgabe.aufl, n = lgN(a), e = meinErg(), L = lgLuege(rn);
+    let h = `<p class="klein" style="margin:4px 0">Runde ${rn + 1}</p>`;
+    if (sp === ME.id) {
+      const mein = (e.l || {})["r" + rn];
+      h += `<div class="ich-dran">🎤 Du bist dran!</div><p style="margin:8px 0">Sag <b>${n} Sätze</b> über dich – ${n - 1} sind wahr, einer ist gelogen. Tippe <b>vorher heimlich</b> an, welcher Satz gelogen ist:</p><div class="lg-n">${Array.from({ length: n }, (_, k) => `<button data-lgl="${k}" class="${mein === k ? "an" : ""}" ${aufl ? "disabled" : ""}>${k + 1}${mein === k ? "<div class='klein'>🤫 Lüge</div>" : ""}</button>`).join("")}</div>`;
+      if (aufl) { const P = lgPunkte(), get = Object.entries(vlStimmen(rn)).filter(([id, v]) => id !== sp && v !== L).length; h += `<div class="meldung">Du hast ${get} ${get === 1 ? "Person" : "Personen"} getäuscht! 🕵️</div>`; }
+      return h + `<div class="karte" style="margin-top:8px">${lgRahmen(a)}</div>`;
+    }
+    const mein = (e.v || {})["r" + rn];
+    h += `<div class="meldung">👂 <b>${esc(name(sp))}</b> erzählt ${n} Sätze. Welcher ist <b>gelogen</b>?</div><div class="lg-n">${Array.from({ length: n }, (_, k) => { let c = mein === k ? "an" : ""; if (aufl) c = k === L ? "ok" : (mein === k ? "nein" : ""); return `<button data-lgv="${k}" class="${c}" ${aufl ? "disabled" : ""}>${k + 1}</button>`; }).join("")}</div>`;
+    if (aufl) h += `<div class="ich-dran" style="background:${mein === L ? "var(--gruen)" : "var(--granat)"}">${mein === L ? "✅ Erwischt!" : mein != null ? "❌ Reingefallen!" : "⏱ Kein Tipp"}</div>`;
+    else h += `<p class="klein muted" style="text-align:center">Fragt ruhig nach, bevor ihr tippt: <span class="fa">واقعاً؟ کی؟ کجا؟ با کی؟</span></p>`;
+    return h + `<details style="margin-top:8px"><summary class="klein">Satzanfänge</summary>${lgRahmen(a)}</details>`;
+  }
+  function verdrahteLuege(a) {
+    const rn = vlRunde();
+    $$("[data-lgl]").forEach(b => b.onclick = () => { if (G.aufgabe.aufl) return; ergRef().child("l/r" + rn).set(+b.dataset.lgl).catch(() => { }); });
+    $$("[data-lgv]").forEach(b => b.onclick = () => { if (G.aufgabe.aufl) return; ergRef().child("v/r" + rn).set(+b.dataset.lgv).catch(() => { }); });
+  }
   /* ---------- Quiz für alle (wie Kahoot) ---------- */
   const QZ_SYM = ["▲", "◆", "●", "■"];
   const qzOrdnung = (a, q) => U.mischen(a.fragen[q].o.map((_, i) => i), U.rng((a.titel || "") + "|" + q));
@@ -659,6 +798,13 @@ window.UNTERRICHT = (function () {
     $$("[data-qzgo]").forEach(x => x.onclick = () => upd({ "aufgabe/q": +x.dataset.qzgo, "aufgabe/zeig": "frage", "aufgabe/qt": Date.now() }));
     $$("[data-qzauf]").forEach(x => x.onclick = () => schreib("aufgabe/zeig", "aufl"));
     $$("[data-qzende]").forEach(x => x.onclick = () => schreib("aufgabe/zeig", "ende"));
+    /* Leben-Spiel & Lügendetektor */
+    $$("[data-lbstart]").forEach(x => x.onclick = () => { const a = aufgabeAktiv(); if (!a) return; upd({ "aufgabe/zug": { nr: 0, pid: lbNaechster(a, null), t: Date.now() } }); });
+    $$("[data-lbpause]").forEach(x => x.onclick = () => { const Z = G.aufgabe.zug, o = { "aufgabe/pause": G.aufgabe.pause ? null : true }; if (G.aufgabe.pause && Z && Z.erg == null) o["aufgabe/zug/t"] = Date.now(); if (G.aufgabe.pause && Z && Z.erg != null) o["aufgabe/zug/et"] = Date.now(); upd(o); });
+    $$("[data-lbskip]").forEach(x => x.onclick = () => { const a = aufgabeAktiv(), Z = G.aufgabe.zug; if (!a || !Z) return; LB_WEITER = Z.nr; upd({ "aufgabe/zug": { nr: Z.nr + 1, pid: lbNaechster(a, Z.pid), t: Date.now() } }); });
+    $$("[data-lbende]").forEach(x => x.onclick = () => schreib("aufgabe/ende", true));
+    $$("[data-lgauf]").forEach(x => x.onclick = () => { const rn = vlRunde(), L = lgLuege(rn), sp = vlLeser(rn), o = { "aufgabe/aufl": true }; if (L != null) { const S = vlStimmen(rn), P = {}; Object.entries(S).forEach(([id, v]) => { if (id === sp) return; const t = v === L ? teamVon(id) : teamVon(sp); if (t) P[t] = (P[t] || 0) + 1; }); Object.entries(P).forEach(([t, p]) => { o[`log/${G.aufgabe.id}_lg${rn}_${t}`] = { t, p, grund: "Lügendetektor", ts: Date.now() }; }); } upd(o); });
+    $$("[data-lgnext]").forEach(x => x.onclick = () => upd({ "aufgabe/rn": vlRunde() + 1, "aufgabe/aufl": null }));
     $$("[data-buehne]").forEach(x => x.onclick = () => upd({ "aufgabe/buehne": x.dataset.buehne, "aufgabe/aufl": null }));
     $$("[data-raufl]").forEach(x => x.onclick = () => { const a = aufgabeAktiv(), g = gruppenListe().find(y => y.id === x.dataset.raufl); if (!a || !g) return; const w = rolleWertung(a, g), o = { "aufgabe/aufl": true }; Object.entries(w.P).forEach(([t, p]) => { o[`log/${G.aufgabe.id}_${g.id}_${t}`] = { t, p, grund: "Rollenspiel", ts: Date.now() }; }); upd(o); });
     /* Puzzle & Sprechrunde */
@@ -761,6 +907,8 @@ window.UNTERRICHT = (function () {
     else if (a.typ === "weg") { app().innerHTML = h + wegTN(a, id); verdrahteWeg(a, id); }
     else if (a.typ === "rolle") { app().innerHTML = h + rolleTN(a, id); verdrahteRolle(a, id); }
     else if (a.typ === "quiz") { app().innerHTML = h + quizTN(a); verdrahteQuiz(a); }
+    else if (a.typ === "leben") { app().innerHTML = h + lbTN(a); verdrahteLeben(a); }
+    else if (a.typ === "luege") { app().innerHTML = h + lgTN(a); verdrahteLuege(a); }
     else if (a.typ === "dialog") { app().innerHTML = h + dlgTN(a, id); verdrahteDlg(a, id); }
     else if (a.typ === "vorlesen") { app().innerHTML = h + vlTN(a); $$("[data-vl]").forEach(b => b.onclick = () => { if (G.aufgabe.aufl) return; ergRef().child("v/r" + vlRunde()).set(+b.dataset.vl).catch(() => { }); }); }
     $$("[data-say]").forEach(b => b.onclick = e => { e.stopPropagation(); F.sprich(b.dataset.say); });
@@ -845,6 +993,7 @@ window.UNTERRICHT = (function () {
     if (!SP()[ME.id]) ME.id = reihe()[0];
     try { await ladePlan(G.lek, G.plan); } catch (e) { return fehler(e, true); }
     const pa = PLAN.bloecke[b] && PLAN.bloecke[b].aufgaben[i]; if (pa && pa.typ === "quiz") Object.assign(G.aufgabe, { q: 0, zeig: "frage", qt: Date.now() });
+    if (pa && pa.typ === "leben") Object.assign(G.aufgabe, { zug: { nr: 0, pid: ME.id, t: Date.now() } });
     zeichne();
   }
   const FAKE_TN = ["Ana", "Ben", "Cem", "Dora", "Emil", "Fari"];
