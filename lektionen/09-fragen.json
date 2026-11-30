@@ -3650,6 +3650,171 @@
    ]
   },
   {
+   "id": "rm",
+   "titel": "💬 Redemittel: jemand, etwas, irgendwo",
+   "vorschau": "کَسی · چیزی · جایی",
+   "karten": [
+    {
+     "typ": "info",
+     "titel": "💬 Redemittel: jemand, etwas, irgendwo",
+     "stil": "merke",
+     "text": "<p>In Fragen: <span class='fa'>کَسی</span> – <b>jemand</b>, <span class='fa'>چیزی</span> – <b>etwas</b>, <span class='fa'>جایی</span> – <b>irgendwo(hin)</b>.</p><p>Die Antwort „nein“: <span class='fa'>هیچ‌کَس</span>, <span class='fa'>هیچ‌چیز</span>, <span class='fa'>هیچ‌جا</span> – mit <b>verneintem</b> Verb.<br>Die Antwort „ja, alle“: <span class='fa'>بَله، هَمه!</span></p>",
+     "beispiele": [
+      {
+       "fa": "کَسی خانه اَست؟ – نه، هیچ‌کَس خانه نیست.",
+       "tr": "kasī chāne ast? – na, hīchkas chāne nīst.",
+       "de": "Ist jemand zu Hause? – Nein, niemand."
+      },
+      {
+       "fa": "چیزی می‌خوری؟ – نه مِرسی، هیچ‌چیز نِمی‌خورَم.",
+       "tr": "tschīzī mīchorī? – na mersī, hīchtschīz nemīchoram.",
+       "de": "Isst du etwas? – Nein danke, ich esse nichts."
+      },
+      {
+       "fa": "اِمروز جایی می‌رَوی؟ – نه، هیچ‌جا نِمی‌رَوَم.",
+       "tr": "emrūz dschāyī mīrawī? – na, hīchdschā nemīrawam.",
+       "de": "Gehst du heute irgendwohin? – Nein, nirgendwohin."
+      },
+      {
+       "fa": "کَسی فارسی صُحبَت می‌کُنَد؟ – بَله، هَمه!",
+       "tr": "kasī fārsī sohbat mīkonad? – bale, hame!",
+       "de": "Spricht jemand Persisch? – Ja, alle!"
+      }
+     ]
+    },
+    {
+     "typ": "wahl",
+     "titel": "Was passt?",
+     "fragen": [
+      {
+       "frage": "„Ist jemand im Kursraum?“",
+       "optionen": [
+        "هیچ‌کَس دَر کِلاس اَست؟",
+        "کَسی دَر کِلاس اَست؟",
+        "چیزی دَر کِلاس اَست؟"
+       ],
+       "richtig": 1,
+       "optFa": true
+      },
+      {
+       "frage": "<span class='fa'>چیزی می‌نوشی؟</span> – Nein, nichts.",
+       "optionen": [
+        "نه، هیچ‌چیز نِمی‌نوشَم.",
+        "نه، چیزی می‌نوشَم.",
+        "نه، هیچ‌کَس نِمی‌نوشَد."
+       ],
+       "richtig": 0,
+       "optFa": true
+      },
+      {
+       "frage": "„Fährst du am Wochenende irgendwohin?“",
+       "optionen": [
+        "آخَرِ هَفته کُجا می‌رَوی؟",
+        "آخَرِ هَفته هیچ‌جا نِمی‌رَوی؟",
+        "آخَرِ هَفته جایی می‌رَوی؟"
+       ],
+       "richtig": 2,
+       "optFa": true,
+       "erkl": "<span class='fa'>کُجا</span> = wohin? (W-Frage) – <span class='fa'>جایی</span> = irgendwohin (Ja/Nein-Frage)."
+      },
+      {
+       "frage": "Was bedeutet <span class='fa'>کَسی</span> in einer Frage?",
+       "optionen": [
+        "niemand",
+        "jemand",
+        "alle"
+       ],
+       "richtig": 1
+      },
+      {
+       "frage": "<span class='fa'>کَسی سُؤال دارَد؟</span> – Nein, niemand.",
+       "optionen": [
+        "نه، هَمه سُؤال دارَند.",
+        "نه، کَسی سُؤال دارَد.",
+        "نه، هیچ‌کَس سُؤال نَدارَد."
+       ],
+       "richtig": 2,
+       "optFa": true
+      }
+     ]
+    },
+    {
+     "typ": "paare",
+     "titel": "Redemittel ↔ Bedeutung",
+     "links": "de",
+     "paare": [
+      {
+       "fa": "کَسی؟",
+       "de": "jemand?"
+      },
+      {
+       "fa": "چیزی؟",
+       "de": "etwas?"
+      },
+      {
+       "fa": "جایی؟",
+       "de": "irgendwohin?"
+      },
+      {
+       "fa": "هیچ‌جا … نـ",
+       "de": "nirgendwo(hin)"
+      },
+      {
+       "fa": "بَله، هَمه!",
+       "de": "Ja, alle!"
+      }
+     ]
+    },
+    {
+     "typ": "bauen",
+     "titel": "Baue den Satz",
+     "trenner": " ",
+     "woerter": [
+      {
+       "fa": "کَسی دَر خانه نیست؟",
+       "tr": "kasī dar chāne nīst?",
+       "de": "Ist niemand zu Hause?",
+       "teile": [
+        "کَسی",
+        "دَر",
+        "خانه",
+        "نیست؟"
+       ],
+       "extra": [
+        "هیچ‌کَس"
+       ]
+      },
+      {
+       "fa": "فَردا جایی می‌رَوی؟",
+       "tr": "fardā dschāyī mīrawī?",
+       "de": "Gehst du morgen irgendwohin?",
+       "teile": [
+        "فَردا",
+        "جایی",
+        "می‌رَوی؟"
+       ],
+       "extra": [
+        "کُجا"
+       ]
+      },
+      {
+       "fa": "نه، هیچ‌چیز نِمی‌خواهَم.",
+       "tr": "na, hīchtschīz nemīchāham.",
+       "de": "Nein, ich will nichts.",
+       "teile": [
+        "نه،",
+        "هیچ‌چیز",
+        "نِمی‌خواهَم."
+       ],
+       "extra": [
+        "می‌خواهَم."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "s11",
    "titel": "Großer Check",
    "vorschau": "✓ کُجا کِی چِرا",

@@ -3158,6 +3158,150 @@
    ]
   },
   {
+   "id": "rm",
+   "titel": "💬 Redemittel: ich auch, ich auch nicht, entweder … oder",
+   "vorschau": "مَن هَم · یا … یا",
+   "karten": [
+    {
+     "typ": "info",
+     "titel": "💬 Redemittel: ich auch, ich auch nicht, entweder … oder",
+     "stil": "merke",
+     "text": "<p>Zustimmen: <span class='fa'>مَن هَم!</span> – <b>Ich auch!</b><br>Mit Verneinung: <span class='fa'>مَن هَم نَرَفته‌اَم.</span> – <b>Ich auch nicht.</b> (<span class='fa'>هَم</span> + verneintes Verb)</p><p><span class='fa'>یا … یا …</span> – <b>entweder … oder</b></p>",
+     "beispiele": [
+      {
+       "fa": "مَن اِصفَهان را دیده‌اَم. – مَن هَم دیده‌اَم!",
+       "tr": "man esfahān rā dīdeam. – man ham dīdeam!",
+       "de": "Ich habe Isfahan gesehen. – Ich auch!"
+      },
+      {
+       "fa": "مَن تا حالا به شیراز نَرَفته‌اَم. – مَن هَم نَرَفته‌اَم.",
+       "tr": "man tā hālā be schīrāz narafteam. – man ham narafteam.",
+       "de": "Ich war noch nie in Schiras. – Ich auch nicht."
+      },
+      {
+       "fa": "او یا اِمروز می‌آیَد یا فَردا.",
+       "tr": "ū yā emrūz mīāyad yā fardā.",
+       "de": "Er/Sie kommt entweder heute oder morgen."
+      },
+      {
+       "fa": "یا چای می‌نوشیم یا قَهوه؟",
+       "tr": "yā tschāy mīnūschīm yā ghahwe?",
+       "de": "Trinken wir Tee oder Kaffee?"
+      }
+     ]
+    },
+    {
+     "typ": "wahl",
+     "titel": "Was passt?",
+     "fragen": [
+      {
+       "frage": "<span class='fa'>مَن سوشی نَخورده‌اَم.</span> – „Ich auch nicht.“",
+       "optionen": [
+        "مَن هَم خورده‌اَم.",
+        "مَن هَم نَخورده‌اَم.",
+        "مَن نه!"
+       ],
+       "richtig": 1,
+       "optFa": true
+      },
+      {
+       "frage": "„Entweder gehen wir ins Kino oder ins Café.“",
+       "optionen": [
+        "هَم به سینِما می‌رَویم هَم به کافه.",
+        "نه به سینِما می‌رَویم نه به کافه.",
+        "یا به سینِما می‌رَویم یا به کافه."
+       ],
+       "richtig": 2,
+       "optFa": true
+      },
+      {
+       "frage": "<span class='fa'>مَن این فیلم را دیده‌اَم.</span> – „Ich auch!“",
+       "optionen": [
+        "مَن هَم دیده‌اَم!",
+        "مَن هَم نَدیده‌اَم.",
+        "مَن یا دیده‌اَم."
+       ],
+       "richtig": 0,
+       "optFa": true
+      },
+      {
+       "frage": "Was bedeutet <span class='fa'>یا … یا …</span>?",
+       "optionen": [
+        "weder … noch",
+        "entweder … oder",
+        "sowohl … als auch"
+       ],
+       "richtig": 1
+      }
+     ]
+    },
+    {
+     "typ": "paare",
+     "titel": "Redemittel ↔ Bedeutung",
+     "links": "de",
+     "paare": [
+      {
+       "fa": "مَن هَم!",
+       "de": "Ich auch!"
+      },
+      {
+       "fa": "مَن هَم نـ…",
+       "de": "Ich auch nicht."
+      },
+      {
+       "fa": "یا … یا …",
+       "de": "entweder … oder"
+      },
+      {
+       "fa": "هَم … هَم …",
+       "de": "sowohl … als auch"
+      },
+      {
+       "fa": "نه … نه …",
+       "de": "weder … noch"
+      }
+     ]
+    },
+    {
+     "typ": "bauen",
+     "titel": "Baue den Satz",
+     "trenner": " ",
+     "woerter": [
+      {
+       "fa": "مَن هَم به ایران نَرَفته‌اَم.",
+       "tr": "man ham be īrān narafteam.",
+       "de": "Ich war auch nicht im Iran.",
+       "teile": [
+        "مَن",
+        "هَم",
+        "به",
+        "ایران",
+        "نَرَفته‌اَم."
+       ],
+       "extra": [
+        "رَفته‌اَم."
+       ]
+      },
+      {
+       "fa": "یا اِمروز می‌آیَم یا فَردا.",
+       "tr": "yā emrūz mīāyam yā fardā.",
+       "de": "Ich komme entweder heute oder morgen.",
+       "teile": [
+        "یا",
+        "اِمروز",
+        "می‌آیَم",
+        "یا",
+        "فَردا."
+       ],
+       "extra": [
+        "هَم"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "s10",
    "titel": "Großer Check",
    "vorschau": "✓ رَفتِه‌اَم",

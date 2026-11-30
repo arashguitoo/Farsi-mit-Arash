@@ -2752,6 +2752,139 @@
    ]
   },
   {
+   "id": "rm",
+   "titel": "💬 Redemittel: vielleicht, sicher, wahrscheinlich",
+   "vorschau": "شاید · حَتماً",
+   "karten": [
+    {
+     "typ": "info",
+     "titel": "💬 Redemittel: vielleicht, sicher, wahrscheinlich",
+     "stil": "merke",
+     "text": "<p><span class='fa'>حَتماً</span> – <b>sicher, auf jeden Fall</b> · <span class='fa'>اِحتِمالاً</span> – <b>wahrscheinlich</b></p><p><span class='fa'>شاید</span> – <b>vielleicht</b> – danach meist der <b>Konjunktiv</b>: <span class='fa'>شاید فَردا باران بیایَد.</span></p><p class='klein'><span class='fa'>به هَر حال</span> – jedenfalls, wie auch immer</p>",
+     "beispiele": [
+      {
+       "fa": "فَردا حَتماً می‌آیَم.",
+       "tr": "fardā hatman mīāyam.",
+       "de": "Morgen komme ich auf jeden Fall."
+      },
+      {
+       "fa": "شاید فَردا باران بیایَد.",
+       "tr": "schāyad fardā bārān biyāyad.",
+       "de": "Vielleicht regnet es morgen."
+      },
+      {
+       "fa": "اِحتِمالاً دیر خواهَم رِسید.",
+       "tr": "ehtemālan dīr chāham resīd.",
+       "de": "Wahrscheinlich werde ich spät ankommen."
+      },
+      {
+       "fa": "به هَر حال، شَنبه تو را خواهَم دید.",
+       "tr": "be har hāl, schanbe to rā chāham dīd.",
+       "de": "Jedenfalls sehe ich dich am Samstag."
+      }
+     ]
+    },
+    {
+     "typ": "wahl",
+     "titel": "Was passt?",
+     "fragen": [
+      {
+       "frage": "„Vielleicht komme ich morgen.“",
+       "optionen": [
+        "شاید فَردا بیایَم.",
+        "حَتماً فَردا می‌آیَم.",
+        "شاید فَردا آمَدَم."
+       ],
+       "richtig": 0,
+       "optFa": true,
+       "erkl": "Nach <span class='fa'>شاید</span>: Konjunktiv."
+      },
+      {
+       "frage": "„Wir kommen auf jeden Fall.“",
+       "optionen": [
+        "ما شاید بیاییم.",
+        "ما اِحتِمالاً نِمی‌آییم.",
+        "ما حَتماً می‌آییم."
+       ],
+       "richtig": 2,
+       "optFa": true
+      },
+      {
+       "frage": "Was bedeutet <span class='fa'>اِحتِمالاً</span>?",
+       "optionen": [
+        "sicher",
+        "wahrscheinlich",
+        "vielleicht nicht"
+       ],
+       "richtig": 1
+      }
+     ]
+    },
+    {
+     "typ": "paare",
+     "titel": "Redemittel ↔ Bedeutung",
+     "links": "de",
+     "paare": [
+      {
+       "fa": "شاید",
+       "de": "vielleicht"
+      },
+      {
+       "fa": "حَتماً",
+       "de": "sicher, auf jeden Fall"
+      },
+      {
+       "fa": "اِحتِمالاً",
+       "de": "wahrscheinlich"
+      },
+      {
+       "fa": "به هَر حال",
+       "de": "jedenfalls"
+      }
+     ]
+    },
+    {
+     "typ": "bauen",
+     "titel": "Baue den Satz",
+     "trenner": " ",
+     "woerter": [
+      {
+       "fa": "شاید آخَرِ هَفته به دَریا بِرَویم.",
+       "tr": "schāyad āchar-e hafte be daryā berawīm.",
+       "de": "Vielleicht fahren wir am Wochenende ans Meer.",
+       "teile": [
+        "شاید",
+        "آخَرِ",
+        "هَفته",
+        "به",
+        "دَریا",
+        "بِرَویم."
+       ],
+       "extra": [
+        "می‌رَویم"
+       ]
+      },
+      {
+       "fa": "او حَتماً به جَشن خواهَد آمَد.",
+       "tr": "ū hatman be dschaschn chāhad āmad.",
+       "de": "Er/Sie wird sicher zur Feier kommen.",
+       "teile": [
+        "او",
+        "حَتماً",
+        "به",
+        "جَشن",
+        "خواهَد",
+        "آمَد."
+       ],
+       "extra": [
+        "شاید"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "s07",
    "titel": "Großer Check",
    "vorschau": "✓ خواهَم رَفت",

@@ -3247,6 +3247,182 @@
    ]
   },
   {
+   "id": "rm",
+   "titel": "💬 Redemittel: sowohl … als auch, weder … noch",
+   "vorschau": "هَم … هَم · نه … نه",
+   "karten": [
+    {
+     "typ": "info",
+     "titel": "💬 Redemittel: sowohl … als auch, weder … noch",
+     "stil": "merke",
+     "text": "<p><span class='fa'>هَم … هَم …</span> – <b>sowohl … als auch</b> (beides!)</p><p><span class='fa'>نه … نه …</span> – <b>weder … noch</b> (keins von beiden). Achtung: Das Verb steht dabei <b>ohne</b> Verneinung – die beiden <span class='fa'>نه</span> verneinen schon!</p><p class='klein'>Allein heißt <span class='fa'>هَم</span> „auch“: <span class='fa'>مَن هَم!</span> – Ich auch!</p>",
+     "beispiele": [
+      {
+       "fa": "مَن هَم قَهوه دوست دارَم هَم چای.",
+       "tr": "man ham ghahwe dūst dāram ham tschāy.",
+       "de": "Ich mag sowohl Kaffee als auch Tee."
+      },
+      {
+       "fa": "او هَم کار می‌کُنَد هَم دَرس می‌خوانَد.",
+       "tr": "ū ham kār mīkonad ham dars mīchānad.",
+       "de": "Er/Sie arbeitet und studiert (beides)."
+      },
+      {
+       "fa": "مَن نه قَهوه می‌نوشَم نه چای.",
+       "tr": "man na ghahwe mīnūscham na tschāy.",
+       "de": "Ich trinke weder Kaffee noch Tee."
+      },
+      {
+       "fa": "این آپارتِمان نه بُزُرگ اَست نه اَرزان.",
+       "tr": "īn āpārtemān na bozorg ast na arzān.",
+       "de": "Diese Wohnung ist weder groß noch billig."
+      },
+      {
+       "fa": "مَن فارسی می‌خوانَم. – مَن هَم!",
+       "tr": "man fārsī mīchānam. – man ham!",
+       "de": "Ich lerne Persisch. – Ich auch!"
+      }
+     ]
+    },
+    {
+     "typ": "wahl",
+     "titel": "Was passt?",
+     "fragen": [
+      {
+       "frage": "„Ich trinke weder Kaffee noch Tee.“",
+       "optionen": [
+        "مَن نه قَهوه نِمی‌نوشَم نه چای.",
+        "مَن هَم قَهوه می‌نوشَم هَم چای.",
+        "مَن نه قَهوه می‌نوشَم نه چای."
+       ],
+       "richtig": 2,
+       "optFa": true,
+       "erkl": "Bei <span class='fa'>نه … نه</span> bleibt das Verb <b>positiv</b>."
+      },
+      {
+       "frage": "„Sie spricht sowohl Persisch als auch Deutsch.“",
+       "optionen": [
+        "او هَم فارسی صُحبَت می‌کُنَد هَم آلمانی.",
+        "او نه فارسی صُحبَت می‌کُنَد نه آلمانی.",
+        "او یا فارسی صُحبَت می‌کُنَد یا آلمانی."
+       ],
+       "richtig": 0,
+       "optFa": true
+      },
+      {
+       "frage": "Was bedeutet <span class='fa'>نه … نه …</span>?",
+       "optionen": [
+        "sowohl … als auch",
+        "entweder … oder",
+        "weder … noch"
+       ],
+       "richtig": 2
+      },
+      {
+       "frage": "<span class='fa'>مَن چای دوست دارَم.</span> – „Ich auch!“",
+       "optionen": [
+        "مَن هَم!",
+        "مَن نه!",
+        "هَم مَن هَم!"
+       ],
+       "richtig": 0,
+       "optFa": true
+      },
+      {
+       "frage": "„Das Essen ist weder warm noch lecker.“",
+       "optionen": [
+        "غَذا هَم گَرم اَست هَم خوشمَزه.",
+        "غَذا نه گَرم اَست نه خوشمَزه.",
+        "غَذا نه گَرم نیست نه خوشمَزه."
+       ],
+       "richtig": 1,
+       "optFa": true
+      }
+     ]
+    },
+    {
+     "typ": "paare",
+     "titel": "Redemittel ↔ Bedeutung",
+     "links": "de",
+     "paare": [
+      {
+       "fa": "هَم … هَم …",
+       "de": "sowohl … als auch"
+      },
+      {
+       "fa": "نه … نه …",
+       "de": "weder … noch"
+      },
+      {
+       "fa": "مَن هَم!",
+       "de": "Ich auch!"
+      },
+      {
+       "fa": "هَم",
+       "de": "auch"
+      }
+     ]
+    },
+    {
+     "typ": "bauen",
+     "titel": "Baue den Satz",
+     "trenner": " ",
+     "woerter": [
+      {
+       "fa": "مَن هَم چای دوست دارَم هَم قَهوه.",
+       "tr": "man ham tschāy dūst dāram ham ghahwe.",
+       "de": "Ich mag sowohl Tee als auch Kaffee.",
+       "teile": [
+        "مَن",
+        "هَم",
+        "چای",
+        "دوست",
+        "دارَم",
+        "هَم",
+        "قَهوه."
+       ],
+       "extra": [
+        "نه"
+       ]
+      },
+      {
+       "fa": "او نه گُرُسنه اَست نه تِشنه.",
+       "tr": "ū na gorosne ast na teschne.",
+       "de": "Er/Sie ist weder hungrig noch durstig.",
+       "teile": [
+        "او",
+        "نه",
+        "گُرُسنه",
+        "اَست",
+        "نه",
+        "تِشنه."
+       ],
+       "extra": [
+        "نیست"
+       ]
+      },
+      {
+       "fa": "ما هَم کار می‌کُنیم هَم دَرس می‌خوانیم.",
+       "tr": "mā ham kār mīkonīm ham dars mīchānīm.",
+       "de": "Wir arbeiten und studieren (beides).",
+       "teile": [
+        "ما",
+        "هَم",
+        "کار",
+        "می‌کُنیم",
+        "هَم",
+        "دَرس",
+        "می‌خوانیم."
+       ],
+       "extra": [
+        "نِمی‌کُنیم"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "s10",
    "titel": "Großer Check",
    "vorschau": "✓ وَلی چون پَس",

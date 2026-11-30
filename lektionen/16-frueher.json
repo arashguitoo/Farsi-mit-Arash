@@ -2739,6 +2739,150 @@
    ]
   },
   {
+   "id": "rm",
+   "titel": "💬 Redemittel: nicht mehr, noch, früher – heute",
+   "vorschau": "دیگَر نـ · هَنوز",
+   "karten": [
+    {
+     "typ": "info",
+     "titel": "💬 Redemittel: nicht mehr, noch, früher – heute",
+     "stil": "merke",
+     "text": "<p><span class='fa'>قَبلاً …، وَلی حالا …</span> – <b>früher …, aber jetzt …</b></p><p><span class='fa'>دیگَر</span> + verneintes Verb – <b>nicht mehr</b> · <span class='fa'>هَنوز</span> – <b>(immer) noch</b> · <span class='fa'>هَنوز … نـ</span> – <b>noch nicht</b></p>",
+     "beispiele": [
+      {
+       "fa": "قَبلاً زیاد قَهوه می‌نوشیدَم، وَلی حالا دیگَر نِمی‌نوشَم.",
+       "tr": "ghablan ziyād ghahwe mīnūschīdam, walī hālā dīgar nemīnūscham.",
+       "de": "Früher trank ich viel Kaffee, aber jetzt nicht mehr."
+      },
+      {
+       "fa": "هَنوز دَر کیل زِندِگی می‌کُنی؟ – نه، دیگَر آنجا زِندِگی نِمی‌کُنَم.",
+       "tr": "hanūz dar kīl zendegī mīkonī? – na, dīgar ūndschā zendegī nemīkonam.",
+       "de": "Wohnst du noch in Kiel? – Nein, ich wohne nicht mehr dort."
+      },
+      {
+       "fa": "پِدَرَم هَنوز کار می‌کُنَد.",
+       "tr": "pedaram hanūz kār mīkonad.",
+       "de": "Mein Vater arbeitet noch."
+      },
+      {
+       "fa": "بَچه که بودَم، هَر روز فوتبال بازی می‌کَردَم.",
+       "tr": "batsche ke būdam, har rūz fūtbāl bāzī mīkardam.",
+       "de": "Als ich ein Kind war, spielte ich jeden Tag Fußball."
+      }
+     ]
+    },
+    {
+     "typ": "wahl",
+     "titel": "Was passt?",
+     "fragen": [
+      {
+       "frage": "„Ich esse kein Fleisch mehr.“",
+       "optionen": [
+        "مَن هَنوز گوشت می‌خورَم.",
+        "مَن دیگَر گوشت نِمی‌خورَم.",
+        "مَن هیچ‌وَقت گوشت می‌خورَم."
+       ],
+       "richtig": 1,
+       "optFa": true
+      },
+      {
+       "frage": "„Sie wohnt noch bei ihren Eltern.“",
+       "optionen": [
+        "او دیگَر پیشِ پِدَر و مادَرَش زِندِگی نِمی‌کُنَد.",
+        "او قَبلاً پیشِ پِدَر و مادَرَش زِندِگی می‌کَرد.",
+        "او هَنوز پیشِ پِدَر و مادَرَش زِندِگی می‌کُنَد."
+       ],
+       "richtig": 2,
+       "optFa": true
+      },
+      {
+       "frage": "Was bedeutet <span class='fa'>دیگَر نِمی‌آیَد.</span>?",
+       "optionen": [
+        "Er/Sie kommt nicht mehr.",
+        "Er/Sie kommt noch nicht.",
+        "Er/Sie kommt wieder."
+       ],
+       "richtig": 0
+      },
+      {
+       "frage": "„Früher …, aber jetzt …“",
+       "optionen": [
+        "هَنوز …، وَلی دیگَر …",
+        "قَبلاً …، وَلی حالا …",
+        "هَم …، هَم …"
+       ],
+       "richtig": 1,
+       "optFa": true
+      }
+     ]
+    },
+    {
+     "typ": "paare",
+     "titel": "Redemittel ↔ Bedeutung",
+     "links": "de",
+     "paare": [
+      {
+       "fa": "قَبلاً",
+       "de": "früher"
+      },
+      {
+       "fa": "حالا",
+       "de": "jetzt"
+      },
+      {
+       "fa": "دیگَر … نـ",
+       "de": "nicht mehr"
+      },
+      {
+       "fa": "هَنوز",
+       "de": "(immer) noch"
+      },
+      {
+       "fa": "هَنوز … نـ",
+       "de": "noch nicht"
+      }
+     ]
+    },
+    {
+     "typ": "bauen",
+     "titel": "Baue den Satz",
+     "trenner": " ",
+     "woerter": [
+      {
+       "fa": "قَبلاً دَر تِهران زِندِگی می‌کَردَم.",
+       "tr": "ghablan dar tehrān zendegī mīkardam.",
+       "de": "Früher wohnte ich in Teheran.",
+       "teile": [
+        "قَبلاً",
+        "دَر",
+        "تِهران",
+        "زِندِگی",
+        "می‌کَردَم."
+       ],
+       "extra": [
+        "حالا"
+       ]
+      },
+      {
+       "fa": "حالا دیگَر آنجا کار نِمی‌کُنَم.",
+       "tr": "hālā dīgar ūndschā kār nemīkonam.",
+       "de": "Jetzt arbeite ich dort nicht mehr.",
+       "teile": [
+        "حالا",
+        "دیگَر",
+        "آنجا",
+        "کار",
+        "نِمی‌کُنَم."
+       ],
+       "extra": [
+        "هَنوز"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "s07",
    "titel": "Großer Check",
    "vorschau": "✓ می‌رَفتَم",

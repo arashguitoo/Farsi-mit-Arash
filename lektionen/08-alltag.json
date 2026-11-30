@@ -4074,6 +4074,178 @@
    ]
   },
   {
+   "id": "rm",
+   "titel": "💬 Redemittel: niemand, nichts, viel, wenig",
+   "vorschau": "هیچ‌کَس · هیچ‌چیز",
+   "karten": [
+    {
+     "typ": "info",
+     "titel": "💬 Redemittel: niemand, nichts, viel, wenig",
+     "stil": "merke",
+     "text": "<p>Du kennst schon <span class='fa'>هیچ‌وَقت</span> (nie). Genauso: <span class='fa'>هیچ‌کَس</span> – <b>niemand</b>, <span class='fa'>هیچ‌چیز</span> – <b>nichts</b>.</p><p>Wichtig: Das Verb ist <b>immer verneint</b> – im Persischen gibt es eine <b>doppelte Verneinung</b>: <span class='fa'>هیچ‌کَس نِمی‌آیَد.</span> – Niemand kommt.</p><p><span class='fa'>خِیلی</span> / <span class='fa'>زیاد</span> – viel · <span class='fa'>کَم</span> – wenig</p>",
+     "beispiele": [
+      {
+       "fa": "هیچ‌کَس صُبح زود بیدار نِمی‌شَوَد.",
+       "tr": "hīchkas sobh zūd bīdār nemīschawad.",
+       "de": "Niemand wacht früh am Morgen auf."
+      },
+      {
+       "fa": "مَن صُبح هیچ‌چیز نِمی‌خورَم.",
+       "tr": "man sobh hīchtschīz nemīchoram.",
+       "de": "Ich esse morgens nichts."
+      },
+      {
+       "fa": "هیچ‌کَس دَر خانه نیست.",
+       "tr": "hīchkas dar chāne nīst.",
+       "de": "Niemand ist zu Hause."
+      },
+      {
+       "fa": "او خِیلی کار می‌کُنَد.",
+       "tr": "ū cheylī kār mīkonad.",
+       "de": "Er/Sie arbeitet viel."
+      },
+      {
+       "fa": "ما کَم تِلِویزیون می‌بینیم.",
+       "tr": "mā kam telewīzyon mībīnīm.",
+       "de": "Wir sehen wenig fern."
+      }
+     ]
+    },
+    {
+     "typ": "wahl",
+     "titel": "Was passt?",
+     "fragen": [
+      {
+       "frage": "„Niemand kommt.“",
+       "optionen": [
+        "کَسی می‌آیَد.",
+        "هیچ‌کَس می‌آیَد.",
+        "هیچ‌کَس نِمی‌آیَد."
+       ],
+       "richtig": 2,
+       "optFa": true,
+       "erkl": "Mit <span class='fa'>هیچ‌</span> ist das Verb immer verneint."
+      },
+      {
+       "frage": "„Ich kaufe nichts.“",
+       "optionen": [
+        "هیچ‌چیز نِمی‌خَرَم.",
+        "هیچ‌چیز می‌خَرَم.",
+        "هیچ‌کَس نِمی‌خَرَم."
+       ],
+       "richtig": 0,
+       "optFa": true
+      },
+      {
+       "frage": "Was bedeutet <span class='fa'>او هیچ‌وَقت قَهوه نِمی‌نوشَد.</span>?",
+       "optionen": [
+        "Er/Sie trinkt immer Kaffee.",
+        "Er/Sie trinkt nie Kaffee.",
+        "Niemand trinkt Kaffee."
+       ],
+       "richtig": 1
+      },
+      {
+       "frage": "„Wir arbeiten viel.“",
+       "optionen": [
+        "ما کَم کار می‌کُنیم.",
+        "ما هیچ‌وَقت کار نِمی‌کُنیم.",
+        "ما خِیلی کار می‌کُنیم."
+       ],
+       "richtig": 2,
+       "optFa": true
+      },
+      {
+       "frage": "„Niemand ist müde.“",
+       "optionen": [
+        "هیچ‌کَس خَسته نیست.",
+        "هیچ‌کَس خَسته اَست.",
+        "هیچ‌چیز خَسته نیست."
+       ],
+       "richtig": 0,
+       "optFa": true
+      }
+     ]
+    },
+    {
+     "typ": "paare",
+     "titel": "Redemittel ↔ Bedeutung",
+     "links": "de",
+     "paare": [
+      {
+       "fa": "هیچ‌کَس … نـ",
+       "de": "niemand"
+      },
+      {
+       "fa": "هیچ‌چیز … نـ",
+       "de": "nichts"
+      },
+      {
+       "fa": "هیچ‌وَقت … نـ",
+       "de": "nie"
+      },
+      {
+       "fa": "خِیلی / زیاد",
+       "de": "viel"
+      },
+      {
+       "fa": "کَم",
+       "de": "wenig"
+      }
+     ]
+    },
+    {
+     "typ": "bauen",
+     "titel": "Baue den Satz",
+     "trenner": " ",
+     "woerter": [
+      {
+       "fa": "هیچ‌کَس دَر کِلاس نیست.",
+       "tr": "hīchkas dar kelās nīst.",
+       "de": "Niemand ist im Kursraum.",
+       "teile": [
+        "هیچ‌کَس",
+        "دَر",
+        "کِلاس",
+        "نیست."
+       ],
+       "extra": [
+        "اَست"
+       ]
+      },
+      {
+       "fa": "مَن شَب هیچ‌چیز نِمی‌خورَم.",
+       "tr": "man schab hīchtschīz nemīchoram.",
+       "de": "Ich esse abends nichts.",
+       "teile": [
+        "مَن",
+        "شَب",
+        "هیچ‌چیز",
+        "نِمی‌خورَم."
+       ],
+       "extra": [
+        "می‌خورَم"
+       ]
+      },
+      {
+       "fa": "بَرادَرَم خِیلی کِتاب می‌خوانَد.",
+       "tr": "barādaram cheylī ketāb mīchānad.",
+       "de": "Mein Bruder liest viele Bücher.",
+       "teile": [
+        "بَرادَرَم",
+        "خِیلی",
+        "کِتاب",
+        "می‌خوانَد."
+       ],
+       "extra": [
+        "کَم"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "s12",
    "titel": "Großer Check",
    "vorschau": "✓ می‌ · ساعَت · شَنبه",

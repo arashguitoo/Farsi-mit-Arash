@@ -2528,6 +2528,121 @@
    ]
   },
   {
+   "id": "rm",
+   "titel": "💬 Redemittel: einerseits – andererseits, außerdem",
+   "vorschau": "اَز یِک طَرَف …",
+   "karten": [
+    {
+     "typ": "info",
+     "titel": "💬 Redemittel: einerseits – andererseits, außerdem",
+     "stil": "merke",
+     "text": "<p>Abwägen: <span class='fa'>اَز یِک طَرَف …، اَز طَرَفِ دیگَر …</span> – <b>einerseits …, andererseits …</b></p><p>Ergänzen: <span class='fa'>عِلاوه بَر این</span> – <b>außerdem</b> · <span class='fa'>مَثَلاً</span> – <b>zum Beispiel</b></p>",
+     "beispiele": [
+      {
+       "fa": "اَز یِک طَرَف شَهرِ بُزُرگ جالِب اَست، اَز طَرَفِ دیگَر خِیلی شُلوغ اَست.",
+       "tr": "az yek taraf schahr-e bozorg dschāleb ast, az taraf-e dīgar cheylī schelūgh ast.",
+       "de": "Einerseits ist eine große Stadt interessant, andererseits ist sie sehr voll."
+      },
+      {
+       "fa": "این خانه دَر سالِ ۱۳۰۰ ساخته شُد. عِلاوه بَر این، بَعدها تَعمیر شُد.",
+       "tr": "īn chāne dar sāl-e hezār o sīsad sāchte schod. ʿelāwe bar īn, baʿdhā taʿmīr schod.",
+       "de": "Dieses Haus wurde 1300 gebaut. Außerdem wurde es später renoviert."
+      },
+      {
+       "fa": "خِیلی چیزها دَر ایران دَست‌ساز اَست، مَثَلاً فَرش.",
+       "tr": "cheylī tschīzhā dar īrān dastsāz ast, masalan farsch.",
+       "de": "Viele Dinge im Iran sind handgemacht, zum Beispiel Teppiche."
+      }
+     ]
+    },
+    {
+     "typ": "wahl",
+     "titel": "Was passt?",
+     "fragen": [
+      {
+       "frage": "„einerseits …, andererseits …“",
+       "optionen": [
+        "هَم …، هَم …",
+        "اَز یِک طَرَف …، اَز طَرَفِ دیگَر …",
+        "نه تَنها …، بَلکه …"
+       ],
+       "richtig": 1,
+       "optFa": true
+      },
+      {
+       "frage": "Was bedeutet <span class='fa'>عِلاوه بَر این</span>?",
+       "optionen": [
+        "außerdem",
+        "obwohl",
+        "zum Beispiel"
+       ],
+       "richtig": 0
+      },
+      {
+       "frage": "„zum Beispiel“",
+       "optionen": [
+        "حَتماً",
+        "عِلاوه بَر این",
+        "مَثَلاً"
+       ],
+       "richtig": 2,
+       "optFa": true
+      }
+     ]
+    },
+    {
+     "typ": "paare",
+     "titel": "Redemittel ↔ Bedeutung",
+     "links": "de",
+     "paare": [
+      {
+       "fa": "اَز یِک طَرَف",
+       "de": "einerseits"
+      },
+      {
+       "fa": "اَز طَرَفِ دیگَر",
+       "de": "andererseits"
+      },
+      {
+       "fa": "عِلاوه بَر این",
+       "de": "außerdem"
+      },
+      {
+       "fa": "مَثَلاً",
+       "de": "zum Beispiel"
+      }
+     ]
+    },
+    {
+     "typ": "bauen",
+     "titel": "Baue den Satz",
+     "trenner": " ",
+     "woerter": [
+      {
+       "fa": "اَز یِک طَرَف اَرزان اَست، اَز طَرَفِ دیگَر دور اَست.",
+       "tr": "az yek taraf arzān ast, az taraf-e dīgar dūr ast.",
+       "de": "Einerseits ist es billig, andererseits ist es weit weg.",
+       "teile": [
+        "اَز",
+        "یِک",
+        "طَرَف",
+        "اَرزان",
+        "اَست،",
+        "اَز",
+        "طَرَفِ",
+        "دیگَر",
+        "دور",
+        "اَست."
+       ],
+       "extra": [
+        "مَثَلاً"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "s07",
    "titel": "Großer Check",
    "vorschau": "✓ … شُد · … می‌شَوَد",

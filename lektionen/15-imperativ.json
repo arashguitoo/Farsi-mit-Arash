@@ -3306,6 +3306,151 @@
    ]
   },
   {
+   "id": "rm",
+   "titel": "💬 Redemittel: was auch immer, wann immer …",
+   "vorschau": "هَر چه · هَر وَقت",
+   "karten": [
+    {
+     "typ": "info",
+     "titel": "💬 Redemittel: was auch immer, wann immer …",
+     "stil": "merke",
+     "text": "<p><span class='fa'>هَر</span> + Fragewort = <b>„… auch immer“</b>:</p><p><span class='fa'>هَر چه</span> – was (auch) immer · <span class='fa'>هَر وَقت</span> – wann (auch) immer · <span class='fa'>هَر جا</span> – wo(hin) (auch) immer · <span class='fa'>هَر کَس</span> – wer (auch) immer, jeder, der …</p><p class='klein'>Sehr typisch mit dem Imperativ – und für persische Gastfreundschaft!</p>",
+     "beispiele": [
+      {
+       "fa": "هَر چه می‌خواهی بُخور!",
+       "tr": "har tsche mīchāhī bochor!",
+       "de": "Iss, was du willst!"
+      },
+      {
+       "fa": "هَر وَقت وَقت داری، زَنگ بِزَن!",
+       "tr": "har waght waght dārī, zang bezan!",
+       "de": "Ruf an, wann immer du Zeit hast!"
+      },
+      {
+       "fa": "هَر جا دوست دارید بِنِشینید!",
+       "tr": "har dschā dūst dārīd beneschīnīd!",
+       "de": "Setzt euch, wohin ihr möchtet!"
+      },
+      {
+       "fa": "هَر کَس سُؤال دارَد، بِپُرسَد.",
+       "tr": "har kas soʾāl dārad, beporsad.",
+       "de": "Wer eine Frage hat, soll fragen."
+      }
+     ]
+    },
+    {
+     "typ": "wahl",
+     "titel": "Was passt?",
+     "fragen": [
+      {
+       "frage": "„Nimm, was du willst!“",
+       "optionen": [
+        "هَر چه می‌خواهی بَردار!",
+        "هَر وَقت می‌خواهی بَردار!",
+        "چه می‌خواهی بَردار؟"
+       ],
+       "richtig": 0,
+       "optFa": true
+      },
+      {
+       "frage": "„Komm, wann immer du möchtest!“",
+       "optionen": [
+        "هَر جا دوست داری بیا!",
+        "هَر وَقت دوست داری بیا!",
+        "کِی دوست داری بیایی؟"
+       ],
+       "richtig": 1,
+       "optFa": true
+      },
+      {
+       "frage": "Was bedeutet <span class='fa'>هَر جا</span>?",
+       "optionen": [
+        "immer",
+        "jeder",
+        "wo(hin) auch immer"
+       ],
+       "richtig": 2
+      },
+      {
+       "frage": "„Wer müde ist, soll schlafen.“",
+       "optionen": [
+        "هیچ‌کَس خَسته نیست.",
+        "هَر کَس خَسته اَست، بِخوابَد.",
+        "کَسی خَسته اَست؟"
+       ],
+       "richtig": 1,
+       "optFa": true
+      }
+     ]
+    },
+    {
+     "typ": "paare",
+     "titel": "Redemittel ↔ Bedeutung",
+     "links": "de",
+     "paare": [
+      {
+       "fa": "هَر چه",
+       "de": "was auch immer"
+      },
+      {
+       "fa": "هَر وَقت",
+       "de": "wann immer"
+      },
+      {
+       "fa": "هَر جا",
+       "de": "wo(hin) auch immer"
+      },
+      {
+       "fa": "هَر کَس",
+       "de": "wer auch immer, jeder"
+      },
+      {
+       "fa": "هَر روز",
+       "de": "jeden Tag"
+      }
+     ]
+    },
+    {
+     "typ": "bauen",
+     "titel": "Baue den Satz",
+     "trenner": " ",
+     "woerter": [
+      {
+       "fa": "هَر چه دوست داری سِفارِش بِده!",
+       "tr": "har tsche dūst dārī sefāresch bede!",
+       "de": "Bestell, was du magst!",
+       "teile": [
+        "هَر",
+        "چه",
+        "دوست",
+        "داری",
+        "سِفارِش",
+        "بِده!"
+       ],
+       "extra": [
+        "کِی"
+       ]
+      },
+      {
+       "fa": "هَر وَقت رِسیدی، پَیام بِده!",
+       "tr": "har waght resīdī, payām bede!",
+       "de": "Schreib eine Nachricht, sobald du angekommen bist!",
+       "teile": [
+        "هَر",
+        "وَقت",
+        "رِسیدی،",
+        "پَیام",
+        "بِده!"
+       ],
+       "extra": [
+        "هَر جا"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "s08",
    "titel": "Großer Check",
    "vorschau": "✓ بِخور · نَرَوید",

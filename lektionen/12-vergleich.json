@@ -3173,6 +3173,147 @@
    ]
   },
   {
+   "id": "rm",
+   "titel": "💬 Redemittel: beide, keiner, viele von",
+   "vorschau": "هَر دو · هیچ‌کُدام",
+   "karten": [
+    {
+     "typ": "info",
+     "titel": "💬 Redemittel: beide, keiner, viele von",
+     "stil": "merke",
+     "text": "<p>Beim Vergleichen praktisch:</p><p><span class='fa'>هَر دو</span> – <b>beide</b> · <span class='fa'>هیچ‌کُدام</span> – <b>keiner (von beiden / von ihnen)</b>, mit verneintem Verb</p><p><span class='fa'>خِیلی اَز</span> + Plural – <b>viele (von)</b> · <span class='fa'>چَند تا اَز</span> + Plural – <b>einige (von)</b></p>",
+     "beispiele": [
+      {
+       "fa": "هَر دو شَهر قَشَنگ‌اَند.",
+       "tr": "har do schahr ghaschangand.",
+       "de": "Beide Städte sind schön."
+      },
+      {
+       "fa": "کُدام اَرزان‌تَر اَست؟ – هیچ‌کُدام اَرزان نیست.",
+       "tr": "kodām arzāntar ast? – hīchkodām arzān nīst.",
+       "de": "Welche ist billiger? – Keine ist billig."
+      },
+      {
+       "fa": "خِیلی اَز ایرانی‌ها چای را بیشتَر اَز قَهوه دوست دارَند.",
+       "tr": "cheylī az īrānīhā tschāy rā bīschtar az ghahwe dūst dārand.",
+       "de": "Viele Iraner/innen mögen Tee lieber als Kaffee."
+      },
+      {
+       "fa": "چَند تا اَز دوستانَم دَر بِرلین زِندِگی می‌کُنَند.",
+       "tr": "tschand tā az dūstānam dar berlīn zendegī mīkonand.",
+       "de": "Einige meiner Freunde wohnen in Berlin."
+      }
+     ]
+    },
+    {
+     "typ": "wahl",
+     "titel": "Was passt?",
+     "fragen": [
+      {
+       "frage": "„Beide Wohnungen sind groß.“",
+       "optionen": [
+        "هیچ‌کُدام بُزُرگ نیست.",
+        "هَر دو آپارتِمان بُزُرگ‌اَند.",
+        "یِک آپارتِمان بُزُرگ‌تَر اَست."
+       ],
+       "richtig": 1,
+       "optFa": true
+      },
+      {
+       "frage": "„Keiner von ihnen ist zu Hause.“",
+       "optionen": [
+        "هیچ‌کُدام خانه نیست.",
+        "هَر دو خانه هَستَند.",
+        "هیچ‌کُدام خانه اَست."
+       ],
+       "richtig": 0,
+       "optFa": true
+      },
+      {
+       "frage": "„Viele Studenten wohnen in Teheran.“",
+       "optionen": [
+        "چَند تا دانِشجو دَر تِهران زِندِگی می‌کُنَد.",
+        "هیچ دانِشجویی دَر تِهران زِندِگی نِمی‌کُنَد.",
+        "خِیلی اَز دانِشجوها دَر تِهران زِندِگی می‌کُنَند."
+       ],
+       "richtig": 2,
+       "optFa": true
+      },
+      {
+       "frage": "Was bedeutet <span class='fa'>هَر دو</span>?",
+       "optionen": [
+        "keiner",
+        "beide",
+        "jeder"
+       ],
+       "richtig": 1
+      }
+     ]
+    },
+    {
+     "typ": "paare",
+     "titel": "Redemittel ↔ Bedeutung",
+     "links": "de",
+     "paare": [
+      {
+       "fa": "هَر دو",
+       "de": "beide"
+      },
+      {
+       "fa": "هیچ‌کُدام … نـ",
+       "de": "keiner (von ihnen)"
+      },
+      {
+       "fa": "خِیلی اَز …",
+       "de": "viele von …"
+      },
+      {
+       "fa": "چَند تا اَز …",
+       "de": "einige von …"
+      },
+      {
+       "fa": "هَمه‌یِ …",
+       "de": "alle …"
+      }
+     ]
+    },
+    {
+     "typ": "bauen",
+     "titel": "Baue den Satz",
+     "trenner": " ",
+     "woerter": [
+      {
+       "fa": "هَر دو کِتاب جالِب‌اَند.",
+       "tr": "har do ketāb dschālebānd.",
+       "de": "Beide Bücher sind interessant.",
+       "teile": [
+        "هَر",
+        "دو",
+        "کِتاب",
+        "جالِب‌اَند."
+       ],
+       "extra": [
+        "هیچ‌کُدام"
+       ]
+      },
+      {
+       "fa": "هیچ‌کُدام گِران نیست.",
+       "tr": "hīchkodām gerān nīst.",
+       "de": "Keiner ist teuer.",
+       "teile": [
+        "هیچ‌کُدام",
+        "گِران",
+        "نیست."
+       ],
+       "extra": [
+        "اَست."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "s08",
    "titel": "Großer Check",
    "vorschau": "✓ ـتَر · ـتَرین",

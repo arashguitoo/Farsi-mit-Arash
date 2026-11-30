@@ -2675,6 +2675,153 @@
    ]
   },
   {
+   "id": "rm",
+   "titel": "💬 Redemittel: nicht nur … sondern auch, obwohl",
+   "vorschau": "نه تَنها … بَلکه",
+   "karten": [
+    {
+     "typ": "info",
+     "titel": "💬 Redemittel: nicht nur … sondern auch, obwohl",
+     "stil": "merke",
+     "text": "<p><span class='fa'>نه تَنها … بَلکه … هَم</span> – <b>nicht nur … sondern auch</b></p><p><span class='fa'>با این که …</span> – <b>obwohl …</b> (danach ganz normal Indikativ)</p>",
+     "beispiele": [
+      {
+       "fa": "این رِستوران نه تَنها اَرزان اَست، بَلکه خوشمَزه هَم هَست.",
+       "tr": "īn restorān na tanhā arzān ast, balke choschmaze ham hast.",
+       "de": "Dieses Restaurant ist nicht nur billig, sondern auch lecker."
+      },
+      {
+       "fa": "او نه تَنها فارسی، بَلکه تُرکی هَم صُحبَت می‌کُنَد.",
+       "tr": "ū na tanhā fārsī, balke torkī ham sohbat mīkonad.",
+       "de": "Er/Sie spricht nicht nur Persisch, sondern auch Türkisch."
+      },
+      {
+       "fa": "با این که خَسته بودَم، به کِلاس رَفتَم.",
+       "tr": "bā īn ke chaste būdam, be kelās raftam.",
+       "de": "Obwohl ich müde war, bin ich zum Kurs gegangen."
+      },
+      {
+       "fa": "با این که باران می‌آیَد، پیاده می‌رَویم.",
+       "tr": "bā īn ke bārān mīāyad, piyāde mīrawīm.",
+       "de": "Obwohl es regnet, gehen wir zu Fuß."
+      }
+     ]
+    },
+    {
+     "typ": "wahl",
+     "titel": "Was passt?",
+     "fragen": [
+      {
+       "frage": "„Obwohl ich keine Zeit hatte, habe ich gekocht.“",
+       "optionen": [
+        "چون وَقت نَداشتَم، غَذا پُختَم.",
+        "با این که وَقت نَداشتَم، غَذا پُختَم.",
+        "تا وَقت نَداشتَم، غَذا پُختَم."
+       ],
+       "richtig": 1,
+       "optFa": true
+      },
+      {
+       "frage": "„nicht nur …, sondern auch …“",
+       "optionen": [
+        "نه … نه …",
+        "یا … یا …",
+        "نه تَنها … بَلکه … هَم"
+       ],
+       "richtig": 2,
+       "optFa": true
+      },
+      {
+       "frage": "Was bedeutet <span class='fa'>با این که</span>?",
+       "optionen": [
+        "obwohl",
+        "weil",
+        "damit"
+       ],
+       "richtig": 0
+      },
+      {
+       "frage": "<span class='fa'>با این که گُرُسنه بود، ___ .</span>",
+       "optionen": [
+        "غَذا خورد",
+        "هیچ‌چیز نَخورد",
+        "غَذا می‌خورَد چون"
+       ],
+       "richtig": 1,
+       "optFa": true,
+       "erkl": "„Obwohl er/sie hungrig war, aß er/sie nichts.“ – <span class='fa'>با این که</span> zeigt einen Gegensatz."
+      }
+     ]
+    },
+    {
+     "typ": "paare",
+     "titel": "Redemittel ↔ Bedeutung",
+     "links": "de",
+     "paare": [
+      {
+       "fa": "نه تَنها … بَلکه … هَم",
+       "de": "nicht nur … sondern auch"
+      },
+      {
+       "fa": "با این که …",
+       "de": "obwohl …"
+      },
+      {
+       "fa": "چون …",
+       "de": "weil …"
+      },
+      {
+       "fa": "تا …",
+       "de": "damit …"
+      }
+     ]
+    },
+    {
+     "typ": "bauen",
+     "titel": "Baue den Satz",
+     "trenner": " ",
+     "woerter": [
+      {
+       "fa": "با این که سَرد بود، به پارک رَفتیم.",
+       "tr": "bā īn ke sard būd, be pārk raftīm.",
+       "de": "Obwohl es kalt war, gingen wir in den Park.",
+       "teile": [
+        "با",
+        "این",
+        "که",
+        "سَرد",
+        "بود،",
+        "به",
+        "پارک",
+        "رَفتیم."
+       ],
+       "extra": [
+        "چون"
+       ]
+      },
+      {
+       "fa": "او نه تَنها مُهَندِس، بَلکه نَقّاش هَم هَست.",
+       "tr": "ū na tanhā mohandes, balke naghghāsch ham hast.",
+       "de": "Er/Sie ist nicht nur Ingenieur/in, sondern auch Maler/in.",
+       "teile": [
+        "او",
+        "نه",
+        "تَنها",
+        "مُهَندِس،",
+        "بَلکه",
+        "نَقّاش",
+        "هَم",
+        "هَست."
+       ],
+       "extra": [
+        "یا"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "s08",
    "titel": "Großer Check",
    "vorschau": "✓ تا · بَرای اینکه",

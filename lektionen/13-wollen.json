@@ -2985,6 +2985,159 @@
    ]
   },
   {
+   "id": "rm",
+   "titel": "💬 Redemittel: meine Meinung",
+   "vorschau": "به نَظَرِ مَن …",
+   "karten": [
+    {
+     "typ": "info",
+     "titel": "💬 Redemittel: meine Meinung",
+     "stil": "merke",
+     "text": "<p>Meinung sagen: <span class='fa'>به نَظَرِ مَن …</span> – <b>meiner Meinung nach</b> · <span class='fa'>فِکر می‌کُنَم (که) …</span> – <b>ich denke, (dass) …</b></p><p>Reagieren: <span class='fa'>موافِقَم.</span> – <b>Einverstanden.</b> · <span class='fa'>مُخالِفَم.</span> – <b>Ich bin dagegen.</b> · <span class='fa'>به نَظَرِ تو؟</span> – <b>Was meinst du?</b></p>",
+     "beispiele": [
+      {
+       "fa": "به نَظَرِ مَن فارسی سَخت نیست.",
+       "tr": "be nazar-e man fārsī sacht nīst.",
+       "de": "Meiner Meinung nach ist Persisch nicht schwer."
+      },
+      {
+       "fa": "فِکر می‌کُنَم که او فَردا می‌آیَد.",
+       "tr": "fekr mīkonam ke ū fardā mīāyad.",
+       "de": "Ich denke, dass er/sie morgen kommt."
+      },
+      {
+       "fa": "باید زودتَر بُرَویم. – موافِقَم!",
+       "tr": "bāyad zūdtar berawīm. – mowāfegham!",
+       "de": "Wir müssen früher gehen. – Einverstanden!"
+      },
+      {
+       "fa": "می‌خواهی تاکسی بِگیریم؟ – نه، مُخالِفَم. پیاده می‌رَویم.",
+       "tr": "mīchāhī tāksī begīrīm? – na, mochālefam. piyāde mīrawīm.",
+       "de": "Willst du, dass wir ein Taxi nehmen? – Nein, ich bin dagegen. Wir gehen zu Fuß."
+      },
+      {
+       "fa": "به نَظَرِ تو کُدام بِهتَر اَست؟",
+       "tr": "be nazar-e to kodām behtar ast?",
+       "de": "Was meinst du, welche ist besser?"
+      }
+     ]
+    },
+    {
+     "typ": "wahl",
+     "titel": "Was passt?",
+     "fragen": [
+      {
+       "frage": "„Meiner Meinung nach ist Kiel schön.“",
+       "optionen": [
+        "به نَظَرِ مَن کیل قَشَنگ اَست.",
+        "به نَظَرِ تو کیل قَشَنگ اَست؟",
+        "مَن موافِقَم کیل."
+       ],
+       "richtig": 0,
+       "optFa": true
+      },
+      {
+       "frage": "„Ich bin dagegen.“",
+       "optionen": [
+        "موافِقَم.",
+        "فِکر می‌کُنَم.",
+        "مُخالِفَم."
+       ],
+       "richtig": 2,
+       "optFa": true
+      },
+      {
+       "frage": "„Was meinst du?“",
+       "optionen": [
+        "به نَظَرِ مَن؟",
+        "به نَظَرِ تو؟",
+        "مُخالِفی؟"
+       ],
+       "richtig": 1,
+       "optFa": true
+      },
+      {
+       "frage": "„Ich denke, dass es morgen regnet.“",
+       "optionen": [
+        "فِکر می‌کُنَم که فَردا باران می‌آیَد.",
+        "به نَظَرِ تو فَردا باران می‌آیَد.",
+        "موافِقَم که فَردا باران."
+       ],
+       "richtig": 0,
+       "optFa": true
+      }
+     ]
+    },
+    {
+     "typ": "paare",
+     "titel": "Redemittel ↔ Bedeutung",
+     "links": "de",
+     "paare": [
+      {
+       "fa": "به نَظَرِ مَن",
+       "de": "meiner Meinung nach"
+      },
+      {
+       "fa": "فِکر می‌کُنَم که …",
+       "de": "ich denke, dass …"
+      },
+      {
+       "fa": "موافِقَم.",
+       "de": "Einverstanden."
+      },
+      {
+       "fa": "مُخالِفَم.",
+       "de": "Ich bin dagegen."
+      },
+      {
+       "fa": "به نَظَرِ تو؟",
+       "de": "Was meinst du?"
+      }
+     ]
+    },
+    {
+     "typ": "bauen",
+     "titel": "Baue den Satz",
+     "trenner": " ",
+     "woerter": [
+      {
+       "fa": "به نَظَرِ مَن این فیلم خوب نیست.",
+       "tr": "be nazar-e man īn fīlm chūb nīst.",
+       "de": "Meiner Meinung nach ist dieser Film nicht gut.",
+       "teile": [
+        "به",
+        "نَظَرِ",
+        "مَن",
+        "این",
+        "فیلم",
+        "خوب",
+        "نیست."
+       ],
+       "extra": [
+        "تو"
+       ]
+      },
+      {
+       "fa": "فِکر می‌کُنَم که او حَق دارَد.",
+       "tr": "fekr mīkonam ke ū hagh dārad.",
+       "de": "Ich denke, dass er/sie recht hat.",
+       "teile": [
+        "فِکر",
+        "می‌کُنَم",
+        "که",
+        "او",
+        "حَق",
+        "دارَد."
+       ],
+       "extra": [
+        "مُخالِفَم"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "s10",
    "titel": "Großer Check",
    "vorschau": "✓ بِرَوَم",

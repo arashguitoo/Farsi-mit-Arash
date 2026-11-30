@@ -2791,6 +2791,139 @@
    ]
   },
   {
+   "id": "rm",
+   "titel": "💬 Redemittel: bevor, nachdem, als",
+   "vorschau": "قَبل اَز این که",
+   "karten": [
+    {
+     "typ": "info",
+     "titel": "💬 Redemittel: bevor, nachdem, als",
+     "stil": "merke",
+     "text": "<p><span class='fa'>قَبل اَز این که</span> + <b>Konjunktiv</b> – <b>bevor</b>: <span class='fa'>قَبل اَز این که بیایی …</span></p><p><span class='fa'>بَعد اَز این که</span> + Vergangenheit – <b>nachdem</b> · <span class='fa'>وَقتی (که)</span> – <b>als / wenn</b></p>",
+     "beispiele": [
+      {
+       "fa": "قَبل اَز این که بیایی، شام را پُخته بودَم.",
+       "tr": "ghabl az īn ke biyāyī, schām rā pochte būdam.",
+       "de": "Bevor du kamst, hatte ich das Abendessen gekocht."
+      },
+      {
+       "fa": "بَعد اَز این که شام خوردیم، به سینِما رَفتیم.",
+       "tr": "baʿd az īn ke schām chordīm, be sīnemā raftīm.",
+       "de": "Nachdem wir zu Abend gegessen hatten, gingen wir ins Kino."
+      },
+      {
+       "fa": "وَقتی رِسیدَم، فیلم شُروع شُده بود.",
+       "tr": "waghtī resīdam, fīlm schorūʿ schode būd.",
+       "de": "Als ich ankam, hatte der Film schon angefangen."
+      },
+      {
+       "fa": "قَبل اَز این که بِخوابَم، کِتاب می‌خوانَم.",
+       "tr": "ghabl az īn ke bechābam, ketāb mīchānam.",
+       "de": "Bevor ich schlafe, lese ich ein Buch."
+      }
+     ]
+    },
+    {
+     "typ": "wahl",
+     "titel": "Was passt?",
+     "fragen": [
+      {
+       "frage": "„Bevor ich gehe, rufe ich dich an.“",
+       "optionen": [
+        "بَعد اَز این که می‌رَوَم، به تو زَنگ می‌زَنَم.",
+        "قَبل اَز این که بِرَوَم، به تو زَنگ می‌زَنَم.",
+        "قَبل اَز این که می‌رَوَم، به تو زَنگ می‌زَنَم."
+       ],
+       "richtig": 1,
+       "optFa": true,
+       "erkl": "Nach <span class='fa'>قَبل اَز این که</span> steht der <b>Konjunktiv</b>."
+      },
+      {
+       "frage": "„Nachdem er gegessen hatte, schlief er.“",
+       "optionen": [
+        "بَعد اَز این که غَذا خورد، خوابید.",
+        "قَبل اَز این که غَذا بُخورَد، خوابید.",
+        "وَقتی غَذا می‌خورَد، می‌خوابَد."
+       ],
+       "richtig": 0,
+       "optFa": true
+      },
+      {
+       "frage": "Was bedeutet <span class='fa'>وَقتی</span>?",
+       "optionen": [
+        "bevor",
+        "nachdem",
+        "als / wenn"
+       ],
+       "richtig": 2
+      }
+     ]
+    },
+    {
+     "typ": "paare",
+     "titel": "Redemittel ↔ Bedeutung",
+     "links": "de",
+     "paare": [
+      {
+       "fa": "قَبل اَز این که …",
+       "de": "bevor …"
+      },
+      {
+       "fa": "بَعد اَز این که …",
+       "de": "nachdem …"
+      },
+      {
+       "fa": "وَقتی …",
+       "de": "als / wenn …"
+      },
+      {
+       "fa": "قَبلاً",
+       "de": "früher, vorher"
+      }
+     ]
+    },
+    {
+     "typ": "bauen",
+     "titel": "Baue den Satz",
+     "trenner": " ",
+     "woerter": [
+      {
+       "fa": "قَبل اَز این که بِرَوی، چای بُخور!",
+       "tr": "ghabl az īn ke berawī, tschāy bochor!",
+       "de": "Bevor du gehst, trink Tee!",
+       "teile": [
+        "قَبل",
+        "اَز",
+        "این",
+        "که",
+        "بِرَوی،",
+        "چای",
+        "بُخور!"
+       ],
+       "extra": [
+        "بَعد"
+       ]
+      },
+      {
+       "fa": "وَقتی رِسیدیم، هَمه رَفته بودَند.",
+       "tr": "waghtī resīdīm, hame rafte būdand.",
+       "de": "Als wir ankamen, waren alle schon gegangen.",
+       "teile": [
+        "وَقتی",
+        "رِسیدیم،",
+        "هَمه",
+        "رَفته",
+        "بودَند."
+       ],
+       "extra": [
+        "قَبل"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "s07",
    "titel": "Großer Check",
    "vorschau": "✓ رَفتِه بود · قَبل اَز اینکه",

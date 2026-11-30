@@ -2597,6 +2597,177 @@
    ]
   },
   {
+   "id": "rm",
+   "titel": "💬 Redemittel: alle & einige",
+   "vorschau": "هَمه · بَعضی",
+   "karten": [
+    {
+     "typ": "info",
+     "titel": "💬 Redemittel: alle & einige",
+     "stil": "merke",
+     "text": "<p><span class='fa'>هَمه‌یِ</span> + Plural = <b>alle</b>: <span class='fa'>هَمه‌یِ مِهمان‌ها</span> – alle Gäste.<br><span class='fa'>هَمه</span> allein = <b>alle (Leute)</b> → Verb im Plural.</p><p><span class='fa'>بَعضی اَز</span> + Plural = <b>einige (von)</b>: <span class='fa'>بَعضی اَز دوستانَم</span> – einige meiner Freunde.<br><span class='fa'>بَعضی‌ها</span> = <b>manche (Leute)</b>.</p>",
+     "beispiele": [
+      {
+       "fa": "هَمه‌یِ مِهمان‌ها آمَدَند.",
+       "tr": "hame-ye mehmānhā āmadand.",
+       "de": "Alle Gäste sind gekommen."
+      },
+      {
+       "fa": "بَعضی اَز مِهمان‌ها دیر آمَدَند.",
+       "tr": "baʿzī az mehmānhā dīr āmadand.",
+       "de": "Einige Gäste kamen spät."
+      },
+      {
+       "fa": "هَمه رَقصیدَند و خَندیدَند.",
+       "tr": "hame raghsīdand wa chandīdand.",
+       "de": "Alle tanzten und lachten."
+      },
+      {
+       "fa": "بَعضی‌ها کیک خوردَند، بَعضی‌ها نه.",
+       "tr": "baʿzīhā keyk chordand, baʿzīhā na.",
+       "de": "Manche aßen Kuchen, manche nicht."
+      },
+      {
+       "fa": "هَمه‌یِ دوستانَم را دَعوَت کَردَم.",
+       "tr": "hame-ye dūstānam rā daʿwat kardam.",
+       "de": "Ich habe alle meine Freunde eingeladen."
+      }
+     ]
+    },
+    {
+     "typ": "wahl",
+     "titel": "Was passt?",
+     "fragen": [
+      {
+       "frage": "„Alle Kinder haben gelacht.“",
+       "optionen": [
+        "بَعضی اَز بَچه‌ها خَندیدَند.",
+        "هَمه‌یِ بَچه‌ها خَندیدَند.",
+        "هَمه بَچه خَندید."
+       ],
+       "richtig": 1,
+       "optFa": true
+      },
+      {
+       "frage": "„Einige Gäste haben getanzt.“",
+       "optionen": [
+        "هَمه‌یِ مِهمان‌ها رَقصیدَند.",
+        "بَعضی اَز مِهمان رَقصید.",
+        "بَعضی اَز مِهمان‌ها رَقصیدَند."
+       ],
+       "richtig": 2,
+       "optFa": true
+      },
+      {
+       "frage": "Was bedeutet <span class='fa'>هَمه خَسته بودَند.</span>?",
+       "optionen": [
+        "Alle waren müde.",
+        "Einige waren müde.",
+        "Niemand war müde."
+       ],
+       "richtig": 0
+      },
+      {
+       "frage": "<span class='fa'>هَمه‌یِ ___ آمَدَند.</span>",
+       "optionen": [
+        "دوستَم",
+        "دوستانَم",
+        "دوست"
+       ],
+       "richtig": 1,
+       "optFa": true,
+       "erkl": "Nach <span class='fa'>هَمه‌یِ</span> steht der <b>Plural</b>."
+      },
+      {
+       "frage": "Was bedeutet <span class='fa'>بَعضی‌ها</span>?",
+       "optionen": [
+        "alle",
+        "niemand",
+        "manche (Leute)"
+       ],
+       "richtig": 2
+      }
+     ]
+    },
+    {
+     "typ": "paare",
+     "titel": "Redemittel ↔ Bedeutung",
+     "links": "de",
+     "paare": [
+      {
+       "fa": "هَمه",
+       "de": "alle"
+      },
+      {
+       "fa": "بَعضی",
+       "de": "einige, manche"
+      },
+      {
+       "fa": "هَمه‌یِ ما",
+       "de": "wir alle"
+      },
+      {
+       "fa": "بَعضی اَز ما",
+       "de": "einige von uns"
+      },
+      {
+       "fa": "بَعضی‌ها",
+       "de": "manche (Leute)"
+      }
+     ]
+    },
+    {
+     "typ": "bauen",
+     "titel": "Baue den Satz",
+     "trenner": " ",
+     "woerter": [
+      {
+       "fa": "هَمه‌یِ مِهمان‌ها شام خوردَند.",
+       "tr": "hame-ye mehmānhā schām chordand.",
+       "de": "Alle Gäste haben zu Abend gegessen.",
+       "teile": [
+        "هَمه‌یِ",
+        "مِهمان‌ها",
+        "شام",
+        "خوردَند."
+       ],
+       "extra": [
+        "بَعضی"
+       ]
+      },
+      {
+       "fa": "بَعضی اَز دوستانَم دیر آمَدَند.",
+       "tr": "baʿzī az dūstānam dīr āmadand.",
+       "de": "Einige meiner Freunde kamen spät.",
+       "teile": [
+        "بَعضی",
+        "اَز",
+        "دوستانَم",
+        "دیر",
+        "آمَدَند."
+       ],
+       "extra": [
+        "هَمه‌یِ"
+       ]
+      },
+      {
+       "fa": "هَمه خوشحال بودَند.",
+       "tr": "hame choschhāl būdand.",
+       "de": "Alle waren froh.",
+       "teile": [
+        "هَمه",
+        "خوشحال",
+        "بودَند."
+       ],
+       "extra": [
+        "بود"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "s11",
    "titel": "Großer Check",
    "vorschau": "✓ ـها ـان",
