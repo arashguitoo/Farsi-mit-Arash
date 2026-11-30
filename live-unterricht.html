@@ -119,6 +119,11 @@
   .lb-tab>div{background:#fff;border:1px solid var(--linie);border-radius:10px;padding:6px 10px;display:flex;justify-content:space-between;gap:6px;font-weight:700}
   .lb-tab>div.dran{border-color:var(--safran);box-shadow:0 0 0 2px var(--safran)}.lb-tab>div.tot{opacity:.5}
   .lb-wort{font-family:var(--fa);direction:rtl;text-align:center;font-size:2.2rem;line-height:1.7;margin:6px 0}
+  .lb-de{text-align:center;font-size:1.45rem;font-weight:800;margin:8px 0}
+  .lb-satz{min-height:58px;direction:rtl;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;background:#fff;border:2px dashed var(--linie);border-radius:14px;padding:8px;margin:8px 0}
+  .lb-kach{direction:rtl;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0}
+  .lb-t{font-family:var(--fa);font-size:1.35rem;border:2px solid var(--linie);background:#fff;border-radius:12px;padding:6px 12px;cursor:pointer;color:inherit}
+  .lb-t:disabled{cursor:default;opacity:.35}.lb-satz .lb-t{background:var(--lapis-hell);border-color:var(--lapis);opacity:1}
   .lb-o{display:block;width:100%;background:#fff;border:2px solid var(--linie);border-radius:12px;padding:12px 14px;margin:7px 0;font:inherit;font-weight:700;font-size:1.1rem;text-align:left;color:inherit;cursor:pointer}
   .lb-o b{color:var(--tinte2);margin-right:8px}.lb-o.ok{border-color:var(--gruen);background:var(--gruen-hell)}.lb-o.nein{border-color:var(--granat);background:var(--granat-hell)}.lb-o:disabled{cursor:default}
   .lg-n{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
@@ -612,25 +617,38 @@ window.UNTERRICHT = (function () {
     if (!LBP || LBP.id !== G.aufgabe.id) LBP = { id: G.aufgabe.id, p: U.mischen(a.pool.map((_, i) => i), U.rng(G.aufgabe.id + "lb")) };
     const w = seed ? Math.floor(U.rng(seed)() * a.pool.length) : LBP.p[nr % LBP.p.length], it = a.pool[w], r = U.rng((seed || G.aufgabe.id) + "|" + nr);
     const wz = t => t.split(/\s+/).length, n0 = wz(it.de), alle = a.pool.map((_, i) => i).filter(i => i !== w && a.pool[i].k === it.k && a.pool[i].de !== it.de), nah = alle.filter(i => Math.abs(wz(a.pool[i].de) - n0) <= 1), gleich = nah.length >= 2 ? nah : alle;
+    if (lbBau(a)) { const fremd = U.mischen(a.pool.filter((x, i) => i !== w).flatMap(x => x.teile), r), ex = [];
+      (it.extra || []).concat(fremd).forEach(x => { if (ex.length < (a.extraZahl || 3) && !it.teile.includes(x) && !ex.includes(x)) ex.push(x); });
+      return { w, it, k: U.mischen(it.teile.concat(ex), r) }; }
     return { w, it, opts: U.mischen([w].concat(U.mischen(gleich, r).slice(0, 2)), r) };
+  }
+  const lbBau = a => a.modus === "bauen";
+  const lbNorm = t => String(t || "").replace(/[.؟?!،,]/g, "").replace(/\s+/g, " ").trim();
+  const lbRichtig = (a, F, ant) => lbBau(a) ? lbNorm(ant) === lbNorm(F.it.fa) : ant === F.w;
+  const lbPrompt = (a, F) => lbBau(a) ? `<div class="lb-de">🇩🇪 ${esc(F.it.de)}</div>` : `<div class="lb-wort">${esc(F.it.fa)}</div>`;
+  function lbBauHtml(F, sel, aktiv, ctx) {
+    return `<div class="lb-satz">${sel.length ? sel.map(i => `<span class="lb-t">${esc(F.k[i])}</span>`).join("") : `<span class="klein muted">${aktiv ? "Tippe die Wörter in der richtigen Reihenfolge an …" : "…"}</span>`}</div>
+      <div class="lb-kach">${F.k.map((w, i) => `<button class="lb-t" data-lbt="${ctx}|${i}" ${!aktiv || sel.includes(i) ? "disabled" : ""}>${esc(w)}</button>`).join("")}</div>
+      ${aktiv ? `<div class="btnreihe" style="justify-content:center"><button class="btn zwei klein" data-lbreset="${ctx}">↺ neu</button><button class="btn" data-lbok="${ctx}" ${sel.length ? "" : "disabled"}>✔ fertig</button></div>` : ""}`;
   }
   function lbNaechster(a, nach) { const alle = reihe(), i = alle.indexOf(nach); for (let k = 1; k <= alle.length; k++) { const c = alle[(i + k + alle.length * 2) % alle.length]; if (lbLeben(a, c) > 0) return c; } return null; }
   function lbRang(a) { return reihe().slice().sort((x, y) => (lbLeben(a, y) - lbLeben(a, x)) || (lbOk(y) - lbOk(x))); }
   function lbTabelle(a, dran) { return `<div class="lb-tab">${reihe().map(id => `<div class="${id === dran ? "dran" : ""} ${lbLeben(a, id) ? "" : "tot"}"><span>${id === dran ? "👉 " : ""}${esc(name(id))}</span>${lbHerz(a, id)}</div>`).join("")}</div>`; }
   function lbOptionen(a, Z, modus, kann) {
     const F = lbFrage(a, Z.nr);
+    if (lbBau(a)) { const aktiv = kann && Z.erg == null, sel = aktiv && LOK.bau && LOK.bau.nr === Z.nr ? LOK.bau.sel : []; return lbBauHtml(F, sel, aktiv, "z") + (Z.erg === 0 && typeof Z.wahl === "string" ? `<p class="klein" style="text-align:center">Antwort: <span class="fa">${esc(Z.wahl)}</span></p>` : ""); }
     return F.opts.map((oi, k) => { let c = ""; if (Z.erg != null) c = oi === F.w ? "ok" : (Z.wahl === oi ? "nein" : ""); return `<button class="lb-o ${c}" data-lb="${oi}" ${kann && Z.erg == null ? "" : "disabled"}><b>${"ABC"[k]}</b>${esc(a.pool[oi].de)}</button>`; }).join("");
   }
-  function lbErgText(a, Z, ich) { const F = lbFrage(a, Z.nr), wer = ich ? "" : esc(name(Z.pid)) + ": "; return Z.erg === 1 ? `<div class="ich-dran" style="background:var(--gruen)">✅ ${wer}Richtig!</div>` : `<div class="ich-dran" style="background:var(--granat)">${wer}${Z.erg === -1 ? "⏱ Zeit um" : "❌ Falsch"} – ein Leben weniger</div><p style="text-align:center;margin:6px 0"><span class="fa">${esc(F.it.fa)}</span> = <b>${esc(F.it.de)}</b></p>`; }
+  function lbErgText(a, Z, ich) { const F = lbFrage(a, Z.nr), wer = ich ? "" : esc(name(Z.pid)) + ": "; return Z.erg === 1 ? `<div class="ich-dran" style="background:var(--gruen)">✅ ${wer}Richtig!</div>${lbBau(a) ? `<p class="fa" style="text-align:center;font-size:1.4rem;margin:6px 0">${esc(F.it.fa)}</p>` : ""}` : `<div class="ich-dran" style="background:var(--granat)">${wer}${Z.erg === -1 ? "⏱ Zeit um" : "❌ Falsch"} – ein Leben weniger</div><p style="text-align:center;margin:6px 0"><span class="fa">${esc(F.it.fa)}</span> = <b>${esc(F.it.de)}</b></p>`; }
   function lbLeitung(a, lw) {
     const A = G.aufgabe, Z = A.zug, ids = reihe();
     let h = lw ? `<h2 style="margin:6px 0">❤️ ${esc(a.titel)}</h2>` : "";
     if (A.ende) { return h + `<h3>🏁 Endstand</h3>` + lbRang(a).map((id, i) => `<div class="qz-rang"><span>${["🥇", "🥈", "🥉"][i] || (i + 1) + "."} ${esc(name(id))}</span><span>${lbHerz(a, id)} · ${lbOk(id)} richtig</span></div>`).join(""); }
-    if (!Z) return h + `<p>Reihum bekommt jede/r ein persisches Wort oder einen Satz mit drei Übersetzungen. Richtig = weiter, falsch = ein Leben weniger. Wer keine Leben mehr hat, holt sich mit einer Extra-Übung auf dem Handy ein Leben zurück.</p>${lbTabelle(a)}<div class="btnreihe" style="margin-top:10px"><button class="btn" data-lbstart="1" ${ids.length ? "" : "disabled"}>▶ Spiel starten</button></div>`;
+    if (!Z) return h + `<p>${lbBau(a) ? "Reihum bekommt jede/r einen deutschen Satz und baut ihn auf Persisch aus einem Wortsalat (mit ein paar Wörtern zu viel)." : "Reihum bekommt jede/r ein persisches Wort oder einen Satz mit drei Übersetzungen."} Richtig = weiter, falsch = ein Leben weniger. Wer keine Leben mehr hat, holt sich mit einer Extra-Übung auf dem Handy ein Leben zurück.</p>${lbTabelle(a)}<div class="btnreihe" style="margin-top:10px"><button class="btn" data-lbstart="1" ${ids.length ? "" : "disabled"}>▶ Spiel starten</button></div>`;
     if (!Z.pid) h += `<div class="meldung">😵 Gerade hat niemand mehr Leben – alle machen die Extra-Übung auf dem Handy. Sobald jemand ein Leben zurückhat, geht es weiter.</div>`;
     else {
       const F = lbFrage(a, Z.nr);
-      h += `<div class="name-gross" style="font-size:1.6rem">🎯 ${esc(name(Z.pid))}</div><div class="lb-wort">${esc(F.it.fa)}</div>`;
+      h += `<div class="name-gross" style="font-size:1.6rem">🎯 ${esc(name(Z.pid))}</div>${lbPrompt(a, F)}`;
       if (Z.erg == null) h += `<div class="qz-uhr" data-bis="${Z.t + lbSek(a) * 1000}">${lbSek(a)}</div>`;
       h += lbOptionen(a, Z, "lk", false);
       if (Z.erg != null) h += lbErgText(a, Z);
@@ -650,14 +668,15 @@ window.UNTERRICHT = (function () {
       const B = LOK.lb, n = lbBonusN(a);
       if (B.i >= n) return h + `<div class="karte" style="text-align:center"><h3>🩹 Extra-Übung</h3><p>${B.ok} von ${n} richtig – du brauchst ${lbZiel(a)}.</p><button class="btn" id="lbNeu">🔁 Noch einmal</button></div>`;
       const F = lbFrage(a, B.i, B.seed);
+      if (lbBau(a)) { if (!B.sel) B.sel = []; return h + `<div class="meldung">🩹 <b>Keine Leben mehr!</b> Schaff ${lbZiel(a)} von ${n} richtig – dann bekommst du ein Leben zurück.</div><div class="klein muted" style="text-align:center">Satz ${B.i + 1} von ${n} · ${B.ok} richtig</div>${lbPrompt(a, F)}${lbBauHtml(F, B.sel, B.gew == null, "x")}${B.gew != null ? (B.gew ? `<div class="ich-dran" style="background:var(--gruen)">✅ Richtig!</div>` : `<div class="ich-dran" style="background:var(--granat)">❌ <span class="fa">${esc(F.it.fa)}</span></div>`) : ""}`; }
       return h + `<div class="meldung">🩹 <b>Keine Leben mehr!</b> Schaff ${lbZiel(a)} von ${n} richtig – dann bekommst du ein Leben zurück.</div><div class="klein muted" style="text-align:center">Frage ${B.i + 1} von ${n} · ${B.ok} richtig</div><div class="lb-wort">${esc(F.it.fa)}</div>
         ${F.opts.map((oi, k) => { let c = ""; if (B.gew != null) c = oi === F.w ? "ok" : (B.gew === oi ? "nein" : ""); return `<button class="lb-o ${c}" data-lbx="${oi}" ${B.gew != null ? "disabled" : ""}><b>${"ABC"[k]}</b>${esc(a.pool[oi].de)}</button>`; }).join("")}`;
     }
-    if (!Z) return h + `<div class="karte" style="text-align:center"><div style="font-size:3rem">❤️</div><h2>Gleich geht’s los!</h2><p>Du bekommst ein persisches Wort und tippst die richtige Übersetzung an. Achtung: nur, wenn du dran bist!</p></div>`;
+    if (!Z) return h + `<div class="karte" style="text-align:center"><div style="font-size:3rem">❤️</div><h2>Gleich geht’s los!</h2><p>${lbBau(a) ? "Du bekommst einen deutschen Satz und baust ihn auf Persisch aus den Wörtern – Achtung, es sind ein paar Wörter zu viel!" : "Du bekommst ein persisches Wort und tippst die richtige Übersetzung an."} Achtung: nur, wenn du dran bist!</p></div>`;
     if (!Z.pid) return h + `<div class="meldung">Kurze Pause – gleich geht’s weiter.</div>`;
     const F = lbFrage(a, Z.nr), ich = Z.pid === ME.id;
     h += ich ? (Z.erg == null ? `<div class="ich-dran">🎯 Du bist dran!</div>` : "") : `<div class="meldung">👀 <b>${esc(name(Z.pid))}</b> ist dran – denk mit!</div>`;
-    h += `<div class="lb-wort">${esc(F.it.fa)}</div>`;
+    h += lbPrompt(a, F);
     if (Z.erg == null) h += `<div class="qz-uhr" data-bis="${Z.t + lbSek(a) * 1000}">${lbSek(a)}</div>`;
     h += lbOptionen(a, Z, "tn", ich);
     if (Z.erg != null) h += lbErgText(a, Z, ich);
@@ -670,6 +689,18 @@ window.UNTERRICHT = (function () {
     $$("[data-lbx]").forEach(b => b.onclick = () => { const B = LOK.lb; if (!B || B.gew != null) return; const F = lbFrage(a, B.i, B.seed); B.gew = +b.dataset.lbx; if (B.gew === F.w) B.ok++; zeichneSpezial(a);
       setTimeout(() => { B.i++; B.gew = null; if (B.i >= lbBonusN(a) && B.ok >= lbZiel(a)) { tnRef(`teams/r/${G.aufgabe.id}/${ME.id}/bonus`).set(lbBon(ME.id) + 1).catch(() => { }); toast("❤️ Ein Leben zurück!"); } zeichneSpezial(a); }, 1100); });
     const nb = $("#lbNeu"); if (nb) nb.onclick = () => { LOK.lb = null; zeichneSpezial(a); };
+    /* Satzbau */
+    const selVon = ctx => ctx === "z" ? (LOK.bau && LOK.bau.nr === (Z && Z.nr) ? LOK.bau.sel : (LOK.bau = { nr: Z && Z.nr, sel: [] }).sel) : (LOK.lb.sel = LOK.lb.sel || []);
+    $$("[data-lbt]").forEach(b => b.onclick = () => { const [ctx, i] = b.dataset.lbt.split("|"); const sel = selVon(ctx); if (!sel.includes(+i)) sel.push(+i); zeichneSpezial(a); });
+    $$("[data-lbreset]").forEach(b => b.onclick = () => { selVon(b.dataset.lbreset).length = 0; zeichneSpezial(a); });
+    $$("[data-lbok]").forEach(b => b.onclick = () => {
+      const ctx = b.dataset.lbok;
+      if (ctx === "z") { if (!Z || Z.pid !== ME.id || Z.erg != null) return; const F = lbFrage(a, Z.nr), txt = selVon("z").map(i => F.k[i]).join(" "); b.disabled = true;
+        tnRef(`teams/r/${G.aufgabe.id}/${ME.id}/z/n${Z.nr}`).set(txt).catch(() => { });
+        if (PROBE) tnRef("aufgabe").update({ "zug/erg": lbRichtig(a, F, txt) ? 1 : 0, "zug/wahl": txt }); return; }
+      const B = LOK.lb, F = lbFrage(a, B.i, B.seed), txt = B.sel.map(i => F.k[i]).join(" "); B.gew = lbRichtig(a, F, txt); if (B.gew) B.ok++; zeichneSpezial(a);
+      setTimeout(() => { B.i++; B.gew = null; B.sel = []; if (B.i >= lbBonusN(a) && B.ok >= lbZiel(a)) { tnRef(`teams/r/${G.aufgabe.id}/${ME.id}/bonus`).set(lbBon(ME.id) + 1).catch(() => { }); toast("❤️ Ein Leben zurück!"); } zeichneSpezial(a); }, 1600);
+    });
   }
   let LB_ZU = null, LB_WEITER = null;
   function lbTakt() {
@@ -679,7 +710,7 @@ window.UNTERRICHT = (function () {
     if (Z.erg == null) {
       const ant = (((ergebnisse()[Z.pid] || {}).z) || {})["n" + Z.nr];
       if ((ant != null || Date.now() > Z.t + lbSek(a) * 1000 + 800) && LB_ZU !== Z.nr) {
-        LB_ZU = Z.nr; const ok = ant != null && ant === lbFrage(a, Z.nr).w, o = { "aufgabe/zug/erg": ok ? 1 : (ant == null ? -1 : 0), "aufgabe/zug/wahl": ant == null ? null : ant, "aufgabe/zug/et": Date.now() };
+        LB_ZU = Z.nr; const ok = ant != null && lbRichtig(a, lbFrage(a, Z.nr), ant), o = { "aufgabe/zug/erg": ok ? 1 : (ant == null ? -1 : 0), "aufgabe/zug/wahl": ant == null ? null : ant, "aufgabe/zug/et": Date.now() };
         if (ok) o["aufgabe/ok/" + Z.pid] = lbOk(Z.pid) + 1; else o["aufgabe/f/" + Z.pid] = lbF(Z.pid) + 1;
         const t = teamVon(Z.pid); if (ok && t) o[`log/${A.id}_lb${Z.nr}`] = { t, p: 1, grund: "Leben-Spiel", ts: Date.now() };
         upd(o);
