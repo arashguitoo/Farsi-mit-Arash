@@ -240,7 +240,7 @@ function show(){
       $$("[data-k1]").forEach(b=>b.onclick=()=>{ const id=b.dataset.k1; if(k1.includes(id)) k1=k1.filter(x=>x!==id); else if(k1.length<6) k1.push(id); male(); });
       $$("[data-k2]").forEach(b=>b.onclick=()=>{ const id=b.dataset.k2; if(k2.includes(id)) k2=k2.filter(x=>x!==id); else if(k2.length<6) k2.push(id); male(); });
       $$("[data-zufall]").forEach(b=>b.onclick=()=>{ if(b.dataset.zufall==="1") k1=misch(KAT.map(k=>k.id).filter(x=>!k2.includes(x))).slice(0,6); else k2=misch(KAT.map(k=>k.id).filter(x=>!k1.includes(x))).slice(0,6); male(); });
-      $("#los").onclick=async()=>{ ac(); const t=teams.slice(0,anz).map(x=>({n:x.n.trim()||"Team", e:x.e, f:x.f})); opt.einzeln=anz===0; opt.handy=true;
+      $("#los").onclick=()=>{ losKlick().catch(fbFehler); }; const losKlick=async()=>{ ac(); const t=teams.slice(0,anz).map(x=>({n:x.n.trim()||"Team", e:x.e, f:x.f})); opt.einzeln=anz===0; opt.handy=true;
         /* Brett bauen: pro Kategorie und Stufe eine Frage (Runde 2 nimmt bei gleicher Kategorie die andere Frage) */
         const brett={}; const benutzt=new Set();
         const baue=(ids)=>ids.map(id=>({k:id, q:[1,2,3,4,5].map(s=>{ const K=KATI[id]; const kand=misch(K.fragen.map((f,i)=>i).filter(i=>K.fragen[i].s===s)); const i=kand.find(i=>!benutzt.has(id+"_"+i))??kand[0]; benutzt.add(id+"_"+i); return id+"_"+i; })}));
@@ -257,11 +257,11 @@ function show(){
   /* ---------- 2) Verbindung & Darstellung ---------- */
   var bc, stumm; /* bewusst ohne Startwert (wird evtl. schon vorher benutzt) */
   function einTab(){ /* Nur EIN Show-Tab darf steuern – sonst doppelte Drehungen/Auflösungen */ try{ bc&&bc.close(); bc=new BroadcastChannel("jeoshow_"+PIN); bc.onmessage=e=>{ if(e.data==="neu"&&!stumm){ stumm=true; clearTimeout(autoAufl); clearInterval(uhrInt); R(PIN).off(); app.innerHTML=`<div class="handy"><div class="panel mitte"><h2>Diese Show läuft jetzt in einem anderen Tab.</h2><p class="leise">Damit nichts doppelt passiert, ist dieser Tab angehalten.</p><button class="btn" onclick="location.reload()">Hier weitermachen</button></div></div>`; } }; bc.postMessage("neu"); }catch(e){} }
-  function verbinde(){ einTab(); R(PIN).on("value",s=>{ if(stumm) return; const g=normG(s.val()); if(!g){ try{ localStorage.removeItem("pjeo_show_pin"); }catch(e){} PIN=null; return setup(); } const alt=G; G=g; if(radLauf) return;
+  function verbinde(){ einTab(); R(PIN).on("value",s=>{ document.getElementById("fbFehler")?.remove(); if(stumm) return; const g=normG(s.val()); if(!g){ try{ localStorage.removeItem("pjeo_show_pin"); }catch(e){} PIN=null; return setup(); } const alt=G; G=g; if(radLauf) return;
       const ohne=JSON.stringify(Object.assign({}, g, {stimmen:null, sp:null})); const ph=(g.st||{}).phase;
       if(alt&&ohne===letztOhne&&(ph==="frage"||ph==="finale_frage")&&JSON.stringify(Object.keys(g.sp||{}))===JSON.stringify(Object.keys(alt.sp||{}))){ /* nur Stimmen neu: keine komplette Neuzeichnung */
         $$(".teams .team").forEach((el,i)=>{ const x=el.querySelector(".stimmen"); if(x) x.textContent=stimmInfo(i); }); return; }
-      letztOhne=ohne; male(alt); }); }
+      letztOhne=ohne; male(alt); }, fbFehler); }
   let letztOhne="";
   const ST=()=>G.st||{}, TM=()=>G.info.teams, PK=t=>((G.punkte||{})["t"+t])||0, SP=()=>G.sp||{};
   const runde=()=>ST().runde||1, brett=()=>G.info.brett["r"+runde()]||[];
@@ -454,10 +454,10 @@ function handy(){
     ${f?`<p style="color:#FCA5A5;font-weight:800" class="mitte">${esc(f)}</p>`:""}<button class="btn" id="weiter" style="width:100%;margin-top:12px;font-size:22px">Weiter ▶</button></div></div>`;
     const go=async()=>{ const p=$("#pin").value.replace(/\D/g,""); if(p.length!==4) return pinEingabe("Der Code hat 4 Ziffern."); const x=(await R(p,"info").once("value")).val(); if(!x) return pinEingabe("Diese Show gibt es nicht. Schau noch einmal auf den geteilten Bildschirm."); 
       PIN=p; history.replaceState(null,"","?pin="+p); me=ladeMe(); verbinde(); };
-    $("#weiter").onclick=go; $("#pin").onkeydown=e=>{ if(e.key==="Enter") go(); }; }
-  function verbinde(){ R(PIN).on("value",s=>{ G=normG(s.val()); if(!G) return pinEingabe("Diese Show ist beendet."); if(me&&!(G.sp||{})[me.pid]) me=null;
+    $("#weiter").onclick=()=>go().catch(fbFehler); $("#pin").onkeydown=e=>{ if(e.key==="Enter") go(); }; }
+  function verbinde(){ R(PIN).on("value",s=>{ document.getElementById("fbFehler")?.remove(); G=normG(s.val()); if(!G) return pinEingabe("Diese Show ist beendet."); if(me&&!(G.sp||{})[me.pid]) me=null;
       if(!me){ if(document.getElementById("nm")){ /* Anmeldeformular nicht beim Tippen überschreiben – nur Zahlen aktualisieren */ $$("[data-team]").forEach(b=>{ const z=b.querySelector(".anz"); if(z) z.textContent=teamMitglieder(G.sp,"t"+b.dataset.team).length+" 👤"; }); return; } return male(); }
-      const g=sigH(); if(g===letzteSig) return; letzteSig=g; male(); }); }
+      const g=sigH(); if(g===letzteSig) return; letzteSig=g; male(); }, fbFehler); }
   let letzteSig="";
   function sigH(){ const st=G.st||{}; const sp=G.sp||{}; const ti=Number(((sp[me.pid]||{}).team||"t0").slice(1)); const key=st.feld&&st.feld.key; const S=G.stimmen||{}; const EZ=G.info.opt.einzeln;
     const team=teamMitglieder(sp,"t"+ti); const tv=EZ?0:(key?team.filter(p=>(S[key]||{})[p]).length:0);
@@ -524,6 +524,10 @@ function handy(){
       await R(PIN,`sp/${pid}`).set({name:n.slice(0,16), team:"t"+b.dataset.team, ts:Date.now()}); }); }
 }
 
+/* Verbindungs- und Rechtefehler sichtbar machen statt still hängen zu bleiben */
+function fbFehler(e){ const m=String((e&&e.message)||e||""); let d=document.getElementById("fbFehler"); if(!d){ d=document.createElement("div"); d.id="fbFehler"; d.style.cssText="position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:999;max-width:92vw;background:#B91C1C;color:#fff;border-radius:14px;padding:12px 18px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.4)"; document.body.appendChild(d); }
+  d.innerHTML=/permission/i.test(m)?"⚠️ Keine Berechtigung in der Datenbank.<br><span style='font-weight:400'>Bitte in Firebase die neuen Regeln (mit dem Abschnitt „jeopardy“) veröffentlichen – und für die Show in der Konsole angemeldet sein. Danach die Seite neu laden.</span>":"⚠️ Verbindungsproblem: "+esc(m); }
+window.addEventListener("unhandledrejection",e=>fbFehler(e.reason));
 if(!db) app.innerHTML=`<div class="handy"><div class="panel">Keine Verbindung zum Server.</div></div>`;
 else if(P.get("show")) firebase.auth().onAuthStateChanged(u=>{ if(u) show(); else app.innerHTML=`<div class="handy"><div class="panel mitte"><h2>Nur für Lehrkräfte</h2><p class="leise">Bitte zuerst in der <a href="konsole.html" style="color:var(--gold)">Konsole</a> anmelden und dann diese Seite neu laden.</p></div></div>`; });
 else handy();
