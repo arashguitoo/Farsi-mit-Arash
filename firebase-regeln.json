@@ -124,6 +124,12 @@
             }
           }
         }
+      },
+      "jeopardy": {
+        "$pin": {
+          ".read": true,
+          ".write": "auth != null || (data.exists() && newData.exists())"
+        }
       }
     }
   }
