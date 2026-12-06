@@ -373,3 +373,15 @@ Gruppenchat im WhatsApp-Stil für 2–8 Personen (oder allein). Wer dran ist, be
   (Kino / Park / Kochen, 5–9 Nachrichten pro Chat). Format: `knoten` mit `aufgabe`, `optionen` (`art`, `fa`, `alt`, `de`,
   `um` = Umgangssprache, `weiter`) und `extra` (Ablenkungswörter).
 - Firebase: `live/chat/{code}` (keine Regeländerung nötig).
+
+
+## 🧩 Jeopardy (jeopardy.html)
+
+Ein Spiel, viele Fragenkataloge. Show: `jeopardy.html?show=1` (Konsole → 🧩 Jeopardy, Anmeldung nötig), Handys: `jeopardy.html` + Code.
+
+- **Kataloge**: Liste in `assets/jeopardy/kataloge.js`, je Katalog eine Datei in `assets/jeopardy/`. Neuer Katalog = neue Datei + ein Eintrag in der Liste.
+- **Spielarten**: `praesenz` (mündliche Aufgaben 🗣️, Lehrkraft bestätigt ✅/❌, wählt bei ❌ aus, wer klaut) und `online` (nur Handy-Aufgaben, automatische Auswertung).
+- **Aufgabentypen**: Auswahl (o[0] richtig), `lesen`, `satz` (Bausteine), `reihe` (Reihenfolge), `sprechen` (f, w = Wortvorgaben, hinweis, l = Musterlösung).
+- **Faustregel**: 100–200 leichter (Auswahl), 300–500 komplexer (Sätze bauen/ordnen, sprechen, mehrere Sätze).
+- Brett mit persischen Zahlen; persische Texte werden automatisch richtig (RTL) gesetzt.
+- Alte Adresse `grammatik-jeopardy.html` leitet weiter.
