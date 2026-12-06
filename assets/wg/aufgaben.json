@@ -1,0 +1,1053 @@
+{
+ "titel": "Unsere WG zieht aus",
+ "fa": "اسباب‌کشیِ خانه‌ی ما",
+ "raeume": [
+  {
+   "id": "kueche",
+   "name": "Küche",
+   "fa": "آشپزخانه",
+   "icon": "🍳",
+   "farbe": "#f4e2c8",
+   "raetsel": {
+    "fa": "عددِ اول = تعدادِ مهمان‌هایِ جشن (با خودمان).",
+    "de": "Erste Zahl = die Zahl der Gäste bei der Feier (wir selbst mitgezählt)."
+   },
+   "brief": "Küche: Was ist schon sauber und eingepackt? Was ist kaputt oder muss repariert werden? (z. B. Herd, Wasserhahn)",
+   "aufgaben": [
+    {
+     "id": "kuehlschrank",
+     "icon": "🧊",
+     "titel": "Der Kühlschrank",
+     "fa": "یخچال",
+     "rahmen": "pinnwand",
+     "min": 8,
+     "intro": "Der Kühlschrank muss leer werden. Was nehmt ihr mit, was esst ihr diese Woche noch auf – und was muss weg?",
+     "teile": [
+      {
+       "typ": "sortieren",
+       "kategorien": [
+        "📦 می‌بریم – mitnehmen",
+        "🍴 این هفته می‌خوریم – aufessen",
+        "🗑️ دور می‌ریزیم – wegwerfen"
+       ],
+       "items": [
+        [
+         "ماست – تاریخِ انقضا: هفته‌ی پیش",
+         "Joghurt – Haltbarkeit: letzte Woche",
+         2
+        ],
+        [
+         "شیشه‌ی مربای به – باز نشده",
+         "Glas Quittenmarmelade – ungeöffnet",
+         0
+        ],
+        [
+         "نصفِ یک هندوانه",
+         "eine halbe Wassermelone",
+         1
+        ],
+        [
+         "نانِ کپک‌زده",
+         "verschimmeltes Brot",
+         2
+        ],
+        [
+         "زعفرانِ گران در قوطی",
+         "teurer Safran in der Dose",
+         0
+        ],
+        [
+         "سه تا تخم‌مرغ – تا شنبه خوب است",
+         "drei Eier – bis Samstag gut",
+         1
+        ],
+        [
+         "شیرِ ترش‌شده",
+         "saure Milch",
+         2
+        ],
+        [
+         "یک بسته برنجِ باز نشده",
+         "ein ungeöffneter Sack Reis",
+         0
+        ],
+        [
+         "باقی‌مانده‌ی خورشِ دیشب",
+         "Rest vom Schmorgericht von gestern",
+         1
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "vorraete",
+     "icon": "🗒️",
+     "titel": "Zettel an der Kühlschranktür",
+     "fa": "یادداشتِ روی یخچال",
+     "rahmen": "zettel",
+     "min": 6,
+     "intro": "Ein wichtiger Zettel! Die Infos braucht ihr später im Flur – für die Einkaufsliste und für das Rätsel.",
+     "teile": [
+      {
+       "typ": "dokument",
+       "stil": "zettel",
+       "zeilen": [
+        [
+         "برای مهمانیِ آخر…",
+         "Für die Abschiedsfeier …"
+        ],
+        [
+         "این‌ها را داریم: ده تا تخم‌مرغ، روغن، پیاز، چای، شکر، نمک و ادویه.",
+         "Das haben wir: zehn Eier, Öl, Zwiebeln, Tee, Zucker, Salz und Gewürze."
+        ],
+        [
+         "آپارتمانِ ما در طبقه‌ی چهارم است و آسانسور خراب است.",
+         "Unsere Wohnung ist im 4. Stock, und der Aufzug ist kaputt."
+        ],
+        [
+         "یادتان باشد: به شرکتِ باربری بگوییم!",
+         "Denkt dran: Wir müssen es der Umzugsfirma sagen!"
+        ]
+       ]
+      },
+      {
+       "typ": "fragen",
+       "fragen": [
+        {
+         "frage": "Was müsst ihr für die Feier NICHT kaufen?",
+         "o": [
+          "Eier",
+          "Joghurt",
+          "Brot"
+         ],
+         "r": 0
+        },
+        {
+         "frage": "In welchem Stock wohnt ihr?",
+         "o": [
+          "im 3. Stock",
+          "im 4. Stock",
+          "im Erdgeschoss"
+         ],
+         "r": 1
+        },
+        {
+         "frage": "Warum ist der Aufzug wichtig?",
+         "o": [
+          "Er ist kaputt – die Umzugsfirma muss das wissen.",
+          "Er ist neu.",
+          "Die Gäste kommen mit dem Aufzug."
+         ],
+         "r": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "nachbar",
+     "icon": "📱",
+     "titel": "Nachricht vom Nachbarn",
+     "fa": "پیامِ همسایه",
+     "rahmen": "handy",
+     "min": 10,
+     "intro": "Herr Rahimi von nebenan schreibt dir. Antworte freundlich (Umgangssprache ist okay).",
+     "chatName": "آقای رحیمی (همسایه)",
+     "chatEmoji": "👨🏻‍🦳",
+     "teile": [
+      {
+       "typ": "chat",
+       "verlauf": [
+        {
+         "er": "سلام! شنیدم دارید اسباب‌کشی می‌کنید.",
+         "de": "Hallo! Ich habe gehört, ihr zieht um."
+        },
+        {
+         "er": "راستی، دیگِ بزرگِ من هنوز پیشِ شماست؟",
+         "de": "Übrigens, ist mein großer Topf noch bei euch?"
+        },
+        {
+         "wahl": {
+          "frage": "Was antwortest du?",
+          "o": [
+           "سلام آقای رحیمی! بله، ببخشید، هنوز پیشِ ماست.",
+           "نه.",
+           "دیگ؟ کدام دیگ؟ ما دیگ نداریم."
+          ],
+          "r": 0,
+          "de": [
+           "Hallo Herr Rahimi! Ja, entschuldigen Sie, er ist noch bei uns.",
+           "Nein.",
+           "Topf? Welcher Topf? Wir haben keinen Topf."
+          ],
+          "fb": [
+           "Höflich und ehrlich – gut!",
+           "Zu knapp – und der Topf ist ja noch bei euch.",
+           "Unhöflich – und nicht wahr!"
+          ],
+          "fa": true
+         }
+        },
+        {
+         "er": "اشکالی ندارد. کِی می‌توانم بیایم بگیرمش؟",
+         "de": "Kein Problem. Wann kann ich ihn holen kommen?"
+        },
+        {
+         "schreib": {
+          "auftrag": "Schreib Herrn Rahimi (3–4 Sätze): Der Topf ist schon in einem Umzugskarton. Du bringst ihn morgen Abend vorbei. Lade ihn zur Abschiedsfeier am Freitag ein.",
+          "woerter": [
+           [
+            "کارتن",
+            "Karton"
+           ],
+           [
+            "فردا شب",
+            "morgen Abend"
+           ],
+           [
+            "می‌آورم",
+            "ich bringe (ihn)"
+           ],
+           [
+            "مهمانیِ آخر",
+            "Abschiedsfeier"
+           ]
+          ],
+          "anfaenge": [
+           "راستش دیگ الان توی کارتن است.",
+           "فردا شب …",
+           "جمعه یک جشنِ کوچک داریم …",
+           "خوشحال می‌شویم که …"
+          ],
+          "check": [
+           "Topf ist im Karton",
+           "Du bringst ihn morgen Abend",
+           "Einladung am Freitag",
+           "freundlicher Gruß"
+          ],
+          "muster": "راستش دیگ الان توی یک کارتن است. فردا شب خودم برایتان می‌آورم. جمعه یک مهمانیِ آخرِ کوچک داریم؛ خوشحال می‌شویم که شما هم بیایید!"
+         }
+        },
+        {
+         "er": "چه خوب! حتماً می‌آیم. خیلی ممنون 🙏",
+         "de": "Wie schön! Ich komme bestimmt. Vielen Dank!"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "kueche-plan",
+     "icon": "📅",
+     "titel": "Mein Wochenplan",
+     "fa": "برنامه‌ی هفته",
+     "rahmen": "kalender",
+     "min": 5,
+     "intro": "Das ist der Kalender der Person aus diesem Zimmer (Küche). Merkt ihn euch – im Flur sucht ihr einen Termin, der für alle drei passt!",
+     "teile": [
+      {
+       "typ": "dokument",
+       "stil": "rezept",
+       "titel": "برنامه‌ی من در هفته‌ی اسباب‌کشی",
+       "zeilen": [
+        [
+         "دوشنبه: کلاسِ زبان از ساعتِ ۹ تا ۱۲",
+         "Montag: Sprachkurs 9–12 Uhr"
+        ],
+        [
+         "سه‌شنبه: ورزش از ساعتِ ۱۸ تا ۲۰",
+         "Dienstag: Sport 18–20 Uhr"
+        ],
+        [
+         "چهارشنبه: آزاد",
+         "Mittwoch: frei"
+        ]
+       ]
+      },
+      {
+       "typ": "fragen",
+       "fragen": [
+        {
+         "frage": "Wann ist die Person aus diesem Zimmer am Montag NICHT frei?",
+         "o": [
+          "vormittags (9–12 Uhr)",
+          "nachmittags",
+          "den ganzen Tag"
+         ],
+         "r": 0
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wohnzimmer",
+   "name": "Wohnzimmer",
+   "fa": "پذیرایی",
+   "icon": "🛋️",
+   "farbe": "#e3ecf6",
+   "raetsel": {
+    "fa": "عددِ دوم = ساعتِ قرار با صاحب‌خانه (بعد از ظهر).",
+    "de": "Zweite Zahl = die Uhrzeit des Termins mit dem Vermieter (nachmittags)."
+   },
+   "brief": "Wohnzimmer: Wie sieht das Wohnzimmer aus? Was bleibt in der Wohnung, was nehmt ihr mit? Gibt es Schäden? (z. B. Fleck auf dem Teppich, Lampe)",
+   "aufgaben": [
+    {
+     "id": "sofa",
+     "icon": "🛋️",
+     "titel": "Das Sofa muss weg",
+     "fa": "فروشِ مبل",
+     "rahmen": "mail",
+     "min": 12,
+     "intro": "Das Sofa passt nicht in die neue Wohnung. Lies die Beispielanzeige und schreib dann eure eigene Anzeige für Divar.",
+     "teile": [
+      {
+       "typ": "dokument",
+       "stil": "rechnung",
+       "titel": "دیوار – آگهی",
+       "zeilen": [
+        [
+         "میزِ ناهارخوری چوبی، شش نفره",
+         "Esstisch aus Holz, für sechs Personen"
+        ],
+        [
+         "دو سال کار کرده، بسیار تمیز",
+         "zwei Jahre benutzt, sehr sauber"
+        ],
+        [
+         "قیمت: ۳ میلیون تومان – قابلِ مذاکره",
+         "Preis: 3 Mio. Toman – verhandelbar"
+        ],
+        [
+         "فقط تحویل در محل، تهران، یوسف‌آباد",
+         "nur Abholung, Teheran, Yusefabad"
+        ]
+       ]
+      },
+      {
+       "typ": "fragen",
+       "fragen": [
+        {
+         "frage": "Was bedeutet قابلِ مذاکره?",
+         "o": [
+          "verhandelbar",
+          "kostenlos",
+          "schon verkauft"
+         ],
+         "r": 0
+        }
+       ]
+      },
+      {
+       "typ": "schreib",
+       "mail": {
+        "an": "دیوار – آگهیِ جدید",
+        "betreff": "فروشِ مبل"
+       },
+       "auftrag": "Schreib eure Anzeige: Sofa für drei Personen, grau, drei Jahre alt, sehr bequem. Preis 5 Mio. Toman. Nur Abholung bis Freitag.",
+       "woerter": [
+        [
+         "مبلِ سه نفره",
+         "Dreisitzer-Sofa"
+        ],
+        [
+         "طوسی",
+         "grau"
+        ],
+        [
+         "راحت",
+         "bequem"
+        ],
+        [
+         "تا جمعه",
+         "bis Freitag"
+        ],
+        [
+         "تحویل در محل",
+         "Abholung"
+        ]
+       ],
+       "anfaenge": [
+        "مبلِ سه نفره، رنگِ …",
+        "… سال کار کرده و …",
+        "قیمت: …",
+        "فقط تحویل در محل، تا …"
+       ],
+       "check": [
+        "Was und welche Farbe",
+        "Alter und Zustand",
+        "Preis",
+        "Abholung bis Freitag"
+       ],
+       "muster": "مبلِ سه نفره، رنگِ طوسی، خیلی راحت. سه سال کار کرده و تمیز است. قیمت: ۵ میلیون تومان. فقط تحویل در محل، تا جمعه."
+      }
+     ]
+    },
+    {
+     "id": "anrufe",
+     "icon": "📞",
+     "titel": "Der Anrufbeantworter",
+     "fa": "پیام‌گیر",
+     "rahmen": "handy",
+     "min": 7,
+     "intro": "Drei Nachrichten zum Umzug. Was müsst ihr jeweils tun?",
+     "teile": [
+      {
+       "typ": "zuordnen",
+       "aktionen": [
+        "Der Umzugsfirma Bescheid geben: mehr Kartons",
+        "Den Router zurückschicken",
+        "Einen Kuchen besorgen – Sara bringt keinen mit",
+        "Den Strom ablesen"
+       ],
+       "items": [
+        {
+         "wer": "🚚 باربریِ آسمان",
+         "fa": "سلام، از باربریِ آسمان تماس می‌گیرم. ماشینِ ما شنبه ساعتِ هشت صبح می‌آید. کارتنِ بیشتری لازم دارید؟ لطفاً تا پنجشنبه خبر بدهید.",
+         "de": "Hallo, hier ist das Umzugsunternehmen Aseman. Unser Wagen kommt am Samstag um acht Uhr. Braucht ihr mehr Kartons? Bitte sagt bis Donnerstag Bescheid.",
+         "r": 0
+        },
+        {
+         "wer": "🌐 شرکتِ اینترنت",
+         "fa": "سلام، قراردادِ اینترنتِ شما تا آخرِ ماه تمام می‌شود. لطفاً مودم را با پست برای ما بفرستید.",
+         "de": "Hallo, Ihr Internetvertrag endet zum Monatsende. Bitte schicken Sie uns den Router per Post.",
+         "r": 1
+        },
+        {
+         "wer": "👩🏻 سارا",
+         "fa": "سلام بچه‌ها! من برای جشن سالاد می‌آورم، ولی کیک نمی‌آورم – وقت ندارم. ببخشید!",
+         "de": "Hallo Leute! Ich bringe Salat zur Feier mit, aber keinen Kuchen – ich habe keine Zeit. Sorry!",
+         "r": 2
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "gaeste",
+     "icon": "🎉",
+     "titel": "Die Gästeliste",
+     "fa": "فهرستِ مهمان‌ها",
+     "rahmen": "karte",
+     "min": 6,
+     "intro": "Die Liste für eure Abschiedsfeier am Freitag. Die Infos braucht ihr im Flur für die Einkaufsliste!",
+     "teile": [
+      {
+       "typ": "dokument",
+       "stil": "einladung",
+       "titel": "🎉 مهمانیِ آخر – جمعه شب",
+       "zeilen": [
+        [
+         "مهمان‌ها: ما سه نفر و سه دوست – روی هم شش نفر",
+         "Gäste: wir drei und drei Freunde – zusammen sechs Personen"
+        ],
+        [
+         "منو: کوکو سبزی، سالادِ شیرازی، نان، دوغ و کیک",
+         "Menü: Kuku Sabzi, Shirazi-Salat, Brot, Dugh und Kuchen"
+        ],
+        [
+         "سارا گوشت نمی‌خورد.",
+         "Sara isst kein Fleisch."
+        ],
+        [
+         "رضا قهوه نمی‌نوشد.",
+         "Reza trinkt keinen Kaffee."
+        ],
+        [
+         "کیکِ کوچک فقط برای چهار نفر است.",
+         "Ein kleiner Kuchen reicht nur für vier Personen."
+        ]
+       ]
+      },
+      {
+       "typ": "fragen",
+       "fragen": [
+        {
+         "frage": "Wie viele Personen sind bei der Feier – mit euch?",
+         "o": [
+          "drei",
+          "vier",
+          "sechs"
+         ],
+         "r": 2
+        },
+        {
+         "frage": "Was gibt es zu trinken?",
+         "o": [
+          "Dugh",
+          "Kaffee",
+          "Saft"
+         ],
+         "r": 0
+        },
+        {
+         "frage": "Welcher Kuchen passt?",
+         "o": [
+          "ein kleiner",
+          "ein großer",
+          "keiner"
+         ],
+         "r": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "umzugsfirma",
+     "icon": "🚚",
+     "titel": "Telefonat mit der Umzugsfirma",
+     "fa": "تلفن به باربری",
+     "rahmen": "handy",
+     "min": 6,
+     "intro": "Du rufst die Umzugsfirma an. Bring das Gespräch in die richtige Reihenfolge.",
+     "teile": [
+      {
+       "typ": "ordnen",
+       "name": "باربریِ آسمان",
+       "zeilen": [
+        [
+         "تو",
+         "سلام، برای اسباب‌کشیِ شنبه زنگ می‌زنم.",
+         "Hallo, ich rufe wegen des Umzugs am Samstag an."
+        ],
+        [
+         "باربری",
+         "سلام، بفرمایید. چه کمکی از دستم برمی‌آید؟",
+         "Hallo, bitte. Wie kann ich helfen?"
+        ],
+        [
+         "تو",
+         "ما پنج کارتنِ دیگر لازم داریم. آسانسور هم خراب است.",
+         "Wir brauchen fünf Kartons mehr. Und der Aufzug ist kaputt."
+        ],
+        [
+         "باربری",
+         "باشه، کارتن‌ها را پنجشنبه می‌آوریم. چه طبقه‌ای هستید؟",
+         "Okay, die Kartons bringen wir Donnerstag. In welchem Stock seid ihr?"
+        ],
+        [
+         "تو",
+         "طبقه‌ی چهارم. خیلی ممنون!",
+         "Im vierten. Vielen Dank!"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "wohnzimmer-plan",
+     "icon": "📅",
+     "titel": "Mein Wochenplan",
+     "fa": "برنامه‌ی هفته",
+     "rahmen": "kalender",
+     "min": 5,
+     "intro": "Das ist der Kalender der Person aus diesem Zimmer (Wohnzimmer). Merkt ihn euch – im Flur sucht ihr einen Termin, der für alle drei passt!",
+     "teile": [
+      {
+       "typ": "dokument",
+       "stil": "rezept",
+       "titel": "برنامه‌ی من در هفته‌ی اسباب‌کشی",
+       "zeilen": [
+        [
+         "دوشنبه: کار از ساعتِ ۱۴ تا ۱۸",
+         "Montag: Arbeit 14–18 Uhr"
+        ],
+        [
+         "سه‌شنبه: آزاد",
+         "Dienstag: frei"
+        ],
+        [
+         "چهارشنبه: سفر به کرج – تمامِ روز",
+         "Mittwoch: Reise nach Karaj – den ganzen Tag"
+        ]
+       ]
+      },
+      {
+       "typ": "fragen",
+       "fragen": [
+        {
+         "frage": "Wann ist die Person aus diesem Zimmer am Montag NICHT frei?",
+         "o": [
+          "vormittags",
+          "nachmittags (14–18 Uhr)",
+          "den ganzen Tag"
+         ],
+         "r": 1
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "arbeit",
+   "name": "Arbeitszimmer",
+   "fa": "اتاقِ کار",
+   "icon": "💻",
+   "farbe": "#e8f2e6",
+   "raetsel": {
+    "fa": "عددِ سوم = طبقه‌ی آپارتمانِ ما.",
+    "de": "Dritte Zahl = das Stockwerk unserer Wohnung."
+   },
+   "brief": "Arbeitszimmer: Was ist erledigt (Internet gekündigt, Zählerstand)? Was muss der Vermieter noch wissen? (z. B. neue Adresse, Loch in der Wand)",
+   "aufgaben": [
+    {
+     "id": "post",
+     "icon": "✉️",
+     "titel": "Die Internet-Rechnung",
+     "fa": "قبضِ اینترنت",
+     "rahmen": "papier",
+     "min": 6,
+     "intro": "Auf dem Schreibtisch liegt die letzte Internet-Rechnung. Lies sie genau.",
+     "teile": [
+      {
+       "typ": "dokument",
+       "stil": "rechnung",
+       "titel": "قبضِ اینترنت – آذر",
+       "zeilen": [
+        [
+         "شرکتِ اینترنتِ پارس‌نت",
+         "Internetanbieter ParsNet"
+        ],
+        [
+         "مبلغ: ۳۵۰ هزار تومان",
+         "Betrag: 350.000 Toman"
+        ],
+        [
+         "مهلتِ پرداخت: ۲۵ آذر",
+         "Zahlungsfrist: 25. Āzar"
+        ],
+        [
+         "برای لغوِ قرارداد، یک ماه زودتر ایمیل بزنید.",
+         "Für die Kündigung: einen Monat vorher eine E-Mail schreiben."
+        ],
+        [
+         "ایمیل: poshtibani@parsnet.ir",
+         "E-Mail: poshtibani@parsnet.ir"
+        ]
+       ]
+      },
+      {
+       "typ": "fragen",
+       "fragen": [
+        {
+         "frage": "Wie kündigt man den Vertrag?",
+         "o": [
+          "per E-Mail, einen Monat vorher",
+          "per Telefon, sofort",
+          "im Büro, mit Ausweis"
+         ],
+         "r": 0
+        },
+        {
+         "frage": "Bis wann muss die Rechnung bezahlt sein?",
+         "o": [
+          "bis Ende Āzar",
+          "bis zum 25. Āzar",
+          "sofort"
+         ],
+         "r": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "kuendigung",
+     "icon": "💻",
+     "titel": "Internet kündigen",
+     "fa": "لغوِ اینترنت",
+     "rahmen": "mail",
+     "min": 12,
+     "intro": "Schreib eine formelle E-Mail an ParsNet (Schriftsprache!).",
+     "teile": [
+      {
+       "typ": "schreib",
+       "mail": {
+        "an": "poshtibani@parsnet.ir",
+        "betreff": "لغوِ قراردادِ اینترنت"
+       },
+       "auftrag": "Formelle E-Mail (5–6 Sätze): Anrede · ihr zieht aus · Kündigung zum Ende des nächsten Monats · ihr schickt den Router per Post zurück · neue Adresse folgt · Dank & Gruß.",
+       "woerter": [
+        [
+         "اسباب‌کشی",
+         "Umzug"
+        ],
+        [
+         "لغوِ قرارداد",
+         "Kündigung des Vertrags"
+        ],
+        [
+         "مودم",
+         "Router"
+        ],
+        [
+         "نشانیِ جدید",
+         "neue Adresse"
+        ],
+        [
+         "با سپاس",
+         "mit Dank"
+        ]
+       ],
+       "anfaenge": [
+        "با سلام و احترام،",
+        "ما ساکنانِ واحدِ ۸ هستیم و …",
+        "لطفاً قراردادِ ما را تا آخرِ ماهِ بعد لغو کنید.",
+        "مودم را با پست …",
+        "نشانیِ جدید را …",
+        "با سپاس،"
+       ],
+       "check": [
+        "formelle Anrede",
+        "Grund: Umzug",
+        "Kündigung zum Termin",
+        "Router per Post",
+        "Dank & Gruß"
+       ],
+       "muster": "با سلام و احترام،\nما ساکنانِ واحدِ ۸ هستیم و ماهِ آینده از این آپارتمان اسباب‌کشی می‌کنیم. لطفاً قراردادِ اینترنتِ ما را تا آخرِ ماهِ بعد لغو کنید. مودم را با پست برایتان می‌فرستیم. نشانیِ جدید را به‌زودی اطلاع می‌دهیم.\nبا سپاس،\nساکنانِ واحدِ ۸"
+      }
+     ]
+    },
+    {
+     "id": "budget",
+     "icon": "💶",
+     "titel": "Das Budget für die Feier",
+     "fa": "بودجه‌ی جشن",
+     "rahmen": "papier",
+     "min": 6,
+     "intro": "Wie viel Geld habt ihr für die Feier – und was kostet was? Diese Infos braucht ihr im Flur!",
+     "teile": [
+      {
+       "typ": "dokument",
+       "stil": "rechnung",
+       "titel": "بودجه‌ی جشن: حداکثر ۸۰۰ هزار تومان",
+       "zeilen": [
+        [
+         "سبزیِ کوکو: ۱۰۰ – خیار و گوجه: ۱۲۰ – نان: ۵۰",
+         "Kräuter: 100 – Gurken & Tomaten: 120 – Brot: 50"
+        ],
+        [
+         "ماست (برای دوغ): ۸۰ – تخم‌مرغ: ۹۰ – روغن: ۷۰",
+         "Joghurt (für Dugh): 80 – Eier: 90 – Öl: 70"
+        ],
+        [
+         "کیکِ کوچک: ۲۰۰ – کیکِ بزرگ: ۴۰۰",
+         "kleiner Kuchen: 200 – großer Kuchen: 400"
+        ],
+        [
+         "گوشت: ۵۰۰ – قهوه: ۲۵۰ – موز: ۹۰",
+         "Fleisch: 500 – Kaffee: 250 – Bananen: 90"
+        ],
+        [
+         "(همه‌ی قیمت‌ها به هزار تومان)",
+         "(alle Preise in Tausend Toman)"
+        ]
+       ]
+      },
+      {
+       "typ": "fragen",
+       "fragen": [
+        {
+         "frage": "Wie viel darf die Feier höchstens kosten?",
+         "o": [
+          "800.000 Toman",
+          "8 Mio. Toman",
+          "80.000 Toman"
+         ],
+         "r": 0
+        },
+        {
+         "frage": "Was kostet ein großer Kuchen?",
+         "o": [
+          "200.000 Toman",
+          "400.000 Toman",
+          "500.000 Toman"
+         ],
+         "r": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "kartons",
+     "icon": "📦",
+     "titel": "Kartons packen",
+     "fa": "بسته‌بندی",
+     "rahmen": "pinnwand",
+     "min": 6,
+     "intro": "Was kommt in welchen Karton?",
+     "teile": [
+      {
+       "typ": "sortieren",
+       "kategorien": [
+        "📚 کتاب‌ها – Bücher",
+        "🍷 شکستنی – zerbrechlich",
+        "📁 مدارک – Dokumente"
+       ],
+       "items": [
+        [
+         "فرهنگِ لغتِ فارسی–آلمانی",
+         "Persisch-Deutsch-Wörterbuch",
+         0
+        ],
+        [
+         "لیوان‌های شیشه‌ای",
+         "Gläser",
+         1
+        ],
+        [
+         "قراردادِ اجاره",
+         "Mietvertrag",
+         2
+        ],
+        [
+         "رمانِ «بوفِ کور»",
+         "der Roman „Die blinde Eule“",
+         0
+        ],
+        [
+         "گلدانِ سفالی",
+         "Tonvase",
+         1
+        ],
+        [
+         "پاسپورت‌ها",
+         "die Pässe",
+         2
+        ],
+        [
+         "قاب‌عکس با شیشه",
+         "Bilderrahmen mit Glas",
+         1
+        ],
+        [
+         "قبض‌های پرداخت‌شده",
+         "bezahlte Rechnungen",
+         2
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "arbeit-plan",
+     "icon": "📅",
+     "titel": "Mein Wochenplan",
+     "fa": "برنامه‌ی هفته",
+     "rahmen": "kalender",
+     "min": 5,
+     "intro": "Das ist der Kalender der Person aus diesem Zimmer (Arbeitszimmer). Merkt ihn euch – im Flur sucht ihr einen Termin, der für alle drei passt!",
+     "teile": [
+      {
+       "typ": "dokument",
+       "stil": "rezept",
+       "titel": "برنامه‌ی من در هفته‌ی اسباب‌کشی",
+       "zeilen": [
+        [
+         "دوشنبه: آزاد",
+         "Montag: frei"
+        ],
+        [
+         "سه‌شنبه: دندان‌پزشکی از ساعتِ ۸:۳۰ تا ۱۰",
+         "Dienstag: Zahnarzt 8:30–10 Uhr"
+        ],
+        [
+         "چهارشنبه: کار از ساعتِ ۹ تا ۱۳",
+         "Mittwoch: Arbeit 9–13 Uhr"
+        ]
+       ]
+      },
+      {
+       "typ": "fragen",
+       "fragen": [
+        {
+         "frage": "Wann ist die Person aus diesem Zimmer am Montag NICHT frei?",
+         "o": [
+          "vormittags",
+          "nachmittags",
+          "Sie ist am Montag frei."
+         ],
+         "r": 2
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "flur": {
+  "einkauf": {
+   "titel": "Einkaufsliste für die Abschiedsfeier",
+   "icon": "🛒",
+   "text": "Kauft nur, was für das Menü fehlt – und bleibt im Budget! Die Infos stehen in drei Zimmern: Was ist schon da? (Küche) · Was gibt es, und für wie viele? (Wohnzimmer) · Was kostet was? (Arbeitszimmer)",
+   "items": [
+    [
+     "🌿",
+     "سبزیِ کوکو",
+     100,
+     true
+    ],
+    [
+     "🥒",
+     "خیار و گوجه",
+     120,
+     true
+    ],
+    [
+     "🫓",
+     "نان",
+     50,
+     true
+    ],
+    [
+     "🥛",
+     "ماست",
+     80,
+     true
+    ],
+    [
+     "🎂",
+     "کیکِ بزرگ",
+     400,
+     true
+    ],
+    [
+     "🍰",
+     "کیکِ کوچک",
+     200,
+     false
+    ],
+    [
+     "🥩",
+     "گوشت",
+     500,
+     false
+    ],
+    [
+     "☕",
+     "قهوه",
+     250,
+     false
+    ],
+    [
+     "🥚",
+     "تخم‌مرغ",
+     90,
+     false
+    ],
+    [
+     "🫒",
+     "روغن",
+     70,
+     false
+    ],
+    [
+     "🍌",
+     "موز",
+     90,
+     false
+    ]
+   ],
+   "budget": 800
+  },
+  "termin": {
+   "titel": "Termin mit dem Vermieter",
+   "icon": "📅",
+   "text": "Herr Karimi will die Wohnung vorher einmal mit euch allen ansehen. Er schlägt diese Termine vor. Nur einer passt für alle drei – schaut in die Wochenpläne in euren Zimmern!",
+   "slots": [
+    [
+     "دوشنبه، ساعتِ ۱۰ صبح",
+     "Mo 10:00",
+     false
+    ],
+    [
+     "دوشنبه، ساعتِ ۵ بعد از ظهر",
+     "Mo 17:00",
+     false
+    ],
+    [
+     "سه‌شنبه، ساعتِ ۹ صبح",
+     "Di 9:00",
+     false
+    ],
+    [
+     "سه‌شنبه، ساعتِ ۲ بعد از ظهر",
+     "Di 14:00",
+     true
+    ],
+    [
+     "سه‌شنبه، ساعتِ ۶:۳۰ عصر",
+     "Di 18:30",
+     false
+    ],
+    [
+     "چهارشنبه، ساعتِ ۱۲ ظهر",
+     "Mi 12:00",
+     false
+    ]
+   ],
+   "nachricht": "آقای کریمی: سلام! پس سه‌شنبه ساعتِ دو بعد از ظهر می‌بینمتان. 🙂"
+  },
+  "brief": {
+   "titel": "Brief an den Vermieter",
+   "icon": "✉️",
+   "text": "Jede/r schreibt einen Absatz über das eigene Zimmer (3–5 Sätze). Zusammen wird daraus ein Brief an Herrn Karimi – Montag um 10:15 liest er ihn bei der Wohnungsabnahme!",
+   "anrede": "آقای کریمیِ عزیز،",
+   "gruss": "با احترام،\nساکنانِ واحدِ ۸",
+   "woerter": [
+    [
+     "تمیز است",
+     "ist sauber"
+    ],
+    [
+     "خراب است",
+     "ist kaputt"
+    ],
+    [
+     "لکه",
+     "Fleck"
+    ],
+    [
+     "لامپ",
+     "Lampe / Glühbirne"
+    ],
+    [
+     "شیرِ آب چکه می‌کند",
+     "der Wasserhahn tropft"
+    ],
+    [
+     "سوراخ در دیوار",
+     "Loch in der Wand"
+    ],
+    [
+     "تعمیر",
+     "Reparatur"
+    ]
+   ]
+  },
+  "schloss": {
+   "titel": "Das Kellerabteil",
+   "icon": "🔐",
+   "code": "624",
+   "text": "Im Keller liegen noch eure Kisten – und die Wohnungsschlüssel! Das Zahlenschloss hat drei Zahlen. Jedes Zimmer verrät einen Hinweis, sobald es aufgeräumt ist."
+  }
+ },
+ "chatAnfaenge": [
+  "سلام بچه‌ها! 👋",
+  "من … را تمام کردم.",
+  "کسی می‌داند …؟",
+  "در یخچال … داریم.",
+  "به نظرِ من …",
+  "موافقم!",
+  "کی وقت دارید؟",
+  "عالی شد! 🎉"
+ ]
+}

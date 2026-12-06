@@ -53,7 +53,8 @@
     scharade: { titel: "Scharade · Erklären · Malen", icon: "🎭", url: c => `live-scharade.html?code=${c}` },
     unterricht: { titel: "Live-Unterricht", icon: "🎓", url: c => `live-unterricht.html?code=${c}` },
     test: { titel: "Online-Test", icon: "📝", url: c => `online-test.html?code=${c}` },
-    schreibtisch: { titel: "Mein Schreibtisch (Hausaufgabe)", icon: "🗂️", url: c => `schreibtisch.html?code=${c}` }
+    schreibtisch: { titel: "Mein Schreibtisch (Hausaufgabe)", icon: "🗂️", url: c => `schreibtisch.html?code=${c}` },
+    wg: { titel: "Unsere WG zieht aus", icon: "🏠", url: c => `wg.html?code=${c}` }
   };
   const liveRef = (s, c) => window.FARSI.ref(`live/${s}/${c}`);
   /* Spielcode in allen Aktivitäten suchen → { spiel, titel, icon, url } oder null (neueste/laufende Runde gewinnt) */

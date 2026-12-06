@@ -1,0 +1,438 @@
+{
+  "lektion": "f104",
+  "titel": "Live: Wohnungsabnahme mit Herrn Karimi (Abschluss „Unsere WG zieht aus“)",
+  "minuten": 85,
+  "bloecke": [
+    {
+      "id": "ankommen",
+      "icon": "🔑",
+      "titel": "Ankommen: Wie lief der Auszug?",
+      "minuten": 10,
+      "tafel": [
+        {
+          "titel": "🔑 Heute ist die Wohnungsabnahme!",
+          "stil": "merke",
+          "text": "<p>Eine Woche habt ihr aufgeräumt, eingekauft, geschrieben – und das Kellerabteil geöffnet. Heute kommt <b>Herr Karimi</b>, der Vermieter, und schaut sich die Wohnung an.</p><p>Zuerst: Erzählt, wie die Woche war!</p>"
+        }
+      ],
+      "aufgaben": [
+        {
+          "typ": "sprechen",
+          "titel": "Blitzrunde: Unsere Woche",
+          "text": "Wer gezogen wird, antwortet in 2–3 Sätzen – in der Vergangenheit!",
+          "saetze": [
+            [
+              "در اتاقِ تو چه کارهایی کردی؟",
+              "Was hast du in deinem Zimmer gemacht?"
+            ],
+            [
+              "کدام کار از همه سخت‌تر بود؟",
+              "Welche Aufgabe war am schwersten?"
+            ],
+            [
+              "چطور با هم‌خانه‌هایت هماهنگ کردی؟",
+              "Wie hast du dich mit deinen Mitbewohner/innen abgesprochen?"
+            ],
+            [
+              "برای مهمانیِ آخر چه خریدید؟",
+              "Was habt ihr für die letzte Feier gekauft?"
+            ],
+            [
+              "رمزِ کمد را چطور پیدا کردید؟",
+              "Wie habt ihr den Code gefunden?"
+            ],
+            [
+              "به آقای رحیمی چه جوابی دادی؟",
+              "Was hast du Herrn Rahimi geantwortet?"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "redemittel",
+      "icon": "🛠️",
+      "titel": "Schäden & Zustand beschreiben",
+      "minuten": 15,
+      "tafel": [
+        {
+          "titel": "🛠️ So beschreibt man den Zustand einer Wohnung",
+          "stil": "merke",
+          "text": "<p>Bei der Abnahme braucht ihr diese Sätze:</p>",
+          "beispiele": [
+            {
+              "fa": "آشپزخانه کاملاً تمیز است.",
+              "tr": "āschpazchāne kāmelan tamīz ast.",
+              "de": "Die Küche ist ganz sauber."
+            },
+            {
+              "fa": "شیرِ آب از اولِ قرارداد چکه می‌کرد.",
+              "tr": "schīr-e āb az awwal-e gharārdād tschekke mīkard.",
+              "de": "Der Wasserhahn tropfte seit Vertragsbeginn."
+            },
+            {
+              "fa": "روی فرش یک لکه هست؛ ما هزینه‌ی شست‌وشو را می‌دهیم.",
+              "tr": "rū-ye farsch yek lakke hast; mā hazīne-ye schost-o-schū rā mīdahīm.",
+              "de": "Auf dem Teppich ist ein Fleck; wir zahlen die Reinigung."
+            },
+            {
+              "fa": "در دیوار یک سوراخ کوچک هست؛ خودمان تعمیرش می‌کنیم.",
+              "tr": "dar dīwār yek sūrāch-e kūtschak hast; chodemān taʿmīrasch mīkonīm.",
+              "de": "In der Wand ist ein kleines Loch; wir reparieren es selbst."
+            },
+            {
+              "fa": "لطفاً رهن را کامل پس بدهید.",
+              "tr": "lotfan rahn rā kāmel pas bedahīd.",
+              "de": "Bitte geben Sie die Kaution vollständig zurück."
+            },
+            {
+              "fa": "این هم نشانیِ جدیدِ ما.",
+              "tr": "īn ham neschānī-ye dschadīd-e mā.",
+              "de": "Hier ist auch unsere neue Adresse."
+            }
+          ]
+        },
+        {
+          "titel": "✉️ Euer Brief",
+          "text": "<p>Lest euren Brief an Herrn Karimi vor – jede/r den eigenen Absatz. Die anderen hören zu: Was ist kaputt? Was ist erledigt?</p><p class='klein'>Den Brief findest du in der WG-Leitung unter „✉️ Brief an Herrn Karimi ansehen“.</p>"
+        }
+      ],
+      "aufgaben": [
+        {
+          "typ": "quiz",
+          "titel": "Quiz: Bei der Wohnungsabnahme",
+          "sek": 25,
+          "fragen": [
+            {
+              "f": "„Der Wasserhahn tropft.“",
+              "o": [
+                "آب شیر می‌دهد.",
+                "شیرِ آب خراب کرد.",
+                "شیر را آب کن.",
+                "شیرِ آب چکه می‌کند."
+              ],
+              "r": 3,
+              "optFa": true
+            },
+            {
+              "f": "Was bedeutet رهن?",
+              "o": [
+                "Kaution",
+                "Vertrag",
+                "Schlüssel",
+                "Miete"
+              ],
+              "r": 0
+            },
+            {
+              "f": "„Wir reparieren es selbst.“",
+              "o": [
+                "خودش تعمیرمان می‌کند.",
+                "خودمان تعمیرش می‌کنیم.",
+                "تعمیرش کردیم.",
+                "تعمیر نمی‌خواهد."
+              ],
+              "r": 1,
+              "optFa": true
+            },
+            {
+              "f": "Was sagt man höflich zum Vermieter?",
+              "o": [
+                "لطفاً رهن را کامل پس بدهید.",
+                "کلید را بگیر!",
+                "پولِ ما کو؟",
+                "رهن را بده!"
+              ],
+              "r": 0,
+              "optFa": true
+            },
+            {
+              "f": "لکه ist …",
+              "o": [
+                "ein Riss",
+                "eine Lampe",
+                "ein Loch",
+                "ein Fleck"
+              ],
+              "r": 3
+            },
+            {
+              "f": "„Das war schon seit Vertragsbeginn so.“",
+              "o": [
+                "از اولِ قرارداد این‌طور بود.",
+                "قرارداد این‌طور است.",
+                "از اول قرارداد نداشتیم.",
+                "این‌طور قرارداد کردیم."
+              ],
+              "r": 0,
+              "optFa": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "abnahme",
+      "icon": "🏠",
+      "titel": "Rollenspiel: Die Wohnungsabnahme",
+      "minuten": 35,
+      "tafel": [
+        {
+          "titel": "🏠 Die Wohnungsabnahme",
+          "stil": "merke",
+          "text": "<p><b>Herr Karimi</b> (eure Lehrkraft) geht mit euch durch die Wohnung – Zimmer für Zimmer. Er findet Schäden und möchte vielleicht etwas von der Kaution behalten …</p><p>Jede/r hat auf dem Handy eine Rolle mit Missionen. <b>Ziel:</b> die volle Kaution zurück – höflich, aber bestimmt!</p>"
+        }
+      ],
+      "aufgaben": [
+        {
+          "typ": "rolle",
+          "titel": "Wohnungsabnahme mit Herrn Karimi",
+          "anzahl": 3,
+          "situation": [
+            "تحویلِ آپارتمان به صاحب‌خانه",
+            "Herr Karimi kommt zur Abnahme. Führt ihn durch euer Zimmer, erklärt den Zustand, reagiert auf Schäden – und holt die Kaution zurück. Am Ende übergebt ihr die Schlüssel."
+          ],
+          "rollen": [
+            {
+              "icon": "🍳",
+              "name": [
+                "مسئولِ آشپزخانه",
+                "verantwortlich für die Küche"
+              ],
+              "aufgabe": "Du zeigst die Küche. Der Wasserhahn tropft – aber das war schon beim Einzug so! Bleib höflich und bestimmt.",
+              "redemittel": [
+                [
+                  "آشپزخانه کاملاً تمیز است.",
+                  "Die Küche ist ganz sauber."
+                ],
+                [
+                  "از اولِ قرارداد این‌طور بود.",
+                  "Das war seit Vertragsbeginn so."
+                ],
+                [
+                  "عکسش را داریم.",
+                  "Wir haben ein Foto davon."
+                ],
+                [
+                  "کِی رهن را پس می‌دهید؟",
+                  "Wann geben Sie die Kaution zurück?"
+                ]
+              ],
+              "missionen": [
+                [
+                  "اجاق‌گاز را تمیز کردیم.",
+                  "sagen, dass der Herd geputzt ist"
+                ],
+                [
+                  "شیرِ آب از اول چکه می‌کرد.",
+                  "erklären: Wasserhahn tropfte von Anfang an"
+                ],
+                [
+                  "یخچال خالی و تمیز است.",
+                  "zeigen: Kühlschrank leer und sauber"
+                ],
+                [
+                  "کِی رهن را پس می‌دهید؟",
+                  "fragen, wann die Kaution zurückkommt"
+                ]
+              ]
+            },
+            {
+              "icon": "🛋️",
+              "name": [
+                "مسئولِ پذیرایی",
+                "verantwortlich für das Wohnzimmer"
+              ],
+              "aufgabe": "Du zeigst das Wohnzimmer. Auf dem Teppich ist ein Fleck – biete eine faire Lösung an, damit nicht zu viel von der Kaution abgezogen wird.",
+              "redemittel": [
+                [
+                  "ببخشید، روی فرش یک لکه هست.",
+                  "Entschuldigung, auf dem Teppich ist ein Fleck."
+                ],
+                [
+                  "ما هزینه‌ی شست‌وشو را می‌دهیم.",
+                  "Wir zahlen die Reinigung."
+                ],
+                [
+                  "مبل را فروختیم.",
+                  "Wir haben das Sofa verkauft."
+                ],
+                [
+                  "به نظرِ من این منصفانه است.",
+                  "Ich finde, das ist fair."
+                ]
+              ],
+              "missionen": [
+                [
+                  "لکه را خودت توضیح بده – قبل از این که او ببیند!",
+                  "den Fleck selbst ansprechen, bevor er ihn sieht"
+                ],
+                [
+                  "پیشنهاد بده: ما هزینه‌ی شست‌وشو را می‌دهیم.",
+                  "anbieten, die Reinigung zu zahlen"
+                ],
+                [
+                  "بگو که مبل را فروختید.",
+                  "erzählen, dass das Sofa verkauft ist"
+                ],
+                [
+                  "با یک تعارفِ قشنگ تمام کن.",
+                  "mit einem schönen Taarof abschließen"
+                ]
+              ]
+            },
+            {
+              "icon": "💻",
+              "name": [
+                "مسئولِ اتاقِ کار",
+                "verantwortlich für das Arbeitszimmer"
+              ],
+              "aufgabe": "Du zeigst das Arbeitszimmer. In der Wand ist ein kleines Loch (vom Regal). Biete an, es zu reparieren – und schlag einen Nachmieter vor.",
+              "redemittel": [
+                [
+                  "در دیوار یک سوراخِ کوچک هست.",
+                  "In der Wand ist ein kleines Loch."
+                ],
+                [
+                  "خودمان تعمیرش می‌کنیم.",
+                  "Wir reparieren es selbst."
+                ],
+                [
+                  "یک دوستِ ما دنبالِ خانه است.",
+                  "Ein Freund von uns sucht eine Wohnung."
+                ],
+                [
+                  "این هم نشانیِ جدیدِ ما.",
+                  "Hier ist unsere neue Adresse."
+                ]
+              ],
+              "missionen": [
+                [
+                  "سوراخ را توضیح بده و قولِ تعمیر بده.",
+                  "das Loch erklären und Reparatur versprechen"
+                ],
+                [
+                  "یک مستأجرِ جدید پیشنهاد بده.",
+                  "einen Nachmieter vorschlagen"
+                ],
+                [
+                  "نشانیِ جدید را بگو.",
+                  "die neue Adresse sagen"
+                ],
+                [
+                  "کلیدها را تحویل بده: «این هم سه تا کلید!»",
+                  "die drei Schlüssel übergeben"
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "abschied",
+      "icon": "🎉",
+      "titel": "Abschied & Rückblick",
+      "minuten": 20,
+      "tafel": [
+        {
+          "titel": "🎉 Geschafft – die Wohnung ist übergeben!",
+          "text": "<p>Zum Schluss: Was nehmt ihr aus dieser Woche mit – an Wörtern, Sätzen und Erfahrungen?</p>"
+        }
+      ],
+      "aufgaben": [
+        {
+          "typ": "quiz",
+          "titel": "Quiz: Unsere WG-Woche",
+          "sek": 20,
+          "fragen": [
+            {
+              "f": "In welchem Stock wohnte die WG?",
+              "o": [
+                "im Erdgeschoss",
+                "im 4. Stock",
+                "im 3. Stock",
+                "im 2. Stock"
+              ],
+              "r": 1
+            },
+            {
+              "f": "Wie hieß das Umzugsunternehmen?",
+              "o": [
+                "باربریِ آسمان",
+                "باربریِ ستاره",
+                "باربریِ زمین",
+                "باربریِ تهران"
+              ],
+              "r": 0,
+              "optFa": true
+            },
+            {
+              "f": "Was wollte Herr Rahimi zurückhaben?",
+              "o": [
+                "ein Sofa",
+                "einen Schlüssel",
+                "einen Topf",
+                "einen Router"
+              ],
+              "r": 2
+            },
+            {
+              "f": "Was hat Sara für die Feier mitgebracht?",
+              "o": [
+                "Dugh",
+                "Salat",
+                "Kuchen",
+                "nichts"
+              ],
+              "r": 1
+            },
+            {
+              "f": "Wann war der Termin mit Herrn Karimi?",
+              "o": [
+                "Dienstag, 14 Uhr",
+                "Montag, 10 Uhr",
+                "Dienstag, 18:30 Uhr",
+                "Mittwoch, 12 Uhr"
+              ],
+              "r": 0
+            },
+            {
+              "f": "Was bedeutet قابلِ مذاکره?",
+              "o": [
+                "verkauft",
+                "verhandelbar",
+                "kaputt",
+                "kostenlos"
+              ],
+              "r": 1
+            }
+          ]
+        },
+        {
+          "typ": "sprechen",
+          "titel": "Was nehme ich mit?",
+          "text": "Jede/r sagt 2–3 Sätze: ein neues Wort, ein schöner Satz, und was gut geklappt hat.",
+          "saetze": [
+            [
+              "یک کلمه‌ی جدید که یاد گرفتم: …",
+              "Ein neues Wort, das ich gelernt habe: …"
+            ],
+            [
+              "جمله‌ی موردِ علاقه‌ام این بود: …",
+              "Mein Lieblingssatz war: …"
+            ],
+            [
+              "کارِ گروهی … بود، چون …",
+              "Die Gruppenarbeit war …, weil …"
+            ],
+            [
+              "دفعه‌ی بعد می‌خواهم …",
+              "Nächstes Mal möchte ich …"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}
