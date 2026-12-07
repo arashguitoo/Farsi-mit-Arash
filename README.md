@@ -375,6 +375,15 @@ Gruppenchat im WhatsApp-Stil für 2–8 Personen (oder allein). Wer dran ist, be
 - Firebase: `live/chat/{code}` (keine Regeländerung nötig).
 
 
+## 🏆 Vokabel-Challenge (vokabel-challenge.html)
+
+Live-Duelle mit dem ganzen Wörterbuch (`assets/woerterbuch/suche.json`). Konsole → „🏆 Vokabel-Challenge“ (`?leitung=1`), Teilnehmende über `code.html` oder QR.
+- **Formate:** Blitzrunde (alle gleichzeitig, 500 + Tempo-Bonus), Wer bleibt übrig? (Leben, Comeback-Training: 5 richtig in Folge = 1 Leben, einmal), Duell-Turnier (K.-o., bis 2/3/5 Punkte, Freilos, Trainingsecke), Tauziehen (2 Teams, Durchschnitt pro Person), Wettrennen (eigenes Tempo, Ziel X Schritte).
+- **Wortschatz:** Lektionen aller Kurse (Anfänger, F1, F2, Konversation; „alle“, „keine“, „bis Lektion …“) + optional allgemeiner Wortschatz; Themen (Kategorien des Wörterbuchs).
+- **Niveau:** Stufen Leicht/Mittel/Schwer/Profi + Feineinstellung: Fragearten (Persisch→Deutsch, Deutsch→Persisch, Hören, Präsensstamm, Rechtschreibung, Tippen), 3/4/6 Antworten, Ablenker (bunt/Thema/ähnlich), Umschrift, Vokalzeichen, Zeit.
+- **Regeln:** Verben immer Infinitiv + Präsensstamm in Klammern; Stamm-Ablenker = Vergangenheitsstamm und andere Stämme (bei zusammengesetzten Verben andere Hilfsverben). Gesperrte Wörter (Religion inkl. خدا in Wörtern, Hochzeit/Verlobung, Krieg/Waffen, Kopftuch) werden herausgefiltert. Richtige Antwort nie zweimal hintereinander an derselben Stelle.
+- **Daten:** `live/challenge/{code}` (Regeln `live/$spiel` genügen): `cfg`, `seed`, `fragen`, `sync`/`duell`/`lauf`, `punkte`, `leben`; Antworten unter `spieler/{pid}/a|d|sc|tr|log`. Ende: Rangliste + „Wörter zum Wiederholen“ (kopierbar), Revanche mit gleichem Code.
+
 ## 🧩 Jeopardy (jeopardy.html)
 
 Ein Spiel, viele Fragenkataloge. Show: `jeopardy.html?show=1` (Konsole → 🧩 Jeopardy, Anmeldung nötig), Handys: `jeopardy.html` + Code.

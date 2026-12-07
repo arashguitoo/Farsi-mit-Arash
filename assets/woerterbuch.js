@@ -116,5 +116,5 @@
     if (opt.sofort) start(); else (window.requestIdleCallback || (f => setTimeout(f, 800)))(start);
     return { zeichne, input: inp };
   }
-  window.WOERTERBUCH = { laden, suche, einbauen, normFa, normDe, get daten() { return DATEN; } };
+  window.WOERTERBUCH = { VERSION, laden, suche, einbauen, normFa, normDe, get daten() { return DATEN; } };
 })();
