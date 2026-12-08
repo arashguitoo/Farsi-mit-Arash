@@ -53,7 +53,7 @@
   .bau.wort{justify-content:center}
   .bau .leer{color:var(--tinte2);font-size:.85rem;direction:ltr;width:100%;text-align:center}
   .kacheln{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;direction:rtl;margin-top:12px}
-  .kachel{border:2px solid var(--linie);background:#fff;border-radius:12px;padding:6px 12px;font-family:var(--fa);font-size:1.35rem;cursor:pointer;line-height:1.7}
+  .kachel{border:2px solid var(--linie);background:#fff;border-radius:12px;padding:6px 14px;font-family:var(--fa);font-size:1.35rem;cursor:pointer;line-height:1.7;width:auto;height:auto;min-width:52px;min-height:52px;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center}
   .kachel:disabled{opacity:.25;cursor:default}
   .bau .kachel{background:var(--lapis-hell);border-color:transparent}
   .bauwort{font-family:var(--fa);font-size:2.2rem;direction:rtl;min-height:1.6em}
@@ -301,7 +301,7 @@
     const a = RUN.a, x = ST.a[a.id], P = RUN.plan, gesamt = P.order.length, pos = Math.min(x.i + 1, gesamt);
     return `<div class="ueb-kopf"><button class="btn zwei klein" id="zurueck">← ${esc(RUN.s.icon)} Schritt</button><span class="klein muted">${RUN.item.wdh ? `<span class="wdh">🔁 Wiederholung · noch ${x.q.length}</span>` : `${pos} / ${gesamt}`}</span></div>
       <div class="balken" style="margin-bottom:10px"><i style="width:${Math.round(100 * Math.min(x.i, gesamt) / gesamt)}%"></i></div>
-      <h3 style="margin:4px 0 6px">${esc(a.titel)}</h3><div class="anleitung">${esc(a.anleitung)}</div>`;
+      <h3 style="margin:4px 0 6px">${esc(a.titel)}</h3><div class="anleitung">${esc(a.anleitung).replace(/([\u0600-\u06FF][\u0600-\u06FF\u200c\u064B-\u0652 …]*)/g, '<bdi class="fa">$1</bdi>')}</div>`;
   }
   function luecke(q) { return esc(q).replace(/…/g, `<span class="luecke">&nbsp;</span>`); }
   function zeichneItem() {
