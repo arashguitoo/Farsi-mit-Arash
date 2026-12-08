@@ -354,6 +354,8 @@ for s_ in S:
         if a_['typ'] == 'salat':
             a_['items'] = [dict(ERSATZ[it['fa']]) if it['fa'] in ERSATZ else it for it in a_['items']]
             for it in a_['items']: it['extra'] = [e if e != 'بَنّا' else 'آشپَز' for e in it['extra']]
+            for it in a_['items']:   # مریم klingt in der Sprachausgabe schlecht → مینو
+                it['fa'] = it['fa'].replace('مَریَم', 'مینو'); it['teile'] = [x.replace('مَریَم', 'مینو') for x in it['teile']]; it['extra'] = [x.replace('مَریَم', 'مینو') for x in it['extra']]
 # Kanonische Reihenfolge für feste Antworten (درست/نادرست, را/—) + vollständiger Satz zum Vorlesen der Lösung
 for s_ in S:
     for a_ in s_['aufgaben']:
