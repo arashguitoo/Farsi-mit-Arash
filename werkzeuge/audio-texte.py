@@ -86,7 +86,7 @@ def nomen():
             if inf.endswith('ن') and len(inf) > 2:
                 st = inf[:-1]; _NOM -= {st, 'ن' + st, 'نی' + st[1:] if st.startswith('آ') else 'ن' + st}
     return _NOM
-NACH_H = {'ام': 'اَم', 'ات': 'اَت', 'اش': 'اَش', 'مان': 'مان', 'تان': 'تان', 'شان': 'شان'}
+NACH_H = {'ام': 'اَم', 'ات': 'اَت', 'اش': 'اَش', 'مان': 'مان', 'تان': 'تان', 'شان': 'شان', 'ای': 'ای', 'ایم': 'ایم', 'اید': 'اید', 'اند': 'اَند'}   # auch هفته‌ای → هفته ای, خسته‌ایم → خسته ایم
 POSS = re.compile('^(.+?)(\u064E\u0652?م|\u064E\u0652?ت|\u064E\u0652?ش|\u0650مان|\u0650تان|\u0650شان)$')
 POSS_SPRICH = {'م': 'اَم', 'ت': 'اَت', 'ش': 'اَش', 'مان': 'ِمان', 'تان': 'ِتان', 'شان': 'ِشان'}
 def possessiv(kern):
@@ -116,6 +116,14 @@ def fuer_tts(t):
         out.append(vor + kern + nach)
     return def_aussprache(''.join(out))
 
+# Uhrzeit-Sätze „ساعت … است.“ (von Arash per Hörprobe gewählt): Frauenstimme nur die Uhrzeit („یک ربع به ده“),
+# Männerstimme mit Pause nach ساعت („ساعت، یک ربع به ده است.“) – jeweils ohne Vokalzeichen
+UHR = re.compile(r'^ساعت (.+?) است[.!]?$')
+def uhrzeit(s, v):
+    roh = re.sub('[' + HARAKAT + ']', '', s).strip()
+    m = UHR.match(roh)
+    if not m or len(m.group(1).split()) > 6 or not re.search(r'(یک|دو|سه|چهار|پنج|شش|هفت|هشت|نه|ده|یازده|دوازده)', m.group(1)): return s
+    return m.group(1) if v.startswith('W') else 'ساعت، ' + m.group(1) + ' است.'
 def sammeln():
     S = {}
     def add(t, v=None):
@@ -164,7 +172,7 @@ def sammeln():
         if '/detektiv/' in f: continue
         for m in re.finditer(r'"((?:[^"\\\n]|\\.)*)"|`([^`$]*)`', open(f).read()):
             add(m.group(1) or m.group(2) or "")
-    return [{"t": t, "s": fuer_tts(t), "k": k, "h": fnv(k), "v": v} for k, (t, v) in S.items()]
+    return [{"t": t, "s": uhrzeit(fuer_tts(t), v), "k": k, "h": fnv(k), "v": v} for k, (t, v) in S.items()]
 if __name__ == "__main__":
     L = sammeln(); import collections
     print(len(L), collections.Counter(x["v"] for x in L))

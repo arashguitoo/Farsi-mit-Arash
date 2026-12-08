@@ -347,6 +347,76 @@ S.append({'id': 's12', 'icon': '🏁', 'titel': 'Abschluss-Check', 'fa': 'آزم
     A('s12d', 'salat', 'Hören: Satz bauen', 'Hör den Satz und tippe die Wörter in der richtigen Reihenfolge an.', salat('09-fragen.json', 3) + salat('08-alltag.json', 2))]})
 # „Ich habe einen Bruder“ verneint: مَن بَرادَر نَدارَم (ohne یِک) → یِک ist bewusst Ablenker.
 
+# ───────────────────────────── Übersetzen (in jedem Schritt 2–10, ans Ende angehängt → Zufall der übrigen Aufgaben bleibt gleich)
+# Persisch: P: = Subjektpronomen (darf fehlen), S: = Subjekt, Z: = Zeitangabe. Subjekt und Zeitangabe dürfen die Plätze tauschen.
+PRON = {'مَن', 'تو', 'او', 'ما', 'شُما', 'آنها'}
+ZEIT = {'دیروز', 'اِمروز', 'فَردا', 'دیشَب', 'اِمشَب', 'هَر', 'روز', 'شَب', 'صُبح‌ها', 'شَب‌ها', 'جُمعه‌ها', 'ساعَتِ', 'هَشت', 'هَفت', 'نُه', 'دَه', 'مَعمولاً', 'هَمیشه', 'عَصر', 'صُبح'}
+def varianten(toks, rollen):
+    """toks: Wörter, rollen: 'P'/'S'/'Z'/'' je Wort → alle richtigen Reihenfolgen"""
+    out = [toks]
+    si = [i for i, r in enumerate(rollen) if r in 'PS' and r]; zi = [i for i, r in enumerate(rollen) if r == 'Z']
+    if si and zi and (max(si) + 1 == min(zi) or max(zi) + 1 == min(si)):
+        a, b = sorted([si, zi], key=min); s0, e1 = min(a), max(b) + 1
+        out.append(toks[:s0] + [toks[i] for i in b] + [toks[i] for i in a] + toks[e1:])
+    if any(r == 'P' for r in rollen):
+        out += [[w for w, r in zip(v, rollen if v is toks else [rollen[toks.index(x)] if x in toks else '' for x in v]) if r != 'P'] for v in list(out)]
+    uniq = []
+    for v in out:
+        if v not in uniq: uniq.append(v)
+    return uniq
+def auto_rollen(teile):
+    r = ['P' if w in PRON else ('Z' if w in ZEIT else '') for w in teile]
+    # Pronomen nur am Anfang (vor/nach Zeitangabe) als weglassbares Subjekt werten
+    return [x if not (x == 'P' and i > 2) else '' for i, x in enumerate(r)]
+def DF(de, fa, extra):
+    toks, rollen = [], []
+    for w in fa.split():
+        if ':' in w and w[0] in 'PSZ' and w[1] == ':': rollen.append(w[0]); toks.append(w[2:])
+        else: rollen.append(''); toks.append(w)
+    return {'dir': 'de2fa', 'de': de, 'teile': toks, 'extra': extra, 'ok': varianten(toks, rollen), 'loesung': ' '.join(toks) + ('؟' if de.endswith('?') else '.')}
+def FD(fa, ok, extra):
+    teile = ok[0].split(); alle = sorted({w for o in ok for w in o.split()} - set(teile))
+    return {'dir': 'fa2de', 'fa': fa, 'teile': teile + alle, 'extra': extra, 'ok': [o.lower().split() for o in ok]}
+UEB = {
+ 's02': [DF('Ich bin Studentin.', 'P:مَن دانِشجو هَستَم', ['هَستی', 'اَست']), DF('Er ist nicht müde.', 'P:او خَستِه نیست', ['نیستَم', 'اَست']),
+         DF('Seid ihr hungrig?', 'P:شُما گُرُسنِه هَستید', ['هَستیم', 'تِشنِه']), DF('Wir sind Lehrer.', 'P:ما مُعَلِّم هَستیم', ['هَستَند', 'دانِشجو']),
+         FD('آنها پُلیس هَستَند.', ['Sie sind Polizisten'], ['ist', 'Polizist']), FD('تو خوشحال نیستی؟', ['Bist du nicht froh'], ['bin', 'traurig'])],
+ 's03': [DF('Das große Haus ist alt.', 'خانِه‌ی بُزُرگ کُهنِه اَست', ['خانِه', 'نو']), DF('Mein Buch ist rot.', 'کِتابِ مَن قِرمِز اَست', ['کِتاب', 'آبی']),
+         DF('Woher kommst du?', 'P:تو اَهلِ کُجا هَستی', ['کِی', 'هَستَم']), DF('Die Stadt ist schön und sauber.', 'شَهر زیبا و تَمیز اَست', ['شَهرِ', 'کَثیف']),
+         FD('ماشینِ نو گِران اَست.', ['Das neue Auto ist teuer'], ['billig', 'alte']), FD('اِسمِ مَن سارا اَست.', ['Mein Name ist Sara'], ['Dein'])],
+ 's04': [DF('Ich habe zwei Brüder.', 'P:مَن دو بَرادَر دارَم', ['بَرادَرها', 'داری']), DF('Hast du heute Zeit?', 'P:تو Z:اِمروز وَقت داری', ['دارَم', 'پول']),
+         DF('Wir haben kein Auto.', 'P:ما ماشین نَداریم', ['داریم', 'یِک']), DF('Mein Vater hat ein Fahrrad.', 'S:پِدَرِ S:مَن یِک دوچَرخِه دارَد', ['دارَم', 'پِدَر']),
+         FD('او سِه فَرزَند دارَد.', ['Er hat drei Kinder', 'Sie hat drei Kinder'], ['Kind', 'habe']), FD('خواهَرِ تو کامپیوتِر دارَد؟', ['Hat deine Schwester einen Computer'], ['dein', 'hast'])],
+ 's05': [DF('Ich mag Äpfel.', 'P:مَن سیب دوست دارَم', ['را', 'داری']), DF('Sie (Plural) mögen keinen Kaffee.', 'P:آنها قَهوِه دوست نَدارَند', ['دارَند', 'را']),
+         DF('Ich mag diesen Tee.', 'P:مَن این چای را دوست دارَم', ['آن', 'داری']), DF('Magst du Bananen?', 'P:تو موز دوست داری', ['دارَم', 'را']),
+         FD('ما اَصلاً ماهی دوست نَداریم.', ['Wir mögen gar keinen Fisch'], ['kein', 'mag']), FD('او این غَذا را دوست دارَد.', ['Er mag dieses Essen', 'Sie mag dieses Essen'], ['magst'])],
+ 's06': [DF('Gestern bin ich ins Kino gegangen.', 'Z:دیروز P:مَن به سینِما رَفتَم', ['رَفتی', 'در']), DF('Gestern Abend haben wir Abendessen gekocht.', 'Z:دیشَب P:ما شام پُختیم', ['پُختید', 'ناهار']),
+         DF('Ich hatte gestern keinen Unterricht.', 'P:مَن Z:دیروز کِلاس نَداشتَم', ['نَدارَم', 'داشتَم']), DF('Hast du gefrühstückt?', 'P:تو صُبحانِه خوردی', ['خوردَم', 'نَخوردی']),
+         FD('دیروز به دانِشگاه نَرَفتَم.', ['Gestern bin ich nicht zur Uni gegangen', 'Ich bin gestern nicht zur Uni gegangen'], ['habe', 'nach']),
+         FD('آنها دیروز به خانِه آمَدَند.', ['Sie sind gestern nach Hause gekommen', 'Gestern sind sie nach Hause gekommen'], ['ist', 'gegangen'])],
+ 's07': [DF('Ich habe deine Schwester gesehen.', 'P:مَن خواهَرَت را دیدَم', ['خواهَرَم', 'دیدی']), DF('Er hat seinen Schlüssel verloren.', 'P:او کِلیدَش را گُم کَرد', ['کِلیدَم', 'کَردَم']),
+         DF('Unser Haus ist klein.', 'خانِه‌مان کوچَک اَست', ['خانِه‌اَم', 'بُزُرگ']), DF('Wen hast du gesehen?', 'P:تو چه کَسی را دیدی', ['کُجا', 'دیدَم']),
+         FD('پِدَرَت پِزِشک اَست؟', ['Ist dein Vater Arzt'], ['mein', 'Mutter']), FD('کِتابَم را پِیدا کَردَم.', ['Ich habe mein Buch gefunden'], ['dein', 'gekauft'])],
+ 's08': [DF('Die Gäste sind gekommen.', 'S:مِهمانان آمَدَند', ['مِهمان', 'آمَد']), DF('Ich habe drei Bücher.', 'P:مَن سِه کِتاب دارَم', ['کِتاب‌ها', 'دارَند']),
+         DF('Alle Freunde waren froh.', 'هَمه‌ی دوستان خوشحال بودَند', ['دوست', 'بود']), DF('Niemand ist gekommen.', 'هیچ‌کَس نیامَد', ['آمَد', 'کَسی']),
+         FD('او بیست و پَنج سال دارَد.', ['Er ist fünfundzwanzig Jahre alt', 'Sie ist fünfundzwanzig Jahre alt'], ['hat']), FD('گُل‌ها روی میز هَستَند.', ['Die Blumen sind auf dem Tisch'], ['Blume', 'ist'])],
+ 's09': [DF('Ich trinke jeden Tag Tee.', 'P:مَن Z:هَر Z:روز چای می‌نوشَم', ['نوشیدَم', 'می‌نوشی']), DF('Wir gehen um acht Uhr zur Uni.', 'P:ما Z:ساعَتِ Z:هَشت به دانِشگاه می‌رَویم', ['رَفتیم', 'می‌رَوَند']),
+         DF('Er isst nie Fleisch.', 'P:او هیچ‌وَقت گوشت نِمی‌خورَد', ['می‌خورَد', 'نِمی‌خورَم']), DF('Wo arbeitest du?', 'P:تو کُجا کار می‌کُنی', ['کِی', 'می‌کُنَم']),
+         FD('کِلاس ساعَتِ نُه شُروع می‌شَوَد.', ['Der Unterricht beginnt um neun Uhr', 'Um neun Uhr beginnt der Unterricht'], ['zehn']),
+         FD('ما جُمعه‌ها کار نِمی‌کُنیم.', ['Wir arbeiten freitags nicht', 'Freitags arbeiten wir nicht'], ['arbeitet'])],
+ 's10': [DF('Wann kommst du nach Hause zurück?', 'P:تو کِی به خانِه بَرمی‌گَردی', ['کُجا', 'بَرمی‌گَردَم']), DF('Warum bist du müde?', 'چِرا خَستِه هَستی', ['کِی', 'هَستَم']),
+         DF('Wie viel kostet dieses Buch?', 'قیمَتِ این کِتاب چِقَدر اَست', ['چَند', 'کُدام']), DF('Welches Zimmer gehört dir?', 'کُدام اُتاق مالِ توست', ['چه', 'اَست']),
+         FD('کُجا زِندِگی می‌کُنید؟', ['Wo wohnen Sie', 'Wo wohnt ihr'], ['wann']), FD('چِرا دیر آمَدی؟', ['Warum bist du spät gekommen'], ['hast', 'wann'])]}
+for s_ in S:
+    if s_['id'] in UEB:
+        s_['aufgaben'].append(A(s_['id'] + 'u', 'uebersetzen', 'Übersetzen', 'Übersetze den Satz: Deutsch → Persisch oder Persisch → Deutsch. Tippe die Wörter in der richtigen Reihenfolge an – es gibt Wörter zu viel. Persisch: Subjekt und Zeitangabe dürfen die Plätze tauschen, das Subjekt darf oft auch wegfallen.', UEB[s_['id']]))
+# Umbau-Aufgaben: dieselben Freiheiten (Subjekt ↔ Zeitangabe, Subjektpronomen weglassen)
+for s_ in S:
+    for a_ in s_['aufgaben']:
+        if a_['typ'] == 'bauen':
+            for it in a_['items']:
+                v = varianten(it['teile'], auto_rollen(it['teile']))
+                if len(v) > 1: it['ok'] = v
 # Wörter mit schlechter Aussprache in der Sprachausgabe ersetzen (ohne den Zufall zu verändern)
 ERSATZ = {'آنها بَنّا نیستَند.': {'fa': 'آنها پِزِشک نیستَند.', 'teile': ['آنها', 'پِزِشک', 'نیستَند'], 'extra': ['هَستَند', 'نیستیم', 'پُلیس']}}
 for s_ in S:

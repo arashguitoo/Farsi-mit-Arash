@@ -812,6 +812,17 @@
        "extra": [
         "نیست",
         "هَستَم"
+       ],
+       "ok": [
+        [
+         "مَن",
+         "خَستِه",
+         "نیستَم"
+        ],
+        [
+         "خَستِه",
+         "نیستَم"
+        ]
        ]
       },
       {
@@ -824,6 +835,17 @@
        "extra": [
         "نیستَم",
         "هَستی"
+       ],
+       "ok": [
+        [
+         "تو",
+         "گُرُسنِه",
+         "نیستی"
+        ],
+        [
+         "گُرُسنِه",
+         "نیستی"
+        ]
        ]
       },
       {
@@ -836,6 +858,17 @@
        "extra": [
         "نیستَند",
         "اَست"
+       ],
+       "ok": [
+        [
+         "او",
+         "رانَندِه",
+         "نیست"
+        ],
+        [
+         "رانَندِه",
+         "نیست"
+        ]
        ]
       },
       {
@@ -848,6 +881,17 @@
        "extra": [
         "نیستید",
         "هَستیم"
+       ],
+       "ok": [
+        [
+         "ما",
+         "غَمگین",
+         "نیستیم"
+        ],
+        [
+         "غَمگین",
+         "نیستیم"
+        ]
        ]
       },
       {
@@ -860,6 +904,17 @@
        "extra": [
         "نیستیم",
         "هَستید"
+       ],
+       "ok": [
+        [
+         "شُما",
+         "نِگَران",
+         "نیستید"
+        ],
+        [
+         "نِگَران",
+         "نیستید"
+        ]
        ]
       },
       {
@@ -872,6 +927,17 @@
        "extra": [
         "نیست",
         "هَستَند"
+       ],
+       "ok": [
+        [
+         "آنها",
+         "پَرَستار",
+         "نیستَند"
+        ],
+        [
+         "پَرَستار",
+         "نیستَند"
+        ]
        ]
       }
      ]
@@ -959,6 +1025,156 @@
         "هَستَند",
         "نیستیم",
         "پُلیس"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "s02u",
+     "typ": "uebersetzen",
+     "titel": "Übersetzen",
+     "anleitung": "Übersetze den Satz: Deutsch → Persisch oder Persisch → Deutsch. Tippe die Wörter in der richtigen Reihenfolge an – es gibt Wörter zu viel. Persisch: Subjekt und Zeitangabe dürfen die Plätze tauschen, das Subjekt darf oft auch wegfallen.",
+     "items": [
+      {
+       "dir": "de2fa",
+       "de": "Ich bin Studentin.",
+       "teile": [
+        "مَن",
+        "دانِشجو",
+        "هَستَم"
+       ],
+       "extra": [
+        "هَستی",
+        "اَست"
+       ],
+       "ok": [
+        [
+         "مَن",
+         "دانِشجو",
+         "هَستَم"
+        ],
+        [
+         "دانِشجو",
+         "هَستَم"
+        ]
+       ],
+       "loesung": "مَن دانِشجو هَستَم."
+      },
+      {
+       "dir": "de2fa",
+       "de": "Er ist nicht müde.",
+       "teile": [
+        "او",
+        "خَستِه",
+        "نیست"
+       ],
+       "extra": [
+        "نیستَم",
+        "اَست"
+       ],
+       "ok": [
+        [
+         "او",
+         "خَستِه",
+         "نیست"
+        ],
+        [
+         "خَستِه",
+         "نیست"
+        ]
+       ],
+       "loesung": "او خَستِه نیست."
+      },
+      {
+       "dir": "de2fa",
+       "de": "Seid ihr hungrig?",
+       "teile": [
+        "شُما",
+        "گُرُسنِه",
+        "هَستید"
+       ],
+       "extra": [
+        "هَستیم",
+        "تِشنِه"
+       ],
+       "ok": [
+        [
+         "شُما",
+         "گُرُسنِه",
+         "هَستید"
+        ],
+        [
+         "گُرُسنِه",
+         "هَستید"
+        ]
+       ],
+       "loesung": "شُما گُرُسنِه هَستید؟"
+      },
+      {
+       "dir": "de2fa",
+       "de": "Wir sind Lehrer.",
+       "teile": [
+        "ما",
+        "مُعَلِّم",
+        "هَستیم"
+       ],
+       "extra": [
+        "هَستَند",
+        "دانِشجو"
+       ],
+       "ok": [
+        [
+         "ما",
+         "مُعَلِّم",
+         "هَستیم"
+        ],
+        [
+         "مُعَلِّم",
+         "هَستیم"
+        ]
+       ],
+       "loesung": "ما مُعَلِّم هَستیم."
+      },
+      {
+       "dir": "fa2de",
+       "fa": "آنها پُلیس هَستَند.",
+       "teile": [
+        "Sie",
+        "sind",
+        "Polizisten"
+       ],
+       "extra": [
+        "ist",
+        "Polizist"
+       ],
+       "ok": [
+        [
+         "sie",
+         "sind",
+         "polizisten"
+        ]
+       ]
+      },
+      {
+       "dir": "fa2de",
+       "fa": "تو خوشحال نیستی؟",
+       "teile": [
+        "Bist",
+        "du",
+        "nicht",
+        "froh"
+       ],
+       "extra": [
+        "bin",
+        "traurig"
+       ],
+       "ok": [
+        [
+         "bist",
+         "du",
+         "nicht",
+         "froh"
+        ]
        ]
       }
      ]
@@ -1440,6 +1656,158 @@
        ]
       }
      ]
+    },
+    {
+     "id": "s03u",
+     "typ": "uebersetzen",
+     "titel": "Übersetzen",
+     "anleitung": "Übersetze den Satz: Deutsch → Persisch oder Persisch → Deutsch. Tippe die Wörter in der richtigen Reihenfolge an – es gibt Wörter zu viel. Persisch: Subjekt und Zeitangabe dürfen die Plätze tauschen, das Subjekt darf oft auch wegfallen.",
+     "items": [
+      {
+       "dir": "de2fa",
+       "de": "Das große Haus ist alt.",
+       "teile": [
+        "خانِه‌ی",
+        "بُزُرگ",
+        "کُهنِه",
+        "اَست"
+       ],
+       "extra": [
+        "خانِه",
+        "نو"
+       ],
+       "ok": [
+        [
+         "خانِه‌ی",
+         "بُزُرگ",
+         "کُهنِه",
+         "اَست"
+        ]
+       ],
+       "loesung": "خانِه‌ی بُزُرگ کُهنِه اَست."
+      },
+      {
+       "dir": "de2fa",
+       "de": "Mein Buch ist rot.",
+       "teile": [
+        "کِتابِ",
+        "مَن",
+        "قِرمِز",
+        "اَست"
+       ],
+       "extra": [
+        "کِتاب",
+        "آبی"
+       ],
+       "ok": [
+        [
+         "کِتابِ",
+         "مَن",
+         "قِرمِز",
+         "اَست"
+        ]
+       ],
+       "loesung": "کِتابِ مَن قِرمِز اَست."
+      },
+      {
+       "dir": "de2fa",
+       "de": "Woher kommst du?",
+       "teile": [
+        "تو",
+        "اَهلِ",
+        "کُجا",
+        "هَستی"
+       ],
+       "extra": [
+        "کِی",
+        "هَستَم"
+       ],
+       "ok": [
+        [
+         "تو",
+         "اَهلِ",
+         "کُجا",
+         "هَستی"
+        ],
+        [
+         "اَهلِ",
+         "کُجا",
+         "هَستی"
+        ]
+       ],
+       "loesung": "تو اَهلِ کُجا هَستی؟"
+      },
+      {
+       "dir": "de2fa",
+       "de": "Die Stadt ist schön und sauber.",
+       "teile": [
+        "شَهر",
+        "زیبا",
+        "و",
+        "تَمیز",
+        "اَست"
+       ],
+       "extra": [
+        "شَهرِ",
+        "کَثیف"
+       ],
+       "ok": [
+        [
+         "شَهر",
+         "زیبا",
+         "و",
+         "تَمیز",
+         "اَست"
+        ]
+       ],
+       "loesung": "شَهر زیبا و تَمیز اَست."
+      },
+      {
+       "dir": "fa2de",
+       "fa": "ماشینِ نو گِران اَست.",
+       "teile": [
+        "Das",
+        "neue",
+        "Auto",
+        "ist",
+        "teuer"
+       ],
+       "extra": [
+        "billig",
+        "alte"
+       ],
+       "ok": [
+        [
+         "das",
+         "neue",
+         "auto",
+         "ist",
+         "teuer"
+        ]
+       ]
+      },
+      {
+       "dir": "fa2de",
+       "fa": "اِسمِ مَن سارا اَست.",
+       "teile": [
+        "Mein",
+        "Name",
+        "ist",
+        "Sara"
+       ],
+       "extra": [
+        "Dein"
+       ],
+       "ok": [
+        [
+         "mein",
+         "name",
+         "ist",
+         "sara"
+        ]
+       ]
+      }
+     ]
     }
    ]
   },
@@ -1876,6 +2244,179 @@
         "یِک",
         "مَن",
         "دارید"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "s04u",
+     "typ": "uebersetzen",
+     "titel": "Übersetzen",
+     "anleitung": "Übersetze den Satz: Deutsch → Persisch oder Persisch → Deutsch. Tippe die Wörter in der richtigen Reihenfolge an – es gibt Wörter zu viel. Persisch: Subjekt und Zeitangabe dürfen die Plätze tauschen, das Subjekt darf oft auch wegfallen.",
+     "items": [
+      {
+       "dir": "de2fa",
+       "de": "Ich habe zwei Brüder.",
+       "teile": [
+        "مَن",
+        "دو",
+        "بَرادَر",
+        "دارَم"
+       ],
+       "extra": [
+        "بَرادَرها",
+        "داری"
+       ],
+       "ok": [
+        [
+         "مَن",
+         "دو",
+         "بَرادَر",
+         "دارَم"
+        ],
+        [
+         "دو",
+         "بَرادَر",
+         "دارَم"
+        ]
+       ],
+       "loesung": "مَن دو بَرادَر دارَم."
+      },
+      {
+       "dir": "de2fa",
+       "de": "Hast du heute Zeit?",
+       "teile": [
+        "تو",
+        "اِمروز",
+        "وَقت",
+        "داری"
+       ],
+       "extra": [
+        "دارَم",
+        "پول"
+       ],
+       "ok": [
+        [
+         "تو",
+         "اِمروز",
+         "وَقت",
+         "داری"
+        ],
+        [
+         "اِمروز",
+         "تو",
+         "وَقت",
+         "داری"
+        ],
+        [
+         "اِمروز",
+         "وَقت",
+         "داری"
+        ]
+       ],
+       "loesung": "تو اِمروز وَقت داری؟"
+      },
+      {
+       "dir": "de2fa",
+       "de": "Wir haben kein Auto.",
+       "teile": [
+        "ما",
+        "ماشین",
+        "نَداریم"
+       ],
+       "extra": [
+        "داریم",
+        "یِک"
+       ],
+       "ok": [
+        [
+         "ما",
+         "ماشین",
+         "نَداریم"
+        ],
+        [
+         "ماشین",
+         "نَداریم"
+        ]
+       ],
+       "loesung": "ما ماشین نَداریم."
+      },
+      {
+       "dir": "de2fa",
+       "de": "Mein Vater hat ein Fahrrad.",
+       "teile": [
+        "پِدَرِ",
+        "مَن",
+        "یِک",
+        "دوچَرخِه",
+        "دارَد"
+       ],
+       "extra": [
+        "دارَم",
+        "پِدَر"
+       ],
+       "ok": [
+        [
+         "پِدَرِ",
+         "مَن",
+         "یِک",
+         "دوچَرخِه",
+         "دارَد"
+        ]
+       ],
+       "loesung": "پِدَرِ مَن یِک دوچَرخِه دارَد."
+      },
+      {
+       "dir": "fa2de",
+       "fa": "او سِه فَرزَند دارَد.",
+       "teile": [
+        "Er",
+        "hat",
+        "drei",
+        "Kinder",
+        "Sie"
+       ],
+       "extra": [
+        "Kind",
+        "habe"
+       ],
+       "ok": [
+        [
+         "er",
+         "hat",
+         "drei",
+         "kinder"
+        ],
+        [
+         "sie",
+         "hat",
+         "drei",
+         "kinder"
+        ]
+       ]
+      },
+      {
+       "dir": "fa2de",
+       "fa": "خواهَرِ تو کامپیوتِر دارَد؟",
+       "teile": [
+        "Hat",
+        "deine",
+        "Schwester",
+        "einen",
+        "Computer"
+       ],
+       "extra": [
+        "dein",
+        "hast"
+       ],
+       "ok": [
+        [
+         "hat",
+         "deine",
+         "schwester",
+         "einen",
+         "computer"
+        ]
        ]
       }
      ]
@@ -2397,6 +2938,184 @@
        ]
       }
      ]
+    },
+    {
+     "id": "s05u",
+     "typ": "uebersetzen",
+     "titel": "Übersetzen",
+     "anleitung": "Übersetze den Satz: Deutsch → Persisch oder Persisch → Deutsch. Tippe die Wörter in der richtigen Reihenfolge an – es gibt Wörter zu viel. Persisch: Subjekt und Zeitangabe dürfen die Plätze tauschen, das Subjekt darf oft auch wegfallen.",
+     "items": [
+      {
+       "dir": "de2fa",
+       "de": "Ich mag Äpfel.",
+       "teile": [
+        "مَن",
+        "سیب",
+        "دوست",
+        "دارَم"
+       ],
+       "extra": [
+        "را",
+        "داری"
+       ],
+       "ok": [
+        [
+         "مَن",
+         "سیب",
+         "دوست",
+         "دارَم"
+        ],
+        [
+         "سیب",
+         "دوست",
+         "دارَم"
+        ]
+       ],
+       "loesung": "مَن سیب دوست دارَم."
+      },
+      {
+       "dir": "de2fa",
+       "de": "Sie (Plural) mögen keinen Kaffee.",
+       "teile": [
+        "آنها",
+        "قَهوِه",
+        "دوست",
+        "نَدارَند"
+       ],
+       "extra": [
+        "دارَند",
+        "را"
+       ],
+       "ok": [
+        [
+         "آنها",
+         "قَهوِه",
+         "دوست",
+         "نَدارَند"
+        ],
+        [
+         "قَهوِه",
+         "دوست",
+         "نَدارَند"
+        ]
+       ],
+       "loesung": "آنها قَهوِه دوست نَدارَند."
+      },
+      {
+       "dir": "de2fa",
+       "de": "Ich mag diesen Tee.",
+       "teile": [
+        "مَن",
+        "این",
+        "چای",
+        "را",
+        "دوست",
+        "دارَم"
+       ],
+       "extra": [
+        "آن",
+        "داری"
+       ],
+       "ok": [
+        [
+         "مَن",
+         "این",
+         "چای",
+         "را",
+         "دوست",
+         "دارَم"
+        ],
+        [
+         "این",
+         "چای",
+         "را",
+         "دوست",
+         "دارَم"
+        ]
+       ],
+       "loesung": "مَن این چای را دوست دارَم."
+      },
+      {
+       "dir": "de2fa",
+       "de": "Magst du Bananen?",
+       "teile": [
+        "تو",
+        "موز",
+        "دوست",
+        "داری"
+       ],
+       "extra": [
+        "دارَم",
+        "را"
+       ],
+       "ok": [
+        [
+         "تو",
+         "موز",
+         "دوست",
+         "داری"
+        ],
+        [
+         "موز",
+         "دوست",
+         "داری"
+        ]
+       ],
+       "loesung": "تو موز دوست داری؟"
+      },
+      {
+       "dir": "fa2de",
+       "fa": "ما اَصلاً ماهی دوست نَداریم.",
+       "teile": [
+        "Wir",
+        "mögen",
+        "gar",
+        "keinen",
+        "Fisch"
+       ],
+       "extra": [
+        "kein",
+        "mag"
+       ],
+       "ok": [
+        [
+         "wir",
+         "mögen",
+         "gar",
+         "keinen",
+         "fisch"
+        ]
+       ]
+      },
+      {
+       "dir": "fa2de",
+       "fa": "او این غَذا را دوست دارَد.",
+       "teile": [
+        "Er",
+        "mag",
+        "dieses",
+        "Essen",
+        "Sie"
+       ],
+       "extra": [
+        "magst"
+       ],
+       "ok": [
+        [
+         "er",
+         "mag",
+         "dieses",
+         "essen"
+        ],
+        [
+         "sie",
+         "mag",
+         "dieses",
+         "essen"
+        ]
+       ]
+      }
+     ]
     }
    ]
   },
@@ -2669,6 +3388,28 @@
        "extra": [
         "رَفتَم",
         "نَرَفت"
+       ],
+       "ok": [
+        [
+         "دیروز",
+         "مَن",
+         "به",
+         "پارک",
+         "نَرَفتَم"
+        ],
+        [
+         "مَن",
+         "دیروز",
+         "به",
+         "پارک",
+         "نَرَفتَم"
+        ],
+        [
+         "دیروز",
+         "به",
+         "پارک",
+         "نَرَفتَم"
+        ]
        ]
       },
       {
@@ -2682,6 +3423,25 @@
        "extra": [
         "نَخوردَم",
         "خورد"
+       ],
+       "ok": [
+        [
+         "دیشَب",
+         "او",
+         "شام",
+         "نَخورد"
+        ],
+        [
+         "او",
+         "دیشَب",
+         "شام",
+         "نَخورد"
+        ],
+        [
+         "دیشَب",
+         "شام",
+         "نَخورد"
+        ]
        ]
       },
       {
@@ -2694,6 +3454,17 @@
        "extra": [
         "نَدیدید",
         "دیدیم"
+       ],
+       "ok": [
+        [
+         "ما",
+         "فیلم",
+         "نَدیدیم"
+        ],
+        [
+         "فیلم",
+         "نَدیدیم"
+        ]
        ]
       },
       {
@@ -2706,6 +3477,17 @@
        "extra": [
         "نَنِوِشتَم",
         "نِوِشتی"
+       ],
+       "ok": [
+        [
+         "تو",
+         "نامِه",
+         "نَنِوِشتی"
+        ],
+        [
+         "نامِه",
+         "نَنِوِشتی"
+        ]
        ]
       },
       {
@@ -2719,6 +3501,19 @@
        "extra": [
         "نَآمَدَند",
         "آمَدَند"
+       ],
+       "ok": [
+        [
+         "آنها",
+         "به",
+         "خانِه",
+         "نیامَدَند"
+        ],
+        [
+         "به",
+         "خانِه",
+         "نیامَدَند"
+        ]
        ]
       }
      ]
@@ -2812,6 +3607,220 @@
         "پُختَم",
         "داشتَم",
         "عَصر"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "s06u",
+     "typ": "uebersetzen",
+     "titel": "Übersetzen",
+     "anleitung": "Übersetze den Satz: Deutsch → Persisch oder Persisch → Deutsch. Tippe die Wörter in der richtigen Reihenfolge an – es gibt Wörter zu viel. Persisch: Subjekt und Zeitangabe dürfen die Plätze tauschen, das Subjekt darf oft auch wegfallen.",
+     "items": [
+      {
+       "dir": "de2fa",
+       "de": "Gestern bin ich ins Kino gegangen.",
+       "teile": [
+        "دیروز",
+        "مَن",
+        "به",
+        "سینِما",
+        "رَفتَم"
+       ],
+       "extra": [
+        "رَفتی",
+        "در"
+       ],
+       "ok": [
+        [
+         "دیروز",
+         "مَن",
+         "به",
+         "سینِما",
+         "رَفتَم"
+        ],
+        [
+         "مَن",
+         "دیروز",
+         "به",
+         "سینِما",
+         "رَفتَم"
+        ],
+        [
+         "دیروز",
+         "به",
+         "سینِما",
+         "رَفتَم"
+        ]
+       ],
+       "loesung": "دیروز مَن به سینِما رَفتَم."
+      },
+      {
+       "dir": "de2fa",
+       "de": "Gestern Abend haben wir Abendessen gekocht.",
+       "teile": [
+        "دیشَب",
+        "ما",
+        "شام",
+        "پُختیم"
+       ],
+       "extra": [
+        "پُختید",
+        "ناهار"
+       ],
+       "ok": [
+        [
+         "دیشَب",
+         "ما",
+         "شام",
+         "پُختیم"
+        ],
+        [
+         "ما",
+         "دیشَب",
+         "شام",
+         "پُختیم"
+        ],
+        [
+         "دیشَب",
+         "شام",
+         "پُختیم"
+        ]
+       ],
+       "loesung": "دیشَب ما شام پُختیم."
+      },
+      {
+       "dir": "de2fa",
+       "de": "Ich hatte gestern keinen Unterricht.",
+       "teile": [
+        "مَن",
+        "دیروز",
+        "کِلاس",
+        "نَداشتَم"
+       ],
+       "extra": [
+        "نَدارَم",
+        "داشتَم"
+       ],
+       "ok": [
+        [
+         "مَن",
+         "دیروز",
+         "کِلاس",
+         "نَداشتَم"
+        ],
+        [
+         "دیروز",
+         "مَن",
+         "کِلاس",
+         "نَداشتَم"
+        ],
+        [
+         "دیروز",
+         "کِلاس",
+         "نَداشتَم"
+        ]
+       ],
+       "loesung": "مَن دیروز کِلاس نَداشتَم."
+      },
+      {
+       "dir": "de2fa",
+       "de": "Hast du gefrühstückt?",
+       "teile": [
+        "تو",
+        "صُبحانِه",
+        "خوردی"
+       ],
+       "extra": [
+        "خوردَم",
+        "نَخوردی"
+       ],
+       "ok": [
+        [
+         "تو",
+         "صُبحانِه",
+         "خوردی"
+        ],
+        [
+         "صُبحانِه",
+         "خوردی"
+        ]
+       ],
+       "loesung": "تو صُبحانِه خوردی؟"
+      },
+      {
+       "dir": "fa2de",
+       "fa": "دیروز به دانِشگاه نَرَفتَم.",
+       "teile": [
+        "Gestern",
+        "bin",
+        "ich",
+        "nicht",
+        "zur",
+        "Uni",
+        "gegangen",
+        "Ich",
+        "gestern"
+       ],
+       "extra": [
+        "habe",
+        "nach"
+       ],
+       "ok": [
+        [
+         "gestern",
+         "bin",
+         "ich",
+         "nicht",
+         "zur",
+         "uni",
+         "gegangen"
+        ],
+        [
+         "ich",
+         "bin",
+         "gestern",
+         "nicht",
+         "zur",
+         "uni",
+         "gegangen"
+        ]
+       ]
+      },
+      {
+       "dir": "fa2de",
+       "fa": "آنها دیروز به خانِه آمَدَند.",
+       "teile": [
+        "Sie",
+        "sind",
+        "gestern",
+        "nach",
+        "Hause",
+        "gekommen",
+        "Gestern",
+        "sie"
+       ],
+       "extra": [
+        "ist",
+        "gegangen"
+       ],
+       "ok": [
+        [
+         "sie",
+         "sind",
+         "gestern",
+         "nach",
+         "hause",
+         "gekommen"
+        ],
+        [
+         "gestern",
+         "sind",
+         "sie",
+         "nach",
+         "hause",
+         "gekommen"
+        ]
        ]
       }
      ]
@@ -3167,6 +4176,171 @@
        ]
       }
      ]
+    },
+    {
+     "id": "s07u",
+     "typ": "uebersetzen",
+     "titel": "Übersetzen",
+     "anleitung": "Übersetze den Satz: Deutsch → Persisch oder Persisch → Deutsch. Tippe die Wörter in der richtigen Reihenfolge an – es gibt Wörter zu viel. Persisch: Subjekt und Zeitangabe dürfen die Plätze tauschen, das Subjekt darf oft auch wegfallen.",
+     "items": [
+      {
+       "dir": "de2fa",
+       "de": "Ich habe deine Schwester gesehen.",
+       "teile": [
+        "مَن",
+        "خواهَرَت",
+        "را",
+        "دیدَم"
+       ],
+       "extra": [
+        "خواهَرَم",
+        "دیدی"
+       ],
+       "ok": [
+        [
+         "مَن",
+         "خواهَرَت",
+         "را",
+         "دیدَم"
+        ],
+        [
+         "خواهَرَت",
+         "را",
+         "دیدَم"
+        ]
+       ],
+       "loesung": "مَن خواهَرَت را دیدَم."
+      },
+      {
+       "dir": "de2fa",
+       "de": "Er hat seinen Schlüssel verloren.",
+       "teile": [
+        "او",
+        "کِلیدَش",
+        "را",
+        "گُم",
+        "کَرد"
+       ],
+       "extra": [
+        "کِلیدَم",
+        "کَردَم"
+       ],
+       "ok": [
+        [
+         "او",
+         "کِلیدَش",
+         "را",
+         "گُم",
+         "کَرد"
+        ],
+        [
+         "کِلیدَش",
+         "را",
+         "گُم",
+         "کَرد"
+        ]
+       ],
+       "loesung": "او کِلیدَش را گُم کَرد."
+      },
+      {
+       "dir": "de2fa",
+       "de": "Unser Haus ist klein.",
+       "teile": [
+        "خانِه‌مان",
+        "کوچَک",
+        "اَست"
+       ],
+       "extra": [
+        "خانِه‌اَم",
+        "بُزُرگ"
+       ],
+       "ok": [
+        [
+         "خانِه‌مان",
+         "کوچَک",
+         "اَست"
+        ]
+       ],
+       "loesung": "خانِه‌مان کوچَک اَست."
+      },
+      {
+       "dir": "de2fa",
+       "de": "Wen hast du gesehen?",
+       "teile": [
+        "تو",
+        "چه",
+        "کَسی",
+        "را",
+        "دیدی"
+       ],
+       "extra": [
+        "کُجا",
+        "دیدَم"
+       ],
+       "ok": [
+        [
+         "تو",
+         "چه",
+         "کَسی",
+         "را",
+         "دیدی"
+        ],
+        [
+         "چه",
+         "کَسی",
+         "را",
+         "دیدی"
+        ]
+       ],
+       "loesung": "تو چه کَسی را دیدی؟"
+      },
+      {
+       "dir": "fa2de",
+       "fa": "پِدَرَت پِزِشک اَست؟",
+       "teile": [
+        "Ist",
+        "dein",
+        "Vater",
+        "Arzt"
+       ],
+       "extra": [
+        "mein",
+        "Mutter"
+       ],
+       "ok": [
+        [
+         "ist",
+         "dein",
+         "vater",
+         "arzt"
+        ]
+       ]
+      },
+      {
+       "dir": "fa2de",
+       "fa": "کِتابَم را پِیدا کَردَم.",
+       "teile": [
+        "Ich",
+        "habe",
+        "mein",
+        "Buch",
+        "gefunden"
+       ],
+       "extra": [
+        "dein",
+        "gekauft"
+       ],
+       "ok": [
+        [
+         "ich",
+         "habe",
+         "mein",
+         "buch",
+         "gefunden"
+        ]
+       ]
+      }
+     ]
     }
    ]
   },
@@ -3488,6 +4662,160 @@
        ]
       }
      ]
+    },
+    {
+     "id": "s08u",
+     "typ": "uebersetzen",
+     "titel": "Übersetzen",
+     "anleitung": "Übersetze den Satz: Deutsch → Persisch oder Persisch → Deutsch. Tippe die Wörter in der richtigen Reihenfolge an – es gibt Wörter zu viel. Persisch: Subjekt und Zeitangabe dürfen die Plätze tauschen, das Subjekt darf oft auch wegfallen.",
+     "items": [
+      {
+       "dir": "de2fa",
+       "de": "Die Gäste sind gekommen.",
+       "teile": [
+        "مِهمانان",
+        "آمَدَند"
+       ],
+       "extra": [
+        "مِهمان",
+        "آمَد"
+       ],
+       "ok": [
+        [
+         "مِهمانان",
+         "آمَدَند"
+        ]
+       ],
+       "loesung": "مِهمانان آمَدَند."
+      },
+      {
+       "dir": "de2fa",
+       "de": "Ich habe drei Bücher.",
+       "teile": [
+        "مَن",
+        "سِه",
+        "کِتاب",
+        "دارَم"
+       ],
+       "extra": [
+        "کِتاب‌ها",
+        "دارَند"
+       ],
+       "ok": [
+        [
+         "مَن",
+         "سِه",
+         "کِتاب",
+         "دارَم"
+        ],
+        [
+         "سِه",
+         "کِتاب",
+         "دارَم"
+        ]
+       ],
+       "loesung": "مَن سِه کِتاب دارَم."
+      },
+      {
+       "dir": "de2fa",
+       "de": "Alle Freunde waren froh.",
+       "teile": [
+        "هَمه‌ی",
+        "دوستان",
+        "خوشحال",
+        "بودَند"
+       ],
+       "extra": [
+        "دوست",
+        "بود"
+       ],
+       "ok": [
+        [
+         "هَمه‌ی",
+         "دوستان",
+         "خوشحال",
+         "بودَند"
+        ]
+       ],
+       "loesung": "هَمه‌ی دوستان خوشحال بودَند."
+      },
+      {
+       "dir": "de2fa",
+       "de": "Niemand ist gekommen.",
+       "teile": [
+        "هیچ‌کَس",
+        "نیامَد"
+       ],
+       "extra": [
+        "آمَد",
+        "کَسی"
+       ],
+       "ok": [
+        [
+         "هیچ‌کَس",
+         "نیامَد"
+        ]
+       ],
+       "loesung": "هیچ‌کَس نیامَد."
+      },
+      {
+       "dir": "fa2de",
+       "fa": "او بیست و پَنج سال دارَد.",
+       "teile": [
+        "Er",
+        "ist",
+        "fünfundzwanzig",
+        "Jahre",
+        "alt",
+        "Sie"
+       ],
+       "extra": [
+        "hat"
+       ],
+       "ok": [
+        [
+         "er",
+         "ist",
+         "fünfundzwanzig",
+         "jahre",
+         "alt"
+        ],
+        [
+         "sie",
+         "ist",
+         "fünfundzwanzig",
+         "jahre",
+         "alt"
+        ]
+       ]
+      },
+      {
+       "dir": "fa2de",
+       "fa": "گُل‌ها روی میز هَستَند.",
+       "teile": [
+        "Die",
+        "Blumen",
+        "sind",
+        "auf",
+        "dem",
+        "Tisch"
+       ],
+       "extra": [
+        "Blume",
+        "ist"
+       ],
+       "ok": [
+        [
+         "die",
+         "blumen",
+         "sind",
+         "auf",
+         "dem",
+         "tisch"
+        ]
+       ]
+      }
+     ]
     }
    ]
   },
@@ -3789,6 +5117,28 @@
        "extra": [
         "نِمی‌نوشَد",
         "نَنوشیدَم"
+       ],
+       "ok": [
+        [
+         "مَن",
+         "هَر",
+         "روز",
+         "قَهوِه",
+         "نِمی‌نوشَم"
+        ],
+        [
+         "هَر",
+         "روز",
+         "مَن",
+         "قَهوِه",
+         "نِمی‌نوشَم"
+        ],
+        [
+         "هَر",
+         "روز",
+         "قَهوِه",
+         "نِمی‌نوشَم"
+        ]
        ]
       },
       {
@@ -3802,6 +5152,25 @@
        "extra": [
         "نِمی‌کُنَم",
         "نَکَرد"
+       ],
+       "ok": [
+        [
+         "او",
+         "صُبح‌ها",
+         "وَرزِش",
+         "نِمی‌کُنَد"
+        ],
+        [
+         "صُبح‌ها",
+         "او",
+         "وَرزِش",
+         "نِمی‌کُنَد"
+        ],
+        [
+         "صُبح‌ها",
+         "وَرزِش",
+         "نِمی‌کُنَد"
+        ]
        ]
       },
       {
@@ -3815,6 +5184,19 @@
        "extra": [
         "نَرَفتیم",
         "نِمی‌رَوید"
+       ],
+       "ok": [
+        [
+         "ما",
+         "با",
+         "اُتوبوس",
+         "نِمی‌رَویم"
+        ],
+        [
+         "با",
+         "اُتوبوس",
+         "نِمی‌رَویم"
+        ]
        ]
       },
       {
@@ -3828,6 +5210,19 @@
        "extra": [
         "نِمی‌کُنَد",
         "می‌کُنَند"
+       ],
+       "ok": [
+        [
+         "آنها",
+         "فارسی",
+         "صُحبَت",
+         "نِمی‌کُنَند"
+        ],
+        [
+         "فارسی",
+         "صُحبَت",
+         "نِمی‌کُنَند"
+        ]
        ]
       },
       {
@@ -3841,6 +5236,25 @@
        "extra": [
         "نِمی‌خوابَم",
         "نَخوابیدی"
+       ],
+       "ok": [
+        [
+         "تو",
+         "شَب‌ها",
+         "زود",
+         "نِمی‌خوابی"
+        ],
+        [
+         "شَب‌ها",
+         "تو",
+         "زود",
+         "نِمی‌خوابی"
+        ],
+        [
+         "شَب‌ها",
+         "زود",
+         "نِمی‌خوابی"
+        ]
        ]
       }
      ]
@@ -3938,6 +5352,214 @@
         "کَم",
         "جُمعه‌ها",
         "می‌کُنَند"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "s09u",
+     "typ": "uebersetzen",
+     "titel": "Übersetzen",
+     "anleitung": "Übersetze den Satz: Deutsch → Persisch oder Persisch → Deutsch. Tippe die Wörter in der richtigen Reihenfolge an – es gibt Wörter zu viel. Persisch: Subjekt und Zeitangabe dürfen die Plätze tauschen, das Subjekt darf oft auch wegfallen.",
+     "items": [
+      {
+       "dir": "de2fa",
+       "de": "Ich trinke jeden Tag Tee.",
+       "teile": [
+        "مَن",
+        "هَر",
+        "روز",
+        "چای",
+        "می‌نوشَم"
+       ],
+       "extra": [
+        "نوشیدَم",
+        "می‌نوشی"
+       ],
+       "ok": [
+        [
+         "مَن",
+         "هَر",
+         "روز",
+         "چای",
+         "می‌نوشَم"
+        ],
+        [
+         "هَر",
+         "روز",
+         "مَن",
+         "چای",
+         "می‌نوشَم"
+        ],
+        [
+         "هَر",
+         "روز",
+         "چای",
+         "می‌نوشَم"
+        ]
+       ],
+       "loesung": "مَن هَر روز چای می‌نوشَم."
+      },
+      {
+       "dir": "de2fa",
+       "de": "Wir gehen um acht Uhr zur Uni.",
+       "teile": [
+        "ما",
+        "ساعَتِ",
+        "هَشت",
+        "به",
+        "دانِشگاه",
+        "می‌رَویم"
+       ],
+       "extra": [
+        "رَفتیم",
+        "می‌رَوَند"
+       ],
+       "ok": [
+        [
+         "ما",
+         "ساعَتِ",
+         "هَشت",
+         "به",
+         "دانِشگاه",
+         "می‌رَویم"
+        ],
+        [
+         "ساعَتِ",
+         "هَشت",
+         "ما",
+         "به",
+         "دانِشگاه",
+         "می‌رَویم"
+        ],
+        [
+         "ساعَتِ",
+         "هَشت",
+         "به",
+         "دانِشگاه",
+         "می‌رَویم"
+        ]
+       ],
+       "loesung": "ما ساعَتِ هَشت به دانِشگاه می‌رَویم."
+      },
+      {
+       "dir": "de2fa",
+       "de": "Er isst nie Fleisch.",
+       "teile": [
+        "او",
+        "هیچ‌وَقت",
+        "گوشت",
+        "نِمی‌خورَد"
+       ],
+       "extra": [
+        "می‌خورَد",
+        "نِمی‌خورَم"
+       ],
+       "ok": [
+        [
+         "او",
+         "هیچ‌وَقت",
+         "گوشت",
+         "نِمی‌خورَد"
+        ],
+        [
+         "هیچ‌وَقت",
+         "گوشت",
+         "نِمی‌خورَد"
+        ]
+       ],
+       "loesung": "او هیچ‌وَقت گوشت نِمی‌خورَد."
+      },
+      {
+       "dir": "de2fa",
+       "de": "Wo arbeitest du?",
+       "teile": [
+        "تو",
+        "کُجا",
+        "کار",
+        "می‌کُنی"
+       ],
+       "extra": [
+        "کِی",
+        "می‌کُنَم"
+       ],
+       "ok": [
+        [
+         "تو",
+         "کُجا",
+         "کار",
+         "می‌کُنی"
+        ],
+        [
+         "کُجا",
+         "کار",
+         "می‌کُنی"
+        ]
+       ],
+       "loesung": "تو کُجا کار می‌کُنی؟"
+      },
+      {
+       "dir": "fa2de",
+       "fa": "کِلاس ساعَتِ نُه شُروع می‌شَوَد.",
+       "teile": [
+        "Der",
+        "Unterricht",
+        "beginnt",
+        "um",
+        "neun",
+        "Uhr",
+        "Um",
+        "der"
+       ],
+       "extra": [
+        "zehn"
+       ],
+       "ok": [
+        [
+         "der",
+         "unterricht",
+         "beginnt",
+         "um",
+         "neun",
+         "uhr"
+        ],
+        [
+         "um",
+         "neun",
+         "uhr",
+         "beginnt",
+         "der",
+         "unterricht"
+        ]
+       ]
+      },
+      {
+       "dir": "fa2de",
+       "fa": "ما جُمعه‌ها کار نِمی‌کُنیم.",
+       "teile": [
+        "Wir",
+        "arbeiten",
+        "freitags",
+        "nicht",
+        "Freitags",
+        "wir"
+       ],
+       "extra": [
+        "arbeitet"
+       ],
+       "ok": [
+        [
+         "wir",
+         "arbeiten",
+         "freitags",
+         "nicht"
+        ],
+        [
+         "freitags",
+         "arbeiten",
+         "wir",
+         "nicht"
+        ]
        ]
       }
      ]
@@ -4294,6 +5916,164 @@
         "کِی",
         "دارَد",
         "دوچَرخِه"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "s10u",
+     "typ": "uebersetzen",
+     "titel": "Übersetzen",
+     "anleitung": "Übersetze den Satz: Deutsch → Persisch oder Persisch → Deutsch. Tippe die Wörter in der richtigen Reihenfolge an – es gibt Wörter zu viel. Persisch: Subjekt und Zeitangabe dürfen die Plätze tauschen, das Subjekt darf oft auch wegfallen.",
+     "items": [
+      {
+       "dir": "de2fa",
+       "de": "Wann kommst du nach Hause zurück?",
+       "teile": [
+        "تو",
+        "کِی",
+        "به",
+        "خانِه",
+        "بَرمی‌گَردی"
+       ],
+       "extra": [
+        "کُجا",
+        "بَرمی‌گَردَم"
+       ],
+       "ok": [
+        [
+         "تو",
+         "کِی",
+         "به",
+         "خانِه",
+         "بَرمی‌گَردی"
+        ],
+        [
+         "کِی",
+         "به",
+         "خانِه",
+         "بَرمی‌گَردی"
+        ]
+       ],
+       "loesung": "تو کِی به خانِه بَرمی‌گَردی؟"
+      },
+      {
+       "dir": "de2fa",
+       "de": "Warum bist du müde?",
+       "teile": [
+        "چِرا",
+        "خَستِه",
+        "هَستی"
+       ],
+       "extra": [
+        "کِی",
+        "هَستَم"
+       ],
+       "ok": [
+        [
+         "چِرا",
+         "خَستِه",
+         "هَستی"
+        ]
+       ],
+       "loesung": "چِرا خَستِه هَستی؟"
+      },
+      {
+       "dir": "de2fa",
+       "de": "Wie viel kostet dieses Buch?",
+       "teile": [
+        "قیمَتِ",
+        "این",
+        "کِتاب",
+        "چِقَدر",
+        "اَست"
+       ],
+       "extra": [
+        "چَند",
+        "کُدام"
+       ],
+       "ok": [
+        [
+         "قیمَتِ",
+         "این",
+         "کِتاب",
+         "چِقَدر",
+         "اَست"
+        ]
+       ],
+       "loesung": "قیمَتِ این کِتاب چِقَدر اَست؟"
+      },
+      {
+       "dir": "de2fa",
+       "de": "Welches Zimmer gehört dir?",
+       "teile": [
+        "کُدام",
+        "اُتاق",
+        "مالِ",
+        "توست"
+       ],
+       "extra": [
+        "چه",
+        "اَست"
+       ],
+       "ok": [
+        [
+         "کُدام",
+         "اُتاق",
+         "مالِ",
+         "توست"
+        ]
+       ],
+       "loesung": "کُدام اُتاق مالِ توست؟"
+      },
+      {
+       "dir": "fa2de",
+       "fa": "کُجا زِندِگی می‌کُنید؟",
+       "teile": [
+        "Wo",
+        "wohnen",
+        "Sie",
+        "ihr",
+        "wohnt"
+       ],
+       "extra": [
+        "wann"
+       ],
+       "ok": [
+        [
+         "wo",
+         "wohnen",
+         "sie"
+        ],
+        [
+         "wo",
+         "wohnt",
+         "ihr"
+        ]
+       ]
+      },
+      {
+       "dir": "fa2de",
+       "fa": "چِرا دیر آمَدی؟",
+       "teile": [
+        "Warum",
+        "bist",
+        "du",
+        "spät",
+        "gekommen"
+       ],
+       "extra": [
+        "hast",
+        "wann"
+       ],
+       "ok": [
+        [
+         "warum",
+         "bist",
+         "du",
+         "spät",
+         "gekommen"
+        ]
        ]
       }
      ]
@@ -4759,6 +6539,28 @@
        "extra": [
         "نَآمَد",
         "نِمی‌آیَد"
+       ],
+       "ok": [
+        [
+         "دیروز",
+         "او",
+         "به",
+         "کِلاس",
+         "نیامَد"
+        ],
+        [
+         "او",
+         "دیروز",
+         "به",
+         "کِلاس",
+         "نیامَد"
+        ],
+        [
+         "دیروز",
+         "به",
+         "کِلاس",
+         "نیامَد"
+        ]
        ]
       },
       {
@@ -4773,6 +6575,28 @@
        "extra": [
         "نَکَردیم",
         "نِمی‌کُنید"
+       ],
+       "ok": [
+        [
+         "ما",
+         "شَب‌ها",
+         "فیلم",
+         "تَماشا",
+         "نِمی‌کُنیم"
+        ],
+        [
+         "شَب‌ها",
+         "ما",
+         "فیلم",
+         "تَماشا",
+         "نِمی‌کُنیم"
+        ],
+        [
+         "شَب‌ها",
+         "فیلم",
+         "تَماشا",
+         "نِمی‌کُنیم"
+        ]
        ]
       },
       {
@@ -4785,6 +6609,17 @@
        "extra": [
         "نیستَم",
         "یِک"
+       ],
+       "ok": [
+        [
+         "مَن",
+         "بَرادَر",
+         "نَدارَم"
+        ],
+        [
+         "بَرادَر",
+         "نَدارَم"
+        ]
        ]
       }
      ]

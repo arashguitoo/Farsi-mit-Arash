@@ -55,6 +55,10 @@
   .kacheln{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;direction:rtl;margin-top:12px}
   .kachel{border:2px solid var(--linie);background:#fff;border-radius:12px;padding:6px 14px;font-family:var(--fa);font-size:1.35rem;cursor:pointer;line-height:1.7;width:auto;height:auto;min-width:52px;min-height:52px;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center}
   .kachel:disabled{opacity:.25;cursor:default}
+  .kachel.de{font-family:var(--ui);font-size:1.1rem}
+  .bau.ltr,.kacheln.ltr{direction:ltr}
+  .de-satz{font-size:1.45rem;font-weight:800;line-height:1.4}
+  .ziel-sprache{font-size:.78rem;font-weight:800;color:var(--tinte2);text-transform:uppercase;letter-spacing:.05em;margin-top:6px}
   .bau .kachel{background:var(--lapis-hell);border-color:transparent}
   .bauwort{font-family:var(--fa);font-size:2.2rem;direction:rtl;min-height:1.6em}
   .paare{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
@@ -271,7 +275,7 @@
     $("#zurueck").onclick = zeichneWeg;
     $$("[data-auf]").forEach(b => b.onclick = () => { const a = s.aufgaben.find(x => x.id === b.dataset.auf), x = aSt(a.id); if (x && x.done) { if (!confirm("Diese Aufgabe noch einmal üben? Dein Ergebnis (erster Versuch) bleibt gespeichert.")) return; NOCHMAL = true; } starteAufgabe(s, a); });
   }
-  const TYP = { hoerwahl: "🎧 Hören", diktat: "🎧 Diktat", bildwahl: "🖼️ Wörter", wahl: "✏️ Grammatik", paare: "🔗 Zuordnen", salat: "🎧 Satz hören & bauen", bauen: "🧱 Satz umbauen", sort: "🗂️ Sortieren", text: "📖 Text" };
+  const TYP = { uebersetzen: "🔁 Übersetzen", hoerwahl: "🎧 Hören", diktat: "🎧 Diktat", bildwahl: "🖼️ Wörter", wahl: "✏️ Grammatik", paare: "🔗 Zuordnen", salat: "🎧 Satz hören & bauen", bauen: "🧱 Satz umbauen", sort: "🗂️ Sortieren", text: "📖 Text" };
   const typName = a => a.typ === "text" ? (a.hoeren ? "🎧 Hörtext" : "📖 Lesetext") : a.typ === "hoerwahl" && a.items[0] && a.items[0].bild ? "🎧 Hören & Bild" : TYP[a.typ] || a.typ;
   const anzahl = a => a.typ === "paare" ? a.items.reduce((s, p) => s + p.paare.length, 0) : a.items.length;
 
@@ -315,6 +319,7 @@
     else if (a.typ === "text") { buehne = textHtml(a) + `<div class="satz-fa" style="margin-top:8px">${luecke(it.q)}</div>`; unten = optionen(P.disp); }
     else if (a.typ === "salat" || a.typ === "diktat") { buehne = `<div class="hoerbox"><button data-hoer="1" title="anhören">🔊</button><button class="lang" data-langsam="1" title="langsam">🐢</button></div>`; unten = `<div id="bauwrap">${bauHtml()}</div>`; }
     else if (a.typ === "bauen") { buehne = `<div class="satz-fa">${esc(it.q)}</div>`; unten = `<div id="bauwrap">${bauHtml()}</div>`; }
+    else if (a.typ === "uebersetzen") { buehne = it.dir === "de2fa" ? `<div class="de-satz">🇩🇪 ${esc(it.de)}</div><div class="ziel-sprache">→ auf Persisch</div>` : `<div class="satz-fa">${esc(it.fa)} ${sayBtn(it.fa)}</div><div class="ziel-sprache">→ auf Deutsch</div>`; unten = `<div id="bauwrap">${bauHtml()}</div>`; }
     else if (a.typ === "paare") { buehne = ""; unten = `<div id="paarwrap">${paareHtml()}</div>`; }
     h += `<div class="buehne">${buehne}${unten}<div id="rueck"></div></div>`;
     app().innerHTML = h;
@@ -323,7 +328,7 @@
     const hoerText = a.typ === "hoerwahl" || a.typ === "salat" || a.typ === "diktat" ? it.fa : null;
     if (hoerText) { $$("[data-hoer]").forEach(b => b.onclick = () => spiele(hoerText)); $$("[data-langsam]").forEach(b => b.onclick = () => spiele(hoerText, true)); setTimeout(() => spiele(hoerText), 250); }
     $$("[data-o]").forEach(b => b.onclick = () => waehle(+b.dataset.o));
-    if (a.typ === "salat" || a.typ === "diktat" || a.typ === "bauen") verdrahteBau();
+    if (a.typ === "salat" || a.typ === "diktat" || a.typ === "bauen" || a.typ === "uebersetzen") verdrahteBau();
     if (a.typ === "paare") verdrahtePaare();
     if (a.typ === "text") verdrahteText(a);
   }
@@ -359,11 +364,11 @@
     return mischen(k, ME.id + "|" + RUN.a.id + "|" + RUN.item.idx + "|k");
   }
   function bauHtml() {
-    const it = RUN.a.items[RUN.item.idx], wort = RUN.a.typ === "diktat", K = kachelnVon(it);
+    const it = RUN.a.items[RUN.item.idx], wort = RUN.a.typ === "diktat", K = kachelnVon(it), de = it.dir === "fa2de", kc = de ? "kachel de" : "kachel";
     RUN.kacheln = K;
     const gebaut = RUN.bau.map(j => K.find(k => k.j === j));
-    return `<div class="bau ${wort ? "wort" : ""}" id="bau">${gebaut.length ? (wort ? `<div class="bauwort" data-bauweg="1">${esc(gebaut.map(k => k.t).join(""))}</div>` : gebaut.map((k, n) => `<button class="kachel" data-weg="${n}">${esc(k.t)}</button>`).join("")) : `<span class="leer">${wort ? "Tippe die Buchstaben in der richtigen Reihenfolge an." : "Tippe die Wörter in der richtigen Reihenfolge an."}</span>`}</div>
-      <div class="kacheln">${K.map(k => `<button class="kachel" data-k="${k.j}" ${RUN.bau.includes(k.j) ? "disabled" : ""}>${esc(k.t)}</button>`).join("")}</div>
+    return `<div class="bau ${wort ? "wort" : ""} ${de ? "ltr" : ""}" id="bau">${gebaut.length ? (wort ? `<div class="bauwort" data-bauweg="1">${esc(gebaut.map(k => k.t).join(""))}</div>` : gebaut.map((k, n) => `<button class="${kc}" data-weg="${n}">${esc(k.t)}</button>`).join("")) : `<span class="leer">${wort ? "Tippe die Buchstaben in der richtigen Reihenfolge an." : "Tippe die Wörter in der richtigen Reihenfolge an."}</span>`}</div>
+      <div class="kacheln ${de ? "ltr" : ""}">${K.map(k => `<button class="${kc}" data-k="${k.j}" ${RUN.bau.includes(k.j) ? "disabled" : ""}>${esc(k.t)}</button>`).join("")}</div>
       <div class="btnreihe" style="justify-content:center;margin-top:12px"><button class="btn zwei klein" id="loeschen">⌫ ${wort ? "letzten Buchstaben" : "letztes Wort"} weg</button><button class="btn" id="pruefen" ${RUN.bau.length ? "" : "disabled"}>✔ Prüfen</button></div>`;
   }
   function neuBau() { $("#bauwrap").innerHTML = bauHtml(); verdrahteBau(); }
@@ -375,11 +380,14 @@
     $("#pruefen").onclick = () => {
       if (RUN.antw) return; RUN.antw = true;
       const it = RUN.a.items[RUN.item.idx], K = RUN.kacheln, gebaut = RUN.bau.map(j => K.find(k => k.j === j).t);
-      const ok = gebaut.length === it.teile.length && gebaut.every((t, n) => norm(t) === norm(it.teile[n]));
+      const nn = it.dir === "fa2de" ? (x => String(x).toLowerCase().replace(/[.,!?]/g, "").trim()) : norm;
+      const varianten = it.ok || [it.teile];
+      const ok = varianten.some(v => v.length === gebaut.length && gebaut.every((t, n) => nn(t) === nn(v[n])));
       $$(".kachel").forEach(b => b.disabled = true); $("#pruefen").disabled = true; $("#loeschen").disabled = true;
       const trenner = RUN.a.typ === "diktat" ? "" : " ";
-      const ziel = RUN.a.typ === "diktat" ? it.fa : RUN.a.typ === "salat" ? it.fa : it.teile.join(" ");
-      werte(ok, gebaut.join(trenner), ziel, RUN.a.typ === "bauen" ? null : it.fa);
+      let ziel = RUN.a.typ === "diktat" ? it.fa : RUN.a.typ === "salat" ? it.fa : it.teile.join(" "), hoer = RUN.a.typ === "bauen" ? null : it.fa;
+      if (RUN.a.typ === "uebersetzen") { if (it.dir === "de2fa") { ziel = it.loesung; hoer = it.loesung; } else { ziel = it.teile.slice(0, it.ok[0].length).join(" ") + (/[؟?]$/.test(it.fa) ? "?" : "."); ziel = ziel[0].toUpperCase() + ziel.slice(1); hoer = null; } }
+      werte(ok, gebaut.join(trenner), ziel, hoer);
     };
   }
   /* Paare */
@@ -532,6 +540,7 @@
     if (a.typ === "paare") return { p: it.paare.map(p => p[0] + " – " + p[1]).join(" · "), l: "" };
     if (a.typ === "salat" || a.typ === "diktat") return { p: "🎧 " + it.fa, l: it.fa };
     if (a.typ === "bauen") return { p: it.q, l: it.teile.join(" ") };
+    if (a.typ === "uebersetzen") return it.dir === "de2fa" ? { p: it.de, l: it.loesung } : { p: it.fa, l: it.teile.slice(0, it.ok[0].length).join(" ") };
     if (a.typ === "sort") return { p: it.fa, l: a.kat[it.k] };
     if (a.typ === "bildwahl") return { p: it.e, l: it.o[0] };
     if (a.typ === "hoerwahl") return { p: "🎧 " + it.fa, l: it.o[0] };
