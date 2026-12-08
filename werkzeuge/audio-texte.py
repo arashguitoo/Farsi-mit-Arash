@@ -61,6 +61,11 @@ def sukun(seg):
         out.append(c)
         if c in KONS and i + 1 < len(seg) and seg[i + 1] in KONS + 'ءئؤ': out.append('\u0652')
     return ''.join(out)
+# Wörter, die die Sprachausgabe falsch liest: angezeigt bleibt das persische Wort, gesprochen wird die Ersatzform.
+# کیک: nur die Männerstimme spricht „cake“ richtig (Frauenstimme klingt falsch) → Texte mit کیک immer mit Männerstimme.
+KEYK = re.compile(r'(^|(?<=[\s«(]))کِ?یْ?ک(?=$|[\u064B-\u0652\u200c\s.،؟!:)»]|ه)')
+def nur_maenner(t): return bool(KEYK.search(t))
+def def_aussprache(t): return KEYK.sub('cake', t)
 def fuer_tts(t):
     """Nur in (teil-)vokalisierten Texten fehlende Vokale aus dem Wörterbuch ergänzen; End-ه immer markieren."""
     wb = woerterbuch_formen(); out = []; teilvok = bool(re.search('[' + HARAKAT + ']', t))
@@ -71,7 +76,7 @@ def fuer_tts(t):
         if teilvok and len(kern) >= 4 and not re.search('[' + HARAKAT + ']', kern) and kern in wb: kern = wb[kern]
         kern = '\u200c'.join(sukun(end_e(x)) for x in kern.split('\u200c'))
         out.append(vor + kern + nach)
-    return ''.join(out)
+    return def_aussprache(''.join(out))
 
 def sammeln():
     S = {}
@@ -82,6 +87,7 @@ def sammeln():
         if v is None:
             h = int(fnv(k), 16)
             v = ("W1", "M1")[h % 2] if len(k) < 16 else list(STIMMEN)[h % 6]
+        if nur_maenner(t) and v.startswith("W"): v = "M" + v[1]
         S[k] = (t, v)
     # 1) Detektiv-Fall mit festen Stimmen pro Person
     for x in json.loads(subprocess.check_output(["node", os.path.join(R, "werkzeuge/detektiv-texte.js")])): add(x["t"], x["v"])
