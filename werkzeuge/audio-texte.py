@@ -66,6 +66,39 @@ def sukun(seg):
 KEYK = re.compile(r'(^|(?<=[\s«(]))کِ?یْ?ک(?=$|[\u064B-\u0652\u200c\s.،؟!:)»]|ه)')
 def nur_maenner(t): return bool(KEYK.search(t))
 def def_aussprache(t): return KEYK.sub('cake', t)
+# Possessivendungen liest die Sprachausgabe schlecht → beim Sprechen abtrennen (Variante „C“, von Arash gewählt):
+#   خانه‌ام → خانه اَم · خانه‌مان → خانه مان · کِتابَم → کِتاب اَم · کِتابِمان → کِتاب ِمان · پِدَرَش → پِدَر اَش
+# Nur sicher erkennbare Fälle: nach stummem ه mit Halbabstand, sonst nur vokalisiert und nur bei Nomen/Adjektiven aus dem Wörterbuch.
+_NOM = None
+def nomen():
+    global _NOM
+    if _NOM is None:
+        _NOM = set()
+        for w in json.load(open(R + '/assets/woerterbuch/suche.json'))['w']:
+            if w[3] in ('Verben', 'Kleine Wörter', 'Wendungen') or ' ' in w[0]: continue
+            k = re.sub('[' + HARAKAT + ']', '', w[0])
+            if len(k) >= 2: _NOM.add(k)
+        _NOM -= {'هست', 'نیست', 'است'}
+        # Vergangenheitsstämme (رفت, دید, خورد …) sind keine Nomen-Stämme: رَفتَم = „ich ging“, nicht „mein …“
+        for w in json.load(open(R + '/assets/woerterbuch/suche.json'))['w']:
+            if w[3] != 'Verben': continue
+            inf = re.sub('[' + HARAKAT + ']', '', w[0]).split(' ')[-1]
+            if inf.endswith('ن') and len(inf) > 2:
+                st = inf[:-1]; _NOM -= {st, 'ن' + st, 'نی' + st[1:] if st.startswith('آ') else 'ن' + st}
+    return _NOM
+NACH_H = {'ام': 'اَم', 'ات': 'اَت', 'اش': 'اَش', 'مان': 'مان', 'تان': 'تان', 'شان': 'شان'}
+POSS = re.compile('^(.+?)(\u064E\u0652?م|\u064E\u0652?ت|\u064E\u0652?ش|\u0650مان|\u0650تان|\u0650شان)$')
+POSS_SPRICH = {'م': 'اَم', 'ت': 'اَت', 'ش': 'اَش', 'مان': 'ِمان', 'تان': 'ِتان', 'شان': 'ِشان'}
+def possessiv(kern):
+    teile = kern.split('\u200c')
+    if len(teile) == 2 and re.sub('[' + HARAKAT + ']', '', teile[0]).endswith('ه'):
+        end = re.sub('[' + HARAKAT + ']', '', teile[1])
+        if end in NACH_H: return teile[0] + ' ' + NACH_H[end]
+    m = POSS.match(kern)
+    if m and '\u200c' not in kern:
+        stamm = m.group(1); roh = re.sub('[' + HARAKAT + ']', '', stamm)
+        if roh in nomen(): return stamm + ' ' + POSS_SPRICH[re.sub('[' + HARAKAT + ']', '', m.group(2))]
+    return kern
 def fuer_tts(t):
     """Nur in (teil-)vokalisierten Texten fehlende Vokale aus dem Wörterbuch ergänzen; End-ه immer markieren."""
     wb = woerterbuch_formen(); out = []; teilvok = bool(re.search('[' + HARAKAT + ']', t))
@@ -74,7 +107,8 @@ def fuer_tts(t):
         if not m or not m.group(2): out.append(tok); continue
         vor, kern, nach = m.groups()
         if teilvok and len(kern) >= 4 and not re.search('[' + HARAKAT + ']', kern) and kern in wb: kern = wb[kern]
-        kern = '\u200c'.join(sukun(end_e(x)) for x in kern.split('\u200c'))
+        kern = possessiv(kern)
+        if ' ' not in kern: kern = '\u200c'.join(sukun(end_e(x)) for x in kern.split('\u200c'))
         out.append(vor + kern + nach)
     return def_aussprache(''.join(out))
 
