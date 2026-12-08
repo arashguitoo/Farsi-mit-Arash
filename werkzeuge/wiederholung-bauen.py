@@ -347,6 +347,13 @@ S.append({'id': 's12', 'icon': '🏁', 'titel': 'Abschluss-Check', 'fa': 'آزم
     A('s12d', 'salat', 'Hören: Satz bauen', 'Hör den Satz und tippe die Wörter in der richtigen Reihenfolge an.', salat('09-fragen.json', 3) + salat('08-alltag.json', 2))]})
 # „Ich habe einen Bruder“ verneint: مَن بَرادَر نَدارَم (ohne یِک) → یِک ist bewusst Ablenker.
 
+# Wörter mit schlechter Aussprache in der Sprachausgabe ersetzen (ohne den Zufall zu verändern)
+ERSATZ = {'آنها بَنّا نیستَند.': {'fa': 'آنها پِزِشک نیستَند.', 'teile': ['آنها', 'پِزِشک', 'نیستَند'], 'extra': ['هَستَند', 'نیستیم', 'پُلیس']}}
+for s_ in S:
+    for a_ in s_['aufgaben']:
+        if a_['typ'] == 'salat':
+            a_['items'] = [dict(ERSATZ[it['fa']]) if it['fa'] in ERSATZ else it for it in a_['items']]
+            for it in a_['items']: it['extra'] = [e if e != 'بَنّا' else 'آشپَز' for e in it['extra']]
 # Kanonische Reihenfolge für feste Antworten (درست/نادرست, را/—) + vollständiger Satz zum Vorlesen der Lösung
 for s_ in S:
     for a_ in s_['aufgaben']:

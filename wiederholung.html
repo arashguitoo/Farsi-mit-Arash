@@ -394,6 +394,7 @@
     const it = RUN.a.items[RUN.item.idx], st = RUN.paare;
     $$("[data-l]").forEach(b => b.onclick = () => { st.an = +b.dataset.l; $$("[data-l]").forEach(x => x.classList.toggle("an", +x.dataset.l === st.an)); spiele(it.paare[st.an][0]); });
     $$("[data-r]").forEach(b => b.onclick = () => {
+      spiele(it.paare[+b.dataset.r][1]);
       if (st.an == null) { b.classList.add("wackel"); setTimeout(() => b.classList.remove("wackel"), 400); toast("Tippe zuerst links ein Wort an."); return; }
       const k = +b.dataset.r;
       if (norm(it.paare[k][1]) === norm(it.paare[st.an][1])) { st.okL.push(st.an); st.okR.push(k); st.an = null; }
