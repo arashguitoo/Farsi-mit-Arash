@@ -375,6 +375,15 @@ Gruppenchat im WhatsApp-Stil für 2–8 Personen (oder allein). Wer dran ist, be
 - Firebase: `live/chat/{code}` (keine Regeländerung nötig).
 
 
+## 🔁 Große Wiederholung als Hausaufgabe (wiederholung.html)
+
+Selbstständige Wiederholung mit Fortschritt für die Lehrkraft. Konsole → „🔁 Wiederholung (HA)“ (`?leitung=1`): Wiederholung wählen, Abgabe (Standard: nächster Montag 10:00) → Code, QR, „📋 Text für die Gruppe kopieren“. TN: Code + Vorname (Fortschritt hängt am Vornamen → geht auch auf einem anderen Gerät weiter). Vorschau mit allem offen: `wiederholung.html?probe=1`.
+- **Inhalt:** `assets/wiederholung/a-l1-10.json` (Anfänger L1–L10, 12 Schritte, 58 Aufgaben, ~490 Items), gebaut mit **`python3 werkzeuge/wiederholung-bauen.py`** – handgeschriebene Aufgaben im Skript, Hör-Wortsalat/Diktat aus den Satzbau- bzw. Buchstabenkarten der Lektionen (fester Seed). Danach Audio erzeugen (`audio-texte.py`, `audio-erzeugen.py`; der Ordner ist eingetragen). Weitere Sets: neue JSON-Datei + Eintrag in `assets/wiederholung/index.json`.
+- **Aufgabentypen:** `hoerwahl` (Wort/Satz hören → Wort, Ziffer, Uhrzeit oder Bild), `diktat` (Wort hören → Buchstaben), `salat` (Satz hören → Wörter in Reihenfolge, mit Ablenkern), `bildwahl`, `wahl` (Lücke, richtige Form, Frage → Antwort), `paare` (Persisch ↔ Persisch), `bauen` (Satz lesen → umgeformt bauen, z. B. verneinen, Frage zur Antwort), `sort` (Kategorie), `text` (Lese- bzw. Hörtext mit Fragen; beim Hörtext erscheint der Text erst am Ende). Nur Persisch – keine Umschrift, keine Übersetzung; Anleitungen auf Deutsch. 🔊 / 🐢 (langsam) beliebig oft.
+- **Ablauf:** Schritte öffnen sich nacheinander; falsche Items kommen am Ende der Aufgabe noch einmal (gezählt wird der erste Versuch). Richtige Antwort steht in den Daten immer zuerst, die Seite mischt pro Person ohne Muster (nie zweimal hintereinander gleicher Platz); درست/نادرست und را/— in fester Reihenfolge.
+- **Leitung:** Matrix Person × Schritt (% erster Versuch, farbig; x/y = angefangen), Aufgaben, Ø, Verlauf (Quote je Schritt als Linie), Lernzeit, Tage bis zur Abgabe (Minuten je Tag), zuletzt aktiv; Klick → Fehler mit gegebener Antwort; Gruppe: Ø je Schritt und die 15 häufigsten Fehler.
+- **Daten:** `live/wiederholung/{code}` (Regeln `live/$spiel` genügen): `set`, `bis`, `spieler/{pid}/a/{aufgabe}` = `{i, q, r, f, sek, done}`, `tage/{JJJJ-MM-TT}` = Sekunden, `sek`, `last`.
+
 ## 🏆 Vokabel-Challenge (vokabel-challenge.html)
 
 Live-Duelle mit dem ganzen Wörterbuch (`assets/woerterbuch/suche.json`). Konsole → „🏆 Vokabel-Challenge“ (`?leitung=1`), Teilnehmende über `code.html` oder QR.

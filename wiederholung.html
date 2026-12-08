@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="de" translate="no" class="notranslate">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Große Wiederholung · Farsi-Lernpfad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+<style>
+  .wrap{max-width:900px}
+  .klein-h{font-size:.76rem;font-weight:800;color:var(--tinte2);text-transform:uppercase;letter-spacing:.05em;margin:16px 0 6px}
+  .balken{height:10px;border-radius:99px;background:var(--papier2);overflow:hidden}
+  .balken i{display:block;height:100%;background:var(--gruen);border-radius:99px;transition:width .5s}
+  /* Start / Weg */
+  .kopfkarte{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center}
+  .uhr{background:var(--papier2);border-radius:12px;padding:8px 12px;text-align:center;font-weight:800;line-height:1.2}
+  .uhr small{display:block;font-weight:400;font-size:.75rem;color:var(--tinte2)}
+  .ablauf{margin:8px 0 0;padding-left:20px}.ablauf li{margin:5px 0}
+  .weg{display:grid;gap:10px;margin-top:12px}
+  .schritt{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;background:#fff;border:1px solid var(--linie);border-radius:14px;padding:10px 14px;cursor:pointer;text-align:left;font:inherit;color:inherit;width:100%}
+  .schritt .ic{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.5rem;background:var(--papier2)}
+  .schritt .t{font-weight:800}.schritt .u{font-size:.82rem;color:var(--tinte2)}
+  .schritt .st{font-weight:800;font-size:.9rem;text-align:right;white-space:nowrap}
+  .schritt.fertig .ic{background:var(--gruen-hell)}.schritt.jetzt{border:2px solid var(--safran);box-shadow:0 4px 14px rgba(185,138,62,.15)}
+  .schritt.zu{opacity:.5;cursor:default}
+  .aufg-liste{display:grid;gap:8px;margin-top:10px}
+  .aufg{display:flex;justify-content:space-between;gap:10px;align-items:center;background:#fff;border:1px solid var(--linie);border-radius:12px;padding:9px 12px}
+  .aufg.fertig{background:var(--gruen-hell)}.aufg.zu{opacity:.5}
+  /* Übung */
+  .ueb-kopf{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:14px 0 6px;flex-wrap:wrap}
+  .anleitung{background:var(--lapis-hell);border-radius:12px;padding:9px 12px;margin-bottom:12px;font-size:.95rem}
+  .buehne{background:#fff;border:1px solid var(--linie);border-radius:18px;padding:18px 16px;text-align:center}
+  .gross-fa{font-family:var(--fa);direction:rtl;font-size:2rem;line-height:1.9;font-weight:600;color:var(--tinte)}
+  .satz-fa{font-family:var(--fa);direction:rtl;font-size:1.55rem;line-height:2;font-weight:600}
+  .luecke{display:inline-block;min-width:64px;border-bottom:3px solid var(--safran);margin:0 4px}
+  .emoji-gross{font-size:4.4rem;line-height:1.2}
+  .hoerbox{display:flex;gap:12px;justify-content:center;align-items:center;margin:6px 0}
+  .hoerbox button{border:0;background:var(--lapis-hell);border-radius:50%;width:72px;height:72px;font-size:2rem;cursor:pointer}
+  .hoerbox button.lang{width:54px;height:54px;font-size:1.5rem}
+  .opts{display:grid;gap:10px;margin-top:14px}
+  .opts.zwei{grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}
+  .opt2{border:2px solid var(--linie);background:#fff;border-radius:14px;padding:12px;font:inherit;cursor:pointer;min-height:58px;transition:.15s}
+  .opt2 .fa{font-size:1.45rem;font-weight:600;line-height:1.7}
+  .opt2.em{font-size:2.4rem}
+  .opt2:hover:not(:disabled){border-color:var(--lapis)}
+  .opt2.ok{border-color:var(--gruen);background:var(--gruen-hell)}.opt2.nein{border-color:var(--granat);background:var(--granat-hell)}
+  .opt2:disabled{cursor:default}
+  .bau{min-height:64px;border:2px dashed var(--linie);border-radius:14px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-start;direction:rtl;align-items:center;margin-top:12px;background:var(--papier)}
+  .bau.wort{justify-content:center}
+  .bau .leer{color:var(--tinte2);font-size:.85rem;direction:ltr;width:100%;text-align:center}
+  .kacheln{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;direction:rtl;margin-top:12px}
+  .kachel{border:2px solid var(--linie);background:#fff;border-radius:12px;padding:6px 12px;font-family:var(--fa);font-size:1.35rem;cursor:pointer;line-height:1.7}
+  .kachel:disabled{opacity:.25;cursor:default}
+  .bau .kachel{background:var(--lapis-hell);border-color:transparent}
+  .bauwort{font-family:var(--fa);font-size:2.2rem;direction:rtl;min-height:1.6em}
+  .paare{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+  .paare .sp{display:grid;gap:8px}
+  .pk{border:2px solid var(--linie);background:#fff;border-radius:12px;padding:8px;font-family:var(--fa);font-size:1.3rem;cursor:pointer;line-height:1.7}
+  .pk.an{border-color:var(--lapis);background:var(--lapis-hell)}.pk.ok{border-color:var(--gruen);background:var(--gruen-hell);cursor:default;opacity:.75}
+  .pk.wackel{animation:wackeln .35s;border-color:var(--granat)}
+  .rueck{border-radius:14px;padding:12px 14px;margin-top:12px;text-align:center}
+  .rueck.ok{background:var(--gruen-hell);border:2px solid var(--gruen)}.rueck.nein{background:var(--granat-hell);border:2px solid var(--granat)}
+  .rueck .fa{font-size:1.4rem;line-height:1.9}
+  .say{border:0;background:transparent;cursor:pointer;font-size:1.15rem}
+  .text-box{background:#fffdf7;border:1px solid #ece3cf;border-radius:14px;padding:12px 16px;text-align:right;direction:rtl;margin-bottom:12px;max-height:46vh;overflow:auto}
+  .ende .text-box{max-height:none}
+  .text-box p{font-family:var(--fa);font-size:1.3rem;line-height:2.1;margin:2px 0}
+  .satzknoepfe{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px}
+  .wdh{display:inline-block;background:var(--safran-hell);border-radius:99px;padding:2px 10px;font-size:.8rem;font-weight:800}
+  .ende{text-align:center}.ende .gross{font-size:3rem}
+  /* Leitung */
+  .lk-code{font-size:2.6rem;font-weight:800;letter-spacing:.15em;color:var(--lapis)}
+  .lk-grid{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center}
+  table.mat{border-collapse:separate;border-spacing:3px;font-size:.86rem;width:100%}
+  table.mat th{font-size:.78rem;color:var(--tinte2);font-weight:800;text-align:center;white-space:nowrap}
+  table.mat td{text-align:center;border-radius:8px;padding:5px 4px;white-space:nowrap}
+  table.mat td.n{text-align:left;font-weight:800}
+  td.z{cursor:pointer;background:var(--papier2);min-width:38px}
+  td.z.g{background:#cfe6d6}td.z.m{background:#f3e3bf}td.z.s{background:#efcfca}td.z.lauf{background:#fff;outline:2px dashed var(--lapis-hell)}
+  td.z.leer{color:#bbb;cursor:default}
+  .tage{display:inline-flex;gap:3px}.tage i{width:12px;height:12px;border-radius:3px;background:var(--papier2);display:inline-block}
+  .tage i.a1{background:#cfe6d6}.tage i.a2{background:#8fc4a1}.tage i.a3{background:var(--gruen)}
+  .fehlerliste{display:grid;gap:6px}
+  .fehlerliste .z{display:grid;grid-template-columns:1fr auto;gap:8px;background:#fff;border:1px solid var(--linie);border-radius:10px;padding:7px 10px;align-items:center}
+  .fehlerliste .fa{font-size:1.15rem}
+  .klassen-bars{display:grid;gap:5px}
+  .klassen-bars .z{display:grid;grid-template-columns:200px 1fr 50px;gap:8px;align-items:center;font-size:.86rem}
+  @media (max-width:640px){.kopfkarte,.lk-grid{grid-template-columns:1fr}.klassen-bars .z{grid-template-columns:120px 1fr 44px}}
+</style>
+</head>
+<body>
+<header class="kopf">
+  <div class="wrap">
+    <a href="index.html" class="medaillon" style="text-decoration:none">فا</a>
+    <div><h1 id="kopfTitel">🔁 Große Wiederholung</h1><div class="unter">Hausaufgabe · Farsi-Lernpfad</div></div>
+    <div class="rechts"><span class="kopf-btn" id="kopfInfo" style="background:transparent;border-color:transparent"></span></div>
+  </div>
+</header>
+<main class="wrap" style="padding-bottom:60px"><div id="app"><p class="muted" style="margin-top:30px">Lade …</p></div></main>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="assets/core.js"></script>
+<script src="assets/live-tools.js"></script>
+<script>
+(function () {
+  const F = window.FARSI, { $, $$, esc, toast } = F, LT = window.LIVE_TOOLS;
+  const qs = new URLSearchParams(location.search);
+  const LEITUNG = !!qs.get("leitung"), PROBE = !!qs.get("probe");
+  let CODE = (qs.get("code") || "").replace(/\D/g, "") || null;
+  const gRef = c => F.ref(`live/wiederholung/${c}`);
+  const app = () => $("#app");
+  let SET = null, G = null, ME = null, ST = null, ANS = { s: null, a: null }, LAST = 0;
+
+  /* ---------- Hilfen ---------- */
+  const hash = s => { let h = 2166136261; for (const c of String(s)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
+  function rng(seed) { let a = hash(seed); return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  const mischen = (arr, seed) => { const a = arr.slice(), r = typeof seed === "function" ? seed : rng(seed); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const lsGet = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
+  const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } };
+  const pidVon = n => "p_" + n.trim().toLowerCase().replace(/[.#$\[\]\/\s]+/g, "_").slice(0, 30);
+  const norm = s => String(s || "").replace(/[\u064B-\u0652\u0670]/g, "").replace(/[\s\u200c.،؟!:]+/g, "");
+  const arr = x => Array.isArray(x) ? x.filter(v => v != null) : x && typeof x === "object" ? Object.keys(x).sort((a, b) => a - b).map(k => x[k]) : [];
+  const heute = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+  const minTxt = s => s < 60 ? "<1 Min." : s < 3600 ? Math.round(s / 60) + " Min." : Math.floor(s / 3600) + " Std. " + Math.round((s % 3600) / 60) + " Min.";
+  const sayBtn = t => `<button class="say" data-say="${esc(t)}" title="vorlesen">🔊</button>`;
+  const istFa = s => /[\u0600-\u06FF]/.test(s);
+  const optHtml = s => istFa(s) ? `<span class="fa">${esc(s)}</span>` : `<b>${esc(s)}</b>`;
+  let AUDIO = null;
+  function spiele(text, langsam, fertig) {
+    try { if (AUDIO) { AUDIO.onended = null; AUDIO.pause(); } } catch (e) { }
+    const url = F.audioPfad(text);
+    if (!url) { F.sprich(text); return; }
+    const a = new Audio(url); AUDIO = a; a.playbackRate = langsam ? 0.72 : 1; try { a.preservesPitch = true; } catch (e) { }
+    if (fertig) a.onended = fertig;
+    a.play().catch(() => { if (!fertig) F.sprich(text); });
+  }
+  function verdrahteSay(el) { $$("[data-say]", el || document).forEach(b => b.onclick = e => { e.stopPropagation(); spiele(b.dataset.say); }); }
+  const SCHRITTE = () => SET.schritte;
+  const AUFGABEN = () => SET.schritte.flatMap(s => s.aufgaben.map(a => Object.assign({ schritt: s.id }, a)));
+  const RF = ["دُرُست", "نادُرُست"], FEST_RA = ["را", "—"];
+
+  /* Reihenfolge der Items und Platz der richtigen Antwort – pro Person fest (Seed), ohne Muster */
+  function plan(a, pid) {
+    const n = a.items.length, idx = [...Array(n).keys()];
+    const order = a.typ === "text" ? idx : mischen(idx, pid + "|" + a.id);
+    const r = rng(pid + "|" + a.id + "|pos"), pos = {}; let vorher = -1;
+    order.forEach(i => {
+      const it = a.items[i]; if (!it.o) return;
+      const fest = a.fest || (a.fest_rf && it.o.length === 2 && RF.every(x => it.o.includes(x)));
+      if (fest) { const kanon = it.o.length === 2 && RF.every(x => it.o.includes(x)) ? RF : FEST_RA; const disp = kanon.slice(); pos[i] = { disp, r: disp.indexOf(it.o[0]) }; return; }
+      const k = it.o.length; let p = Math.floor(r() * k); if (p === vorher) p = (p + 1 + Math.floor(r() * (k - 1))) % k; vorher = p;
+      const falsch = mischen(it.o.slice(1), r), disp = falsch.slice(); disp.splice(p, 0, it.o[0]);
+      pos[i] = { disp, r: p };
+    });
+    return { order, pos };
+  }
+  const PLAN = {};
+  const planFuer = a => PLAN[a.id] || (PLAN[a.id] = plan(a, ME.id));
+
+  /* ---------- Fortschritt ---------- */
+  const leerA = () => ({ i: 0, q: [], r: {}, f: {}, sek: 0, done: 0, wn: {} });
+  function aSt(aid) { const x = (ST.a || {})[aid]; if (!x) return null; x.q = arr(x.q); x.r = x.r || {}; x.f = x.f || {}; x.wn = x.wn || {}; return x; }
+  const fertigA = aid => !!(aSt(aid) || {}).done;
+  const schrittFertig = s => s.aufgaben.every(a => fertigA(a.id));
+  const schrittOffen = (s, i) => PROBE || i === 0 || SCHRITTE().slice(0, i).every(schrittFertig);
+  function quote(aids, st) {
+    let ok = 0, n = 0;
+    aids.forEach(aid => { const x = (st.a || {})[aid]; if (!x || !x.r) return; Object.values(x.r).forEach(v => { n++; if (v === 1) ok++; }); });
+    return n ? Math.round(100 * ok / n) : null;
+  }
+  function speichern(aid) {
+    const jetzt = Date.now(), dt = LAST ? Math.min(120, Math.round((jetzt - LAST) / 1000)) : 10; LAST = jetzt;
+    const x = ST.a[aid]; x.sek = (x.sek || 0) + dt;
+    ST.tage = ST.tage || {}; ST.tage[heute()] = (ST.tage[heute()] || 0) + dt;
+    ST.sek = (ST.sek || 0) + dt; ST.last = jetzt;
+    lsSet(lsKey(), ST);
+    if (CODE && !PROBE) {
+      const o = {}; o[`a/${aid}`] = x; o[`tage/${heute()}`] = ST.tage[heute()]; o.sek = ST.sek; o.last = jetzt;
+      gRef(CODE).child("spieler/" + ME.id).update(o).catch(() => toast("⚠️ Nicht gespeichert – bitte Internetverbindung prüfen."));
+    }
+  }
+  const lsKey = () => `farsi_wh_${CODE || "probe"}_${ME.id}`;
+
+  /* =====================================================================
+     TEILNEHMENDE
+     ===================================================================== */
+  function zeichneStart(meld) {
+    const name = lsGet("farsi_wh_name", "");
+    app().innerHTML = `<div class="karte" style="margin-top:20px;max-width:540px;margin-inline:auto;text-align:center">
+      <div style="font-size:3.2rem">🔁</div><h2 style="margin:4px 0 0">${esc(SET.titel)}</h2><div class="fa" style="font-size:1.3rem;color:var(--tinte2)">${esc(SET.fa)}</div>
+      <p>${esc(SET.beschreibung)}</p>
+      <p class="klein muted">Melde dich mit dem Code und deinem Vornamen an. Dein Fortschritt wird gespeichert – auch auf einem anderen Gerät (gleicher Code, gleicher Vorname).</p>
+      <div style="display:grid;gap:10px;max-width:280px;margin:14px auto 0">
+        <input class="feld" id="code" inputmode="numeric" maxlength="4" placeholder="Code" value="${esc(CODE || "")}" style="text-align:center;font-size:1.4rem;letter-spacing:.2em">
+        <input class="feld" id="name" maxlength="20" placeholder="Vorname" value="${esc(name)}" style="text-align:center;font-size:1.15rem">
+        <button class="btn" id="los">Los geht’s ➜</button></div>
+      <p class="klein" style="color:var(--granat);min-height:1.2em">${meld || ""}</p></div>`;
+    $("#los").onclick = () => beitreten($("#code").value.replace(/\D/g, ""), $("#name").value.trim());
+    $$("#code,#name").forEach(i => i.addEventListener("keydown", e => { if (e.key === "Enter") $("#los").click(); }));
+  }
+  async function beitreten(c, n) {
+    if (!/^\d{4}$/.test(c)) return zeichneStart("Der Code hat vier Ziffern.");
+    if (!n) return zeichneStart("Bitte gib deinen Vornamen ein.");
+    n = n.split(/\s+/)[0].slice(0, 20);
+    app().innerHTML = `<p class="muted" style="margin-top:30px">Verbinde …</p>`;
+    let g; try { g = (await F.mitTimeout(gRef(c).once("value"), 8000)).val(); } catch (e) { return zeichneStart("Keine Verbindung – bitte noch einmal versuchen."); }
+    if (!g || !g.phase) return zeichneStart("Diesen Code gibt es nicht.");
+    if (g.set !== SET.id) { try { SET = await F.ladeJSON("assets/wiederholung/" + g.set + ".json"); } catch (e) { return zeichneStart("Diese Hausaufgabe konnte nicht geladen werden."); } }
+    CODE = c; G = g; lsSet("farsi_wh_name", n); history.replaceState(null, "", "?code=" + c);
+    const id = pidVon(n), fb = (g.spieler || {})[id];
+    try { if (!fb) await gRef(c).child("spieler/" + id).set({ name: n, ts: Date.now() }); } catch (e) { return zeichneStart("Anmelden hat nicht geklappt – bitte noch einmal."); }
+    ME = { id, name: n };
+    const lok = lsGet(lsKey(), null);
+    ST = { a: Object.assign({}, (lok && lok.a) || {}, (fb && fb.a) || {}), tage: (fb && fb.tage) || (lok && lok.tage) || {}, sek: Math.max((fb && fb.sek) || 0, (lok && lok.sek) || 0) };
+    gRef(c).child("bis").on("value", s => { G.bis = s.val(); });
+    LT.verbindung(gRef(c).child("spieler/" + id));
+    $("#kopfInfo").textContent = "👤 " + n;
+    zeichneWeg();
+  }
+  function bisTxt() {
+    if (!G || !G.bis) return "";
+    const d = new Date(G.bis), rest = d - Date.now();
+    const tag = d.toLocaleDateString("de-DE", { weekday: "short", day: "numeric", month: "numeric" }) + ", " + d.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" });
+    if (rest <= 0) return `<div class="uhr">⏰ Abgabe war<small>${tag}</small></div>`;
+    const t = Math.floor(rest / 86400000), h = Math.floor(rest % 86400000 / 3600000);
+    return `<div class="uhr">⏳ noch ${t ? t + " Tag" + (t === 1 ? "" : "e") + " " : ""}${h} Std.<small>bis ${tag}</small></div>`;
+  }
+  function naechste() {
+    for (const [i, s] of SCHRITTE().entries()) { if (!schrittOffen(s, i)) return null; const a = s.aufgaben.find(x => !fertigA(x.id)); if (a) return { s, a }; }
+    return null;
+  }
+  function zeichneWeg() {
+    window.scrollTo(0, 0);
+    const alle = AUFGABEN(), fertig = alle.filter(a => fertigA(a.id)).length, n = naechste(), q = quote(alle.map(a => a.id), ST);
+    let h = `<div class="karte" style="margin-top:16px"><div class="kopfkarte"><div><h2 style="margin:0">${esc(SET.titel)}</h2><div class="fa" style="color:var(--tinte2);font-size:1.1rem">${esc(SET.fa)}</div></div>${bisTxt()}</div>
+      <div style="margin-top:12px"><div class="balken"><i style="width:${Math.round(100 * fertig / alle.length)}%"></i></div>
+      <div class="klein muted" style="display:flex;justify-content:space-between;margin-top:4px"><span>${fertig} von ${alle.length} Aufgaben</span><span>${q != null ? q + " % beim ersten Versuch richtig" : ""}${ST.sek ? " · " + minTxt(ST.sek) : ""}</span></div></div>
+      <details class="klein" ${fertig ? "" : "open"} style="margin-top:10px"><summary style="cursor:pointer;font-weight:800">ℹ️ So funktioniert die Wiederholung</summary><ol class="ablauf">
+        <li><b>12 Schritte</b> – einer nach dem anderen. Der nächste Schritt öffnet sich, wenn der vorige fertig ist. Plane etwa <b>20–25 Minuten pro Schritt</b> – am besten jeden Tag ein bis zwei Schritte.</li>
+        <li>Alles ist <b>nur auf Persisch</b>: ohne Umschrift und ohne Übersetzung. Die Anleitungen stehen auf Deutsch.</li>
+        <li>Bei Hörübungen kannst du so oft hören, wie du willst: 🔊 normal, 🐢 langsam.</li>
+        <li>Was du falsch hattest, kommt am Ende der Aufgabe <b>noch einmal</b>. Gezählt wird der erste Versuch – ehrlich üben lohnt sich!</li>
+        <li>Du kannst jederzeit aufhören. Alles wird gespeichert; deine Lehrkraft sieht deinen Fortschritt.</li>
+        <li>Der letzte Schritt ist ein <b>Abschluss-Check</b> – so siehst du, was schon sitzt.</li></ol></details>
+      ${n ? `<div class="btnreihe" style="margin-top:12px"><button class="btn safran" id="weiter">▶ ${fertig ? "Weitermachen" : "Anfangen"}: ${esc(n.s.icon + " " + n.a.titel)}</button></div>` : `<div class="rueck ok" style="margin-top:12px"><b>🎉 Alles geschafft!</b> Super – du hast die ganze Wiederholung abgeschlossen.</div>`}</div>
+      <div class="weg">${SCHRITTE().map((s, i) => {
+        const offen = schrittOffen(s, i), fe = schrittFertig(s), anz = s.aufgaben.filter(a => fertigA(a.id)).length, qq = quote(s.aufgaben.map(a => a.id), ST), jetzt = n && n.s.id === s.id;
+        return `<button class="schritt ${fe ? "fertig" : ""} ${jetzt ? "jetzt" : ""} ${offen ? "" : "zu"}" data-schritt="${s.id}" ${offen ? "" : "disabled"}><span class="ic">${offen ? s.icon : "🔒"}</span>
+          <span><span class="t">${i + 1}. ${esc(s.titel)} <span class="fa" style="font-weight:400;color:var(--tinte2)">${esc(s.fa)}</span></span><span class="u" style="display:block">${esc(s.lek)} · ${esc(s.thema)}</span></span>
+          <span class="st">${fe ? `✅${qq != null ? "<br><span class='klein muted'>" + qq + " %</span>" : ""}` : anz ? `${anz}/${s.aufgaben.length}` : offen ? "▶" : ""}</span></button>`; }).join("")}</div>`;
+    app().innerHTML = h;
+    if ($("#weiter")) $("#weiter").onclick = () => starteAufgabe(n.s, n.a);
+    $$("[data-schritt]").forEach(b => b.onclick = () => zeichneSchritt(SCHRITTE().find(s => s.id === b.dataset.schritt)));
+  }
+  function zeichneSchritt(s) {
+    window.scrollTo(0, 0);
+    const i = SCHRITTE().indexOf(s);
+    let h = `<div class="ueb-kopf"><button class="btn zwei klein" id="zurueck">← Übersicht</button><span class="klein muted">Schritt ${i + 1} von ${SCHRITTE().length}</span></div>
+      <div class="karte"><h2 style="margin:0">${s.icon} ${esc(s.titel)} <span class="fa" style="font-weight:400;color:var(--tinte2)">${esc(s.fa)}</span></h2><p class="muted" style="margin:4px 0 0">${esc(s.lek)} · ${esc(s.thema)}</p>
+      <div class="aufg-liste">${s.aufgaben.map((a, k) => { const x = aSt(a.id), offen = PROBE || k === 0 || fertigA(s.aufgaben[k - 1].id), q = x && x.done ? quote([a.id], ST) : null;
+        return `<div class="aufg ${x && x.done ? "fertig" : ""} ${offen ? "" : "zu"}"><span><b>${k + 1}. ${esc(a.titel)}</b><span class="klein muted" style="display:block">${typName(a)} · ${anzahl(a)} ${anzahl(a) === 1 ? "Aufgabe" : "Aufgaben"}</span></span>
+          ${x && x.done ? `<span>✅ ${q} % <button class="btn zwei klein" data-auf="${a.id}">nochmal</button></span>` : offen ? `<button class="btn klein" data-auf="${a.id}">${x && (x.i || x.q.length) ? "▶ weiter" : "▶ Start"}</button>` : "🔒"}</div>`; }).join("")}</div></div>`;
+    app().innerHTML = h;
+    $("#zurueck").onclick = zeichneWeg;
+    $$("[data-auf]").forEach(b => b.onclick = () => { const a = s.aufgaben.find(x => x.id === b.dataset.auf), x = aSt(a.id); if (x && x.done) { if (!confirm("Diese Aufgabe noch einmal üben? Dein Ergebnis (erster Versuch) bleibt gespeichert.")) return; NOCHMAL = true; } starteAufgabe(s, a); });
+  }
+  const TYP = { hoerwahl: "🎧 Hören", diktat: "🎧 Diktat", bildwahl: "🖼️ Wörter", wahl: "✏️ Grammatik", paare: "🔗 Zuordnen", salat: "🎧 Satz hören & bauen", bauen: "🧱 Satz umbauen", sort: "🗂️ Sortieren", text: "📖 Text" };
+  const typName = a => a.typ === "text" ? (a.hoeren ? "🎧 Hörtext" : "📖 Lesetext") : a.typ === "hoerwahl" && a.items[0] && a.items[0].bild ? "🎧 Hören & Bild" : TYP[a.typ] || a.typ;
+  const anzahl = a => a.typ === "paare" ? a.items.reduce((s, p) => s + p.paare.length, 0) : a.items.length;
+
+  /* ---------- Übung ---------- */
+  let RUN = null, NOCHMAL = false;
+  function starteAufgabe(s, a) {
+    let x = aSt(a.id);
+    if (!x || NOCHMAL) { const alt = x; x = leerA(); if (alt && NOCHMAL) { x.r = alt.r; x.f = alt.f; x.sek = alt.sek; x.done = alt.done; x.uebung = true; } ST.a[a.id] = x; }
+    NOCHMAL = false;
+    LAST = Date.now();
+    RUN = { s, a, plan: planFuer(a), item: null, antw: false, textGespielt: false };
+    naechstesItem();
+  }
+  function aktuellerIndex() {
+    const x = ST.a[RUN.a.id], P = RUN.plan;
+    if (x.i < P.order.length) return { idx: P.order[x.i], wdh: false };
+    if (x.q.length) return { idx: x.q[0], wdh: true };
+    return null;
+  }
+  function naechstesItem() {
+    const cur = aktuellerIndex();
+    if (!cur) return aufgabeFertig();
+    RUN.item = cur; RUN.antw = false; RUN.bau = []; RUN.paare = { an: null, okL: [], okR: [], fehler: 0 };
+    zeichneItem();
+  }
+  function kopfHtml() {
+    const a = RUN.a, x = ST.a[a.id], P = RUN.plan, gesamt = P.order.length, pos = Math.min(x.i + 1, gesamt);
+    return `<div class="ueb-kopf"><button class="btn zwei klein" id="zurueck">← ${esc(RUN.s.icon)} Schritt</button><span class="klein muted">${RUN.item.wdh ? `<span class="wdh">🔁 Wiederholung · noch ${x.q.length}</span>` : `${pos} / ${gesamt}`}</span></div>
+      <div class="balken" style="margin-bottom:10px"><i style="width:${Math.round(100 * Math.min(x.i, gesamt) / gesamt)}%"></i></div>
+      <h3 style="margin:4px 0 6px">${esc(a.titel)}</h3><div class="anleitung">${esc(a.anleitung)}</div>`;
+  }
+  function luecke(q) { return esc(q).replace(/…/g, `<span class="luecke">&nbsp;</span>`); }
+  function zeichneItem() {
+    const a = RUN.a, i = RUN.item.idx, it = a.items[i], P = RUN.plan.pos[i];
+    let h = kopfHtml(), buehne = "", unten = "";
+    const optionen = (disp, em) => `<div class="opts ${disp.length === 2 || em || disp.every(o => o.length < 14) ? "zwei" : ""}">${disp.map((o, j) => `<button class="opt2 ${em ? "em" : ""}" data-o="${j}">${em ? o : optHtml(o)}</button>`).join("")}</div>`;
+    if (a.typ === "hoerwahl") { buehne = `<div class="hoerbox"><button data-hoer="1" title="anhören">🔊</button><button class="lang" data-langsam="1" title="langsam">🐢</button></div>`; unten = optionen(P.disp, it.bild); }
+    else if (a.typ === "bildwahl") { buehne = `<div class="emoji-gross">${it.e}</div>`; unten = optionen(P.disp); }
+    else if (a.typ === "wahl") { buehne = it.q ? `<div class="satz-fa">${luecke(it.q)}</div>` : `<div class="muted">Welche Form ist richtig?</div>`; unten = optionen(P.disp); }
+    else if (a.typ === "sort") { buehne = `<div class="gross-fa">${esc(it.fa)}</div>`; unten = `<div class="opts zwei">${a.kat.map((k, j) => `<button class="opt2" data-o="${j}"><span class="fa">${esc(k)}</span></button>`).join("")}</div>`; }
+    else if (a.typ === "text") { buehne = textHtml(a) + `<div class="satz-fa" style="margin-top:8px">${luecke(it.q)}</div>`; unten = optionen(P.disp); }
+    else if (a.typ === "salat" || a.typ === "diktat") { buehne = `<div class="hoerbox"><button data-hoer="1" title="anhören">🔊</button><button class="lang" data-langsam="1" title="langsam">🐢</button></div>`; unten = `<div id="bauwrap">${bauHtml()}</div>`; }
+    else if (a.typ === "bauen") { buehne = `<div class="satz-fa">${esc(it.q)}</div>`; unten = `<div id="bauwrap">${bauHtml()}</div>`; }
+    else if (a.typ === "paare") { buehne = ""; unten = `<div id="paarwrap">${paareHtml()}</div>`; }
+    h += `<div class="buehne">${buehne}${unten}<div id="rueck"></div></div>`;
+    app().innerHTML = h;
+    $("#zurueck").onclick = () => { const s = RUN.s; RUN = null; zeichneSchritt(s); };
+    verdrahteSay(app());
+    const hoerText = a.typ === "hoerwahl" || a.typ === "salat" || a.typ === "diktat" ? it.fa : null;
+    if (hoerText) { $$("[data-hoer]").forEach(b => b.onclick = () => spiele(hoerText)); $$("[data-langsam]").forEach(b => b.onclick = () => spiele(hoerText, true)); setTimeout(() => spiele(hoerText), 250); }
+    $$("[data-o]").forEach(b => b.onclick = () => waehle(+b.dataset.o));
+    if (a.typ === "salat" || a.typ === "diktat" || a.typ === "bauen") verdrahteBau();
+    if (a.typ === "paare") verdrahtePaare();
+    if (a.typ === "text") verdrahteText(a);
+  }
+  /* Text (Lesen / Hören) */
+  function textHtml(a) {
+    const zeigen = !a.hoeren;
+    if (zeigen) return `<div class="text-box">${a.text.map(z => `<p>${esc(z)} ${sayBtn(z)}</p>`).join("")}</div><div class="btnreihe" style="justify-content:center"><button class="btn zwei klein" data-alles="1">▶ ganzen Text hören</button></div>`;
+    return `<div class="text-box" style="text-align:center;direction:ltr"><div style="font-size:2.4rem">🎧</div><div class="btnreihe" style="justify-content:center"><button class="btn" data-alles="1">▶ ganzen Text hören</button><button class="btn zwei" data-alles="0.72">🐢 langsam</button></div>
+      <div class="klein muted" style="margin-top:8px">oder Satz für Satz:</div><div class="satzknoepfe">${a.text.map((z, k) => `<button class="btn zwei klein" data-satz="${k}">🔊 ${k + 1}</button>`).join("")}</div>
+      <div class="klein muted" style="margin-top:6px">Der Text erscheint, wenn du alle Fragen beantwortet hast.</div></div>`;
+  }
+  function verdrahteText(a) {
+    $$("[data-alles]").forEach(b => b.onclick = () => { const langsam = b.dataset.alles !== "1"; let k = 0; const weiter = () => { if (k >= a.text.length) return; const z = a.text[k++]; spiele(z, langsam, () => setTimeout(weiter, 450)); }; weiter(); });
+    $$("[data-satz]").forEach(b => b.onclick = () => spiele(a.text[+b.dataset.satz]));
+    if (a.hoeren && !RUN.textGespielt && RUN.item.idx === 0 && ST.a[a.id].i === 0) { RUN.textGespielt = true; }
+  }
+  /* Auswahl */
+  function waehle(j) {
+    if (RUN.antw) return; RUN.antw = true;
+    const a = RUN.a, i = RUN.item.idx, it = a.items[i], P = RUN.plan.pos[i];
+    const richtigJ = a.typ === "sort" ? it.k : P.r, ok = j === richtigJ;
+    $$("[data-o]").forEach(b => { b.disabled = true; const k = +b.dataset.o; if (k === richtigJ) b.classList.add("ok"); else if (k === j) b.classList.add("nein"); });
+    const gewaehlt = a.typ === "sort" ? a.kat[j] : P.disp[j], loesung = a.typ === "sort" ? a.kat[it.k] : it.o[0];
+    let anzeige = loesung, hoer = null;
+    if (a.typ === "wahl" || a.typ === "text") { if (it.voll) anzeige = it.voll; hoer = anzeige; }
+    if (a.typ === "hoerwahl") { anzeige = it.fa; hoer = it.fa; }
+    if (a.typ === "bildwahl" || a.typ === "sort") { anzeige = a.typ === "sort" ? it.fa + " → " + loesung : loesung; hoer = a.typ === "sort" ? it.fa : loesung; }
+    werte(ok, gewaehlt, anzeige, hoer);
+  }
+  /* Bauen (Wortsalat, Diktat, Umformen) */
+  function kachelnVon(it) {
+    const k = it.teile.concat(it.extra || []).map((t, j) => ({ t, j }));
+    return mischen(k, ME.id + "|" + RUN.a.id + "|" + RUN.item.idx + "|k");
+  }
+  function bauHtml() {
+    const it = RUN.a.items[RUN.item.idx], wort = RUN.a.typ === "diktat", K = kachelnVon(it);
+    RUN.kacheln = K;
+    const gebaut = RUN.bau.map(j => K.find(k => k.j === j));
+    return `<div class="bau ${wort ? "wort" : ""}" id="bau">${gebaut.length ? (wort ? `<div class="bauwort" data-bauweg="1">${esc(gebaut.map(k => k.t).join(""))}</div>` : gebaut.map((k, n) => `<button class="kachel" data-weg="${n}">${esc(k.t)}</button>`).join("")) : `<span class="leer">${wort ? "Tippe die Buchstaben in der richtigen Reihenfolge an." : "Tippe die Wörter in der richtigen Reihenfolge an."}</span>`}</div>
+      <div class="kacheln">${K.map(k => `<button class="kachel" data-k="${k.j}" ${RUN.bau.includes(k.j) ? "disabled" : ""}>${esc(k.t)}</button>`).join("")}</div>
+      <div class="btnreihe" style="justify-content:center;margin-top:12px"><button class="btn zwei klein" id="loeschen">⌫ ${wort ? "letzten Buchstaben" : "letztes Wort"} weg</button><button class="btn" id="pruefen" ${RUN.bau.length ? "" : "disabled"}>✔ Prüfen</button></div>`;
+  }
+  function neuBau() { $("#bauwrap").innerHTML = bauHtml(); verdrahteBau(); }
+  function verdrahteBau() {
+    $$("[data-k]").forEach(b => b.onclick = () => { if (RUN.antw) return; RUN.bau.push(+b.dataset.k); neuBau(); });
+    $$("[data-weg]").forEach(b => b.onclick = () => { if (RUN.antw) return; RUN.bau.splice(+b.dataset.weg, 1); neuBau(); });
+    $$("[data-bauweg]").forEach(b => b.onclick = () => { if (RUN.antw) return; RUN.bau.pop(); neuBau(); });
+    $("#loeschen").onclick = () => { if (RUN.antw) return; RUN.bau.pop(); neuBau(); };
+    $("#pruefen").onclick = () => {
+      if (RUN.antw) return; RUN.antw = true;
+      const it = RUN.a.items[RUN.item.idx], K = RUN.kacheln, gebaut = RUN.bau.map(j => K.find(k => k.j === j).t);
+      const ok = gebaut.length === it.teile.length && gebaut.every((t, n) => norm(t) === norm(it.teile[n]));
+      $$(".kachel").forEach(b => b.disabled = true); $("#pruefen").disabled = true; $("#loeschen").disabled = true;
+      const trenner = RUN.a.typ === "diktat" ? "" : " ";
+      const ziel = RUN.a.typ === "diktat" ? it.fa : RUN.a.typ === "salat" ? it.fa : it.teile.join(" ");
+      werte(ok, gebaut.join(trenner), ziel, RUN.a.typ === "bauen" ? null : it.fa);
+    };
+  }
+  /* Paare */
+  function paareHtml() {
+    const it = RUN.a.items[RUN.item.idx], seed = ME.id + "|" + RUN.a.id + "|" + RUN.item.idx;
+    const L = mischen(it.paare.map((p, k) => k), seed + "L"), R = mischen(it.paare.map((p, k) => k), seed + "R"), st = RUN.paare;
+    return `<div class="paare"><div class="sp">${L.map(k => `<button class="pk ${st.okL.includes(k) ? "ok" : st.an === k ? "an" : ""}" data-l="${k}" ${st.okL.includes(k) ? "disabled" : ""}>${esc(it.paare[k][0])}</button>`).join("")}</div>
+      <div class="sp">${R.map(k => `<button class="pk ${st.okR.includes(k) ? "ok" : ""}" data-r="${k}" ${st.okR.includes(k) ? "disabled" : ""}>${esc(it.paare[k][1])}</button>`).join("")}</div></div>
+      <p class="klein muted" style="margin-bottom:0">${st.okL.length} von ${it.paare.length} gefunden${st.fehler ? ` · ${st.fehler} Fehler` : ""}</p>`;
+  }
+  function verdrahtePaare() {
+    const it = RUN.a.items[RUN.item.idx], st = RUN.paare;
+    $$("[data-l]").forEach(b => b.onclick = () => { st.an = +b.dataset.l; $$("[data-l]").forEach(x => x.classList.toggle("an", +x.dataset.l === st.an)); spiele(it.paare[st.an][0]); });
+    $$("[data-r]").forEach(b => b.onclick = () => {
+      if (st.an == null) { b.classList.add("wackel"); setTimeout(() => b.classList.remove("wackel"), 400); toast("Tippe zuerst links ein Wort an."); return; }
+      const k = +b.dataset.r;
+      if (norm(it.paare[k][1]) === norm(it.paare[st.an][1])) { st.okL.push(st.an); st.okR.push(k); st.an = null; }
+      else { st.fehler++; b.classList.add("wackel"); setTimeout(() => b.classList.remove("wackel"), 400); return; }
+      $("#paarwrap").innerHTML = paareHtml(); verdrahtePaare();
+      if (st.okL.length >= it.paare.length) { RUN.antw = true; werte(st.fehler === 0, st.fehler + " Fehler", null, null, true); }
+    });
+  }
+  /* Auswertung eines Items */
+  function werte(ok, gegeben, anzeige, hoer, paare) {
+    const a = RUN.a, x = ST.a[a.id], i = RUN.item.idx, erst = x.r[i] == null && !x.uebung;
+    if (erst) { x.r[i] = ok ? 1 : 0; if (!ok) x.f[i] = String(gegeben).slice(0, 120); }
+    if (RUN.item.wdh) { x.q.shift(); if (!ok) { x.wn[i] = (x.wn[i] || 0) + 1; if (x.wn[i] < 3) x.q.push(i); } }
+    else { x.i++; if (!ok) x.q.push(i); }
+    speichern(a.id);
+    try { navigator.vibrate && navigator.vibrate(ok ? 30 : [70, 40, 70]); } catch (e) { }
+    const r = $("#rueck");
+    const loesung = anzeige ? `<div class="${istFa(anzeige) ? "fa" : ""}" style="margin-top:4px">${esc(anzeige)} ${hoer ? sayBtn(hoer) : ""}</div>` : "";
+    r.innerHTML = ok ? `<div class="rueck ok"><b>✅ Richtig!</b>${paare ? "" : loesung}</div>` : `<div class="rueck nein"><b>${paare ? "Geschafft – mit " + esc(gegeben) + "." : "❌ Leider nicht. Richtig ist:"}</b>${paare ? `<div class="klein">Diese Paare kommen am Ende noch einmal.</div>` : loesung}<div class="btnreihe" style="justify-content:center;margin-top:10px"><button class="btn" id="naechst">Weiter ➜</button></div></div>`;
+    verdrahteSay(r);
+    if (!ok && hoer) setTimeout(() => spiele(hoer), 300);
+    if (ok) { if (hoer && (a.typ === "salat" || a.typ === "bauen")) { } setTimeout(() => { if (RUN && RUN.item && RUN.item.idx === i) naechstesItem(); }, a.typ === "paare" ? 900 : a.typ === "salat" || a.typ === "bauen" || a.typ === "diktat" ? 1300 : 850); }
+    else { $("#naechst").onclick = naechstesItem; $("#naechst").focus(); }
+  }
+  function aufgabeFertig() {
+    const a = RUN.a, s = RUN.s, x = ST.a[a.id], neu = !x.done;
+    x.done = x.done || Date.now(); delete x.uebung; speichern(a.id);
+    const q = quote([a.id], ST), sIdx = s.aufgaben.indexOf(a), weiterA = s.aufgaben[sIdx + 1], sF = schrittFertig(s), n = naechste();
+    window.scrollTo(0, 0);
+    let h = `<div class="karte ende" style="margin-top:20px"><div class="gross">${q >= 85 ? "🌟" : q >= 65 ? "👍" : "💪"}</div><h2 style="margin:4px 0">${esc(a.titel)} – fertig!</h2>
+      <p style="font-size:1.15rem">${q} % beim ersten Versuch richtig</p>
+      ${a.typ === "text" && a.hoeren ? `<div class="text-box" style="text-align:right">${a.text.map(z => `<p>${esc(z)} ${sayBtn(z)}</p>`).join("")}</div>` : ""}
+      ${sF && neu ? `<div class="rueck ok"><b>${s.icon} Schritt „${esc(s.titel)}“ abgeschlossen!</b>${s.check ? `<div>Abschluss-Check: <b>${quote(s.aufgaben.map(y => y.id), ST)} %</b></div>` : ""}</div>` : ""}
+      <div class="btnreihe" style="justify-content:center;margin-top:14px">${weiterA && !fertigA(weiterA.id) ? `<button class="btn safran" id="w1">▶ Weiter: ${esc(weiterA.titel)}</button>` : n ? `<button class="btn safran" id="w2">▶ Nächster Schritt: ${esc(n.s.icon + " " + n.s.titel)}</button>` : ""}
+      <button class="btn zwei" id="ueb">← Übersicht</button></div></div>`;
+    app().innerHTML = h; verdrahteSay(app());
+    if (sF && neu) konfetti();
+    if ($("#w1")) $("#w1").onclick = () => starteAufgabe(s, weiterA);
+    if ($("#w2")) $("#w2").onclick = () => starteAufgabe(n.s, n.a);
+    $("#ueb").onclick = zeichneWeg;
+    RUN = null;
+  }
+  function konfetti() { const k = document.createElement("div"); k.style.cssText = "position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden"; const f = ["#2F5D62", "#B98A3E", "#3C7A55", "#A5483F", "#7aa6c2"]; for (let i = 0; i < 60; i++) { const s = document.createElement("i"); s.style.cssText = `position:absolute;top:-10px;left:${Math.random() * 100}%;width:8px;height:12px;background:${f[i % f.length]};border-radius:2px;transition:transform 2.6s ease-in,opacity 2.6s;`; k.appendChild(s); requestAnimationFrame(() => requestAnimationFrame(() => { s.style.transform = `translateY(${window.innerHeight + 40}px) rotate(${Math.random() * 720}deg)`; s.style.opacity = ".2"; })); } document.body.appendChild(k); setTimeout(() => k.remove(), 2900); }
+
+  /* =====================================================================
+     LEITUNG
+     ===================================================================== */
+  function naechsterMontag() { const d = new Date(); d.setDate(d.getDate() + ((8 - d.getDay()) % 7 || 7)); d.setHours(10, 0, 0, 0); return d; }
+  const dtLocal = d => { const p = n => String(n).padStart(2, "0"); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`; };
+  async function startLeitung() {
+    $("#kopfTitel").textContent = "🔁 Große Wiederholung – Leitung";
+    firebase.auth().onAuthStateChanged(async u => {
+      if (!u) { app().innerHTML = `<div class="karte" style="margin-top:20px"><h2>Nur für Lehrkräfte</h2><p>Bitte zuerst in der <a href="konsole.html">Konsole</a> anmelden.</p></div>`; return; }
+      if (CODE) return hoereLeitung(CODE);
+      let idx = { sets: [] }; try { idx = await F.ladeJSON("assets/wiederholung/index.json"); } catch (e) { }
+      const alt = lsGet("farsi_wh_lk", []);
+      app().innerHTML = `<div class="karte" style="margin-top:18px"><h2 style="margin-top:0">🔁 Wiederholung als Hausaufgabe</h2>
+        <p>Selbstständige Wiederholung Schritt für Schritt – ohne Umschrift und Übersetzung, mit Hörübungen (Wort hören, Diktat, Satz hören und aus dem Wortsalat bauen, Hörtext). Du siehst live, wer wie weit ist, die Quote beim ersten Versuch pro Schritt, die Entwicklung, die Lernzeit pro Tag und alle Fehler.</p>
+        <div class="klein-h">Wiederholung</div><select class="feld" id="set">${idx.sets.map(s => `<option value="${s.id}">${esc(s.titel)} – ${esc(s.kurs)}</option>`).join("")}</select>
+        <div class="klein-h">Abgabe bis</div><input class="feld" type="datetime-local" id="bis" value="${dtLocal(naechsterMontag())}" style="max-width:260px">
+        <div class="btnreihe" style="margin-top:14px"><button class="btn" id="neu">➕ Hausaufgabe anlegen</button><a class="btn zwei" href="wiederholung.html?probe=1" target="_blank">👀 Selbst ausprobieren (alles offen)</a></div>
+        ${alt.length ? `<div class="klein-h">Frühere</div>${alt.map(x => `<div><a href="?leitung=1&code=${x.c}">Code ${x.c}</a> <span class="klein muted">· ${esc(x.t || "")} · ${new Date(x.ts).toLocaleDateString("de-DE")}</span></div>`).join("")}` : ""}</div>`;
+      $("#neu").onclick = async () => {
+        const set = $("#set").value, bis = $("#bis").value ? new Date($("#bis").value).getTime() : null, titel = (idx.sets.find(s => s.id === set) || {}).titel || "";
+        $("#neu").disabled = true;
+        try { const c = await LT.neueRunde(gRef, { erstellt: Date.now(), phase: "spiel", set, bis, titel }); lsSet("farsi_wh_lk", [{ c, ts: Date.now(), t: titel }].concat(alt).slice(0, 12)); location.href = "?leitung=1&code=" + c; }
+        catch (e) { $("#neu").disabled = false; toast("Das hat nicht geklappt: " + (e.message || e)); }
+      };
+    });
+  }
+  let DETAIL = null;
+  function hoereLeitung(c) {
+    gRef(c).on("value", async s => {
+      G = s.val();
+      if (!G) { app().innerHTML = `<div class="karte" style="margin-top:20px">Diesen Code gibt es nicht.</div>`; return; }
+      if (G.set && G.set !== SET.id) { try { SET = await F.ladeJSON("assets/wiederholung/" + G.set + ".json"); } catch (e) { } }
+      if (document.activeElement && /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) return;
+      zeichneLeitung();
+    });
+  }
+  const klasse = q => q == null ? "" : q >= 85 ? "g" : q >= 65 ? "m" : "s";
+  function tageReihe(sp) {
+    const start = new Date(G.erstellt); start.setHours(0, 0, 0, 0);
+    const ende = G.bis ? new Date(G.bis) : new Date(start.getTime() + 6 * 86400000), out = [];
+    for (let d = new Date(start); d <= ende && out.length < 14; d.setDate(d.getDate() + 1)) {
+      const k = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"), sek = ((sp.tage || {})[k]) || 0;
+      out.push(`<i class="${sek > 1800 ? "a3" : sek > 600 ? "a2" : sek > 0 ? "a1" : ""}" title="${d.toLocaleDateString("de-DE", { weekday: "short", day: "numeric", month: "numeric" })}: ${sek ? minTxt(sek) : "–"}"></i>`);
+    }
+    return `<span class="tage">${out.join("")}</span>`;
+  }
+  function verlauf(sp) {
+    const pts = SCHRITTE().map(s => s.aufgaben.every(a => ((sp.a || {})[a.id] || {}).done) ? quote(s.aufgaben.map(a => a.id), sp) : null);
+    const w = 110, h = 26, xs = i => 4 + i * (w - 8) / (pts.length - 1), ys = q => h - 3 - (q / 100) * (h - 6);
+    const p = pts.map((q, i) => q == null ? null : [xs(i), ys(q)]).filter(Boolean);
+    if (!p.length) return `<span class="muted">–</span>`;
+    return `<svg width="${w}" height="${h}" style="vertical-align:middle"><line x1="4" x2="${w - 4}" y1="${ys(85)}" y2="${ys(85)}" stroke="#cfe6d6" stroke-dasharray="3 3"/>${p.length > 1 ? `<polyline fill="none" stroke="var(--lapis)" stroke-width="2" points="${p.map(x => x.join(",")).join(" ")}"/>` : ""}${p.map(x => `<circle cx="${x[0]}" cy="${x[1]}" r="2.6" fill="var(--lapis)"/>`).join("")}</svg>`;
+  }
+  function zeichneLeitung() {
+    const SPL = G.spieler || {}, url = location.origin + location.pathname + "?code=" + CODE, A = AUFGABEN();
+    const ids = Object.keys(SPL).filter(id => SPL[id] && SPL[id].name).sort((x, y) => (SPL[x].ts || 0) - (SPL[y].ts || 0));
+    const bisD = G.bis ? new Date(G.bis) : null;
+    let h = `<div class="karte" style="margin-top:16px"><div class="lk-grid"><div><div class="klein muted">${esc(SET.titel)} · Code für die Teilnehmenden</div><div class="lk-code">${CODE}</div>
+        <div class="klein" style="word-break:break-all">${esc(url)}</div>
+        <div class="btnreihe" style="margin-top:8px"><button class="btn zwei klein" id="kopie">📋 Text für die Gruppe kopieren</button><a class="btn zwei klein" href="wiederholung.html?probe=1" target="_blank">👀 Vorschau</a></div>
+        <div style="margin-top:10px"><label class="klein">📌 Abgabe bis: <input class="feld" type="datetime-local" id="bis" style="max-width:230px;padding:4px 8px" value="${bisD ? dtLocal(bisD) : ""}"></label></div></div><div id="qr"></div></div></div>`;
+    h += `<div class="karte" style="margin-top:12px;overflow:auto"><h3 style="margin-top:0">📊 Fortschritt (${ids.length} TN)</h3>`;
+    if (!ids.length) h += `<p class="muted">Noch niemand dabei. Schick den Code an die Gruppe!</p>`;
+    else {
+      h += `<table class="mat"><tr><th style="text-align:left">Name</th>${SCHRITTE().map((s, i) => `<th title="${esc(s.titel)}">${i + 1}<br>${s.icon}</th>`).join("")}<th>Aufgaben</th><th>Ø 1. Versuch</th><th>Verlauf</th><th>Lernzeit</th><th>Tage</th><th>zuletzt</th></tr>`;
+      ids.forEach(id => {
+        const sp = SPL[id], fertig = A.filter(a => ((sp.a || {})[a.id] || {}).done).length, q = quote(A.map(a => a.id), sp);
+        h += `<tr><td class="n">${esc(sp.name)}</td>${SCHRITTE().map(s => {
+          const fe = s.aufgaben.filter(a => ((sp.a || {})[a.id] || {}).done).length, begonnen = s.aufgaben.some(a => (sp.a || {})[a.id]);
+          if (!begonnen) return `<td class="z leer">·</td>`;
+          const qq = quote(s.aufgaben.map(a => a.id), sp);
+          return fe === s.aufgaben.length ? `<td class="z ${klasse(qq)}" data-d="${id}|${s.id}" title="${esc(s.titel)}: ${qq} %">${qq}</td>` : `<td class="z lauf" data-d="${id}|${s.id}" title="${esc(s.titel)}: ${fe}/${s.aufgaben.length} Aufgaben">${fe}/${s.aufgaben.length}</td>`;
+        }).join("")}<td>${fertig}/${A.length}</td><td><b>${q != null ? q + " %" : "–"}</b></td><td>${verlauf(sp)}</td><td>${sp.sek ? minTxt(sp.sek) : "–"}</td><td>${tageReihe(sp)}</td><td class="klein muted">${sp.last ? new Date(sp.last).toLocaleString("de-DE", { weekday: "short", hour: "2-digit", minute: "2-digit" }) : "–"}</td></tr>`;
+      });
+      h += `</table><p class="klein muted">Zahl = % richtig beim ersten Versuch (grün ≥ 85, gelb ≥ 65, rot darunter) · x/y = Schritt angefangen · antippen = Fehler ansehen · Verlauf = Quote je abgeschlossenem Schritt (gestrichelt: 85 %) · Tage: ein Kästchen pro Tag bis zur Abgabe (hell &lt; 10 Min., mittel &lt; 30 Min., dunkel ≥ 30 Min.)</p>`;
+    }
+    h += `</div><div id="detail"></div>`;
+    if (ids.length) h += klassenHtml(ids);
+    app().innerHTML = h;
+    try { new QRCode($("#qr"), { text: url, width: 140, height: 140 }); } catch (e) { }
+    $("#kopie").onclick = () => {
+      const bis = G.bis ? new Date(G.bis).toLocaleString("de-DE", { weekday: "long", day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit" }) : "";
+      const t = `🔁 Hausaufgabe: ${SET.titel}${bis ? " – bis " + bis : ""}\n${url}\nCode: ${CODE} – mit deinem Vornamen anmelden.\n\nSo geht's:\n• 12 Schritte, einer nach dem anderen (je ca. 20–25 Min.) – am besten jeden Tag ein bis zwei Schritte.\n• Alles nur auf Persisch, ohne Umschrift und Übersetzung – mit vielen Hörübungen (🔊 so oft du willst, 🐢 langsam).\n• Fehler kommen am Ende jeder Aufgabe noch einmal. Gezählt wird der erste Versuch.\n• Du kannst jederzeit aufhören und später weitermachen (gleicher Code, gleicher Vorname – auch auf einem anderen Gerät).\n• Zum Schluss gibt es einen Abschluss-Check.\nViel Erfolg! 🙂`;
+      (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast("📋 Kopiert!")).catch(() => prompt("Bitte kopieren:", t));
+    };
+    $("#bis").onchange = e => gRef(CODE).child("bis").set(e.target.value ? new Date(e.target.value).getTime() : null).then(() => toast("📌 Abgabe gespeichert"));
+    $$("[data-d]").forEach(z => z.onclick = () => { DETAIL = z.dataset.d; zeigeDetail(); $("#detail").scrollIntoView({ behavior: "smooth", block: "start" }); });
+    if (DETAIL) zeigeDetail();
+  }
+  function itemText(a, it) {
+    if (a.typ === "paare") return { p: it.paare.map(p => p[0] + " – " + p[1]).join(" · "), l: "" };
+    if (a.typ === "salat" || a.typ === "diktat") return { p: "🎧 " + it.fa, l: it.fa };
+    if (a.typ === "bauen") return { p: it.q, l: it.teile.join(" ") };
+    if (a.typ === "sort") return { p: it.fa, l: a.kat[it.k] };
+    if (a.typ === "bildwahl") return { p: it.e, l: it.o[0] };
+    if (a.typ === "hoerwahl") return { p: "🎧 " + it.fa, l: it.o[0] };
+    return { p: it.q || "(Welche Form?)", l: it.o[0] };
+  }
+  function zeigeDetail() {
+    const [id, sid] = DETAIL.split("|"), sp = (G.spieler || {})[id], s = SCHRITTE().find(x => x.id === sid);
+    if (!sp || !s) return;
+    let h = `<div class="karte" style="margin-top:12px"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><h3 style="margin:0">${s.icon} ${esc(s.titel)} – ${esc(sp.name)}</h3><button class="btn zwei klein" id="dzu">schließen</button></div>`;
+    s.aufgaben.forEach(a => {
+      const x = (sp.a || {})[a.id]; if (!x) { h += `<div class="klein-h">${esc(a.titel)}</div><p class="muted klein">noch nicht begonnen</p>`; return; }
+      const q = quote([a.id], sp), f = x.f || {}, r = x.r || {};
+      const falsch = Object.keys(r).filter(k => r[k] === 0);
+      h += `<div class="klein-h">${esc(a.titel)} · ${x.done ? (q + " % beim ersten Versuch") : "läuft"} · ${minTxt(x.sek || 0)}</div>`;
+      if (!falsch.length) { h += `<p class="klein" style="margin:0">${x.done ? "✅ alles beim ersten Versuch richtig" : "bisher keine Fehler"}</p>`; return; }
+      h += `<div class="fehlerliste">${falsch.map(k => { const it = a.items[k]; if (!it) return ""; const t = itemText(a, it);
+        return `<div class="z"><div><div class="${istFa(t.p) ? "fa" : ""}">${esc(t.p)}</div>${t.l ? `<div class="klein">richtig: <span class="fa">${esc(t.l)}</span></div>` : ""}</div><div class="klein" style="color:var(--granat);text-align:right">gegeben:<br><span class="${istFa(f[k] || "") ? "fa" : ""}">${esc(f[k] || "?")}</span></div></div>`; }).join("")}</div>`;
+    });
+    $("#detail").innerHTML = h + `</div>`;
+    $("#dzu").onclick = () => { DETAIL = null; $("#detail").innerHTML = ""; };
+  }
+  function klassenHtml(ids) {
+    const SPL = G.spieler;
+    let h = `<div class="karte" style="margin-top:12px"><h3 style="margin-top:0">👥 Die Gruppe</h3><div class="klein-h">Ø richtig beim ersten Versuch je Schritt</div><div class="klassen-bars">`;
+    SCHRITTE().forEach((s, i) => {
+      const qs = ids.map(id => quote(s.aufgaben.map(a => a.id), SPL[id])).filter(q => q != null), q = qs.length ? Math.round(qs.reduce((a, b) => a + b, 0) / qs.length) : null;
+      h += `<div class="z"><span>${i + 1}. ${s.icon} ${esc(s.titel)}</span><div class="balken"><i style="width:${q || 0}%;background:${q == null ? "transparent" : q >= 85 ? "var(--gruen)" : q >= 65 ? "var(--safran)" : "var(--granat)"}"></i></div><b>${q != null ? q + " %" : "–"}</b></div>`;
+    });
+    h += `</div>`;
+    const F_ = [];
+    AUFGABEN().forEach(a => a.items.forEach((it, k) => {
+      let n = 0, falsch = 0; const geg = {};
+      ids.forEach(id => { const x = ((SPL[id].a || {})[a.id]) || {}; const r = (x.r || {})[k]; if (r == null) return; n++; if (r === 0) { falsch++; const g = (x.f || {})[k]; if (g) geg[g] = (geg[g] || 0) + 1; } });
+      if (falsch) F_.push({ a, it, n, falsch, geg: Object.entries(geg).sort((x, y) => y[1] - x[1])[0] });
+    }));
+    F_.sort((x, y) => y.falsch - x.falsch || y.falsch / y.n - x.falsch / x.n);
+    if (F_.length) {
+      h += `<div class="klein-h">Häufigste Fehler – gut für den Unterricht</div><div class="fehlerliste">${F_.slice(0, 15).map(e => { const t = itemText(e.a, e.it);
+        return `<div class="z"><div><div class="klein muted">${esc(e.a.titel)}</div><div class="${istFa(t.p) ? "fa" : ""}">${esc(t.p)}</div>${t.l ? `<div class="klein">richtig: <span class="fa">${esc(t.l)}</span>${e.geg ? ` · oft gewählt: <span class="fa">${esc(e.geg[0])}</span>` : ""}</div>` : ""}</div><div style="color:var(--granat);font-weight:800;text-align:right">${e.falsch}/${e.n}<div class="klein muted">falsch</div></div></div>`; }).join("")}</div>`;
+    }
+    return h + `</div>`;
+  }
+
+  window.WH = { get RUN() { return RUN; }, get ST() { return ST; }, get SET() { return SET; } };
+  /* ---------- Start ---------- */
+  F.initFB();
+  F.ladeJSON("assets/wiederholung/a-l1-10.json").then(d => {
+    SET = d;
+    if (LEITUNG) return startLeitung();
+    if (PROBE) { $("#kopfInfo").textContent = "👀 Vorschau – alles offen, nichts wird gespeichert"; CODE = null; ME = { id: "probe", name: "Vorschau" }; ST = lsGet(lsKey(), null) || { a: {}, tage: {}, sek: 0 }; G = null; return zeichneWeg(); }
+    zeichneStart();
+    const n = lsGet("farsi_wh_name", ""); if (CODE && n) beitreten(CODE, n);
+  }).catch(e => { app().innerHTML = `<div class="karte" style="margin-top:20px">Konnte die Wiederholung nicht laden.<br><span class="klein muted">${esc(e.message || e)}</span></div>`; });
+})();
+</script>
+</body>
+</html>
