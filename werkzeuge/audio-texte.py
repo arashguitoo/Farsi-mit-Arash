@@ -99,6 +99,8 @@ def possessiv(kern):
         stamm = m.group(1); roh = re.sub('[' + HARAKAT + ']', '', stamm)
         if roh in nomen(): return stamm + ' ' + POSS_SPRICH[re.sub('[' + HARAKAT + ']', '', m.group(2))]
     return kern
+# Feste Sprechformen einzelner Wörter (unvokalisiert → so wird gesprochen), von Arash per Hörprobe gewählt
+AUSSPRACHE = {'پانزده': 'پانزده', 'هفده': 'هفده'}
 def fuer_tts(t):
     """Nur in (teil-)vokalisierten Texten fehlende Vokale aus dem Wörterbuch ergänzen; End-ه immer markieren."""
     wb = woerterbuch_formen(); out = []; teilvok = bool(re.search('[' + HARAKAT + ']', t))
@@ -106,6 +108,8 @@ def fuer_tts(t):
         m = re.match(r'^(' + NB + r'*)(.*?)(' + NB + r'*)$', tok)
         if not m or not m.group(2): out.append(tok); continue
         vor, kern, nach = m.groups()
+        roh = re.sub('[' + HARAKAT + ']', '', kern)
+        if roh in AUSSPRACHE: out.append(vor + AUSSPRACHE[roh] + nach); continue
         if teilvok and len(kern) >= 4 and not re.search('[' + HARAKAT + ']', kern) and kern in wb: kern = wb[kern]
         kern = possessiv(kern)
         if ' ' not in kern: kern = '\u200c'.join(sukun(end_e(x)) for x in kern.split('\u200c'))
