@@ -57,8 +57,9 @@ const AKTIVITAETEN = {
     { id: "ferien", datei: "ferien.html?leitung=1", icon: "❄️", titel: "Ferien-Challenge Winter 2026/27 – selbst organisiert", fa: "چالِشِ تَعطیلات",
       text: "20 Tage (15.12.–3.1.): jeden Tag Wort des Tages, Schritte der großen Wiederholung (Anfänger L1–L24 oder L1–L10, wird automatisch mit angelegt), Team-Challenge (Runde – Antworten erst nach der eigenen sichtbar, Sammeln, Kettengeschichte, Wortkette), Spiele, die die Gruppe reihum selbst moderiert (Moderationskarte mit Material, ✅ für richtige Antworten), Gruppenchat und Ferienblog mit Fotos (Freigabe durch dich, Kommentare, ❤️). Du siehst pro Person und Tag, was erledigt ist.",
       tags: ["Ferien", "selbstständig", "Team", "Fotos", "F1/F2", "Code"] },
-    { id: "party", datei: "party.html", icon: "🎉", titel: "Team-Party – Wiederholung als Spiel", fa: "جَشنِ تیمی",
-      text: "Für die letzte Stunde: Teams spielen Scharade, Malen, Erklären, Bombe, Grammatik-Blitz, Hör-Diktat, Satz-Puzzle, Übersetzen und ein Finale mit Einsätzen. Die Leitung läuft komplett über das Handy (keine Leinwand nötig); optional zeigt party.html?leinwand=CODE alles am Beamer." },
+    { id: "party", datei: "party.html", lokal: true, icon: "🎉", titel: "Team-Party – Wiederholung als Spiel", fa: "جَشنِ تیمی",
+      text: "Für die letzte Stunde: Teams spielen Scharade, Malen, Erklären, Bombe, Grammatik-Blitz, Hör-Diktat, Satz-Puzzle, Übersetzen und ein Finale mit Einsätzen. Die Leitung läuft komplett über das Handy (keine Leinwand nötig); optional zeigt party.html?leinwand=CODE alles am Beamer.",
+      tags: ["Teams", "Handy genügt", "Leinwand optional", "Spaß", "Abschluss"] },
     { id: "wiederholung", datei: "wiederholung.html?leitung=1", icon: "🔁", titel: "Große Wiederholung L1–L10 / L1–L24 – Hausaufgabe", fa: "مُرورِ بُزُرگ",
       text: "Selbstständige Wiederholung in 12 Schritten für L1–L10 oder 27 Schritten für L1–L24 (Schrift, sein, Ezāfe, haben, mögen & را, Präteritum, mein/dein, Plural, Präsens, Fragen, Lese- und Hörtext, Abschluss-Check) – nur Persisch, ohne Umschrift und Übersetzung, mit Hörübungen (Wort hören, Diktat, Satz hören und aus dem Wortsalat bauen, Hörtext). Du siehst pro Person: Fortschritt je Schritt, Quote beim ersten Versuch, Entwicklung, Lernzeit pro Tag und alle Fehler; dazu die häufigsten Fehler der Gruppe.",
       tags: ["Hausaufgabe", "selbstständig", "Persisch I", "Hören", "Code"] },
@@ -135,14 +136,14 @@ const mitQ = (datei, q) => datei + (datei.includes("?") ? "&" : "?") + q;
 (async function () {
   const F = window.FARSI, { $, esc } = F;
   if (!(await F.brauchtCode())) return;
-  const s = F.sitzung(), lehrkraft = !s;
+  const s = F.sitzung(), lehrkraft = !s || F.istLehrkraft();   // Lehrkraft-Anmeldung hat Vorrang vor einer TN-Sitzung auf demselben Gerät
   if (lehrkraft) $("#zurueck").href = "konsole.html", $("#zurueck").textContent = "← Konsole";
   if (lehrkraft) $("#codeBox").hidden = true;
   $("#hinweis").innerHTML = lehrkraft
     ? `<b>Ansicht für Lehrkräfte.</b> Mit „▶ Leitung starten“ eröffnest du eine Runde und bekommst einen Spielcode für den Kurs. Am besten teilst du die Beamer-Ansicht im Online-Raum und schickst die Teams in Breakout-Räume.<br><span class="klein">🎮 <b>Kurzweg für die Teilnehmenden:</b> Sie öffnen <b>${esc(location.host + location.pathname.replace(/[^/]*$/, ""))}code.html</b> (oder „🎮 Spielcode“ auf der Startseite), geben nur deinen vierstelligen Code ein und landen automatisch in der richtigen Aktivität.</span>`
     : `<b>Hallo ${esc(s.name)}!</b> Hier findest du Aktivitäten für den Unterricht und zusätzliches Material.`;
   $("#live").innerHTML = AKTIVITAETEN.live.map(a => `<div class="ak"><div class="ico">${a.icon}</div><h3>${esc(a.titel)}</h3><div class="fa">${esc(a.fa)}</div>
-    <div class="klein">${esc(a.text)}</div><div class="tags"><span class="tag live">LIVE</span>${a.tags.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>
+    <div class="klein">${esc(a.text)}</div><div class="tags"><span class="tag live">LIVE</span>${(a.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>
     <div class="unten">${a.lokal ? `<a class="btn" href="${a.datei}" style="text-decoration:none">▶ Öffnen</a>` : lehrkraft ? `<a class="btn" href="${mitQ(a.datei, (a.leitung || "?leitung=1").slice(1))}" style="text-decoration:none">${a.lkKnopf || "▶ Leitung starten"}</a>`
       : `<div class="beitritt"><input class="feld" data-code="${a.id}" inputmode="numeric" maxlength="4" placeholder="Code"><button class="btn" data-los="${a.id}" data-datei="${a.datei}">Beitreten</button></div>
       ${a.selbst ? `<a class="btn zwei klein" href="${mitQ(a.datei, "neu=1")}" style="text-decoration:none" title="Ohne Lehrkraft spielen – du bist Host">${a.neu ? "🕵️ Fall öffnen / weiterspielen" : "👥 Eigene Runde starten"}</a>` : ""}`}
@@ -153,7 +154,7 @@ const mitQ = (datei, q) => datei + (datei.includes("?") ? "&" : "?") + q;
   });
   document.querySelectorAll("[data-code]").forEach(i => i.addEventListener("keydown", e => { if (e.key === "Enter") document.querySelector(`[data-los="${i.dataset.code}"]`).click(); }));
   $("#zusatz").innerHTML = AKTIVITAETEN.zusatz.map(a => `<div class="ak"><div class="ico">${a.icon}</div><h3>${esc(a.titel)}</h3><div class="fa">${esc(a.fa)}</div>
-    <div class="klein">${esc(a.text)}</div><div class="tags">${a.tags.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>
+    <div class="klein">${esc(a.text)}</div><div class="tags">${(a.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>
     <div class="unten"><a class="btn zwei" href="${a.link}" target="_blank" style="text-decoration:none">${a.knopf}</a></div></div>`).join("");
 })();
 </script>

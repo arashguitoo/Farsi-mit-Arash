@@ -410,7 +410,7 @@
 
   window.FARSI = {
     CFG, $, $$, esc, mischen, faZiffern, normCode, toast, mitTimeout,
-    initFB, ref, sitzung, anmelden, abmelden, pruefeSitzung, brauchtCode, weiterleiten: u => location.replace(u),
+    initFB, ref, sitzung, anmelden, abmelden, pruefeSitzung, brauchtCode, istLehrkraft, weiterleiten: u => location.replace(u),
     einst, setEinst, anwendenEinst,
     ladeFortschritt, ladeAlleFortschritte, speichereStation,
     ladeFreigaben, istOffen, istBereichOffen, bereichVon, testStand, sperrGrund,
