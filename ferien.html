@@ -149,6 +149,12 @@
   /* WH-Fortschritt: Schritt fertig? */
   let WHSET = null;
   const whFertig = (pid, sid) => { if (!WHSET || !sid) return false; const s = WHSET.schritte.find(x => x.id === sid); const a = ((S.wh || {})[pid] || {}).a || {}; return !!s && s.aufgaben.every(x => a[x.id] && a[x.id].done); };
+  /* Schritte der Wiederholung für einen Ferientag: kurzes Set (L1–10) → Plan aus der Datei, längeres Set (z. B. L1–24) → gleichmäßig auf alle Tage verteilt */
+  function whSchritte(t) {
+    if (!WHSET || WHSET.schritte.length <= 12) return t.wh ? [t.wh] : [];
+    const N = WHSET.schritte.length, D = TAGE().length, k = TAGE().indexOf(t);
+    return WHSET.schritte.slice(Math.floor(k * N / D), Math.floor((k + 1) * N / D)).map(x => x.id);
+  }
 
   /* ---------- Status je Person und Tag ---------- */
   function status(pid, t) {
@@ -159,7 +165,7 @@
     const blog = !!t.blog && arr(S.blog).some(p => p.pid === pid && p.tag === t.tag);
     const punkte = alleMsgs.filter(m => m.ok).length;
     const items = [{ k: "wort", ok: wort }, { k: "team", ok: team.length > 0 }];
-    if (t.wh) items.push({ k: "wh", ok: whFertig(pid, t.wh) });
+    const whs = whSchritte(t); if (whs.length) items.push({ k: "wh", ok: whs.every(sid => whFertig(pid, sid)) });
     if (t.spiel) items.push({ k: "spiel", ok: spiel.length > 0 });
     if (t.blog) items.push({ k: "blog", ok: blog });
     return { items, n: items.filter(x => x.ok).length, von: items.length, aktiv: alleMsgs.length > 0 || blog, punkte, woerter: alleMsgs.reduce((s, m) => s + faWoerter(m.txt), 0) };
@@ -228,7 +234,8 @@
   async function ladeWH() {
     if (!S.info || !S.info.whCode || WHL === S.info.whCode) return;
     WHL = S.info.whCode;
-    try { WHSET = await F.ladeJSON("assets/wiederholung/" + (DATA.wiederholung || "a-l1-10") + ".json"); } catch (e) { }
+    // welches Set die Wiederholung wirklich hat (Leitung kann den Umfang später ändern, z. B. auf L1–24)
+    F.ref(`live/wiederholung/${WHL}/set`).on("value", async s => { const id = s.val() || DATA.wiederholung || "a-l1-10"; if (WHSET && WHSET.id === id) return; try { WHSET = await F.ladeJSON("assets/wiederholung/" + id + ".json"); neu(); } catch (e) { } });
     F.ref(`live/wiederholung/${WHL}/spieler`).on("value", s => { S.wh = s.val() || {}; neu(); });
   }
   function zeichne() {
@@ -251,7 +258,7 @@
   function infoHtml() {
     return `<div class="karte"><h2 style="margin-top:0">ℹ️ So funktioniert die Ferien-Challenge</h2><ol class="ablauf" style="padding-left:20px;line-height:1.6">
       <li><b>Jeden Tag</b> öffnet sich ein neuer Tag (${tagTxt(DATA.start)} – ${tagTxt(DATA.ende)}). Verpasste Tage kannst du nachholen.</li>
-      <li><b>🙋 Allein:</b> das Wort des Tages in einem eigenen Satz benutzen und – an vielen Tagen – ein Schritt der großen Wiederholung (Anfänger L1–L10).</li>
+      <li><b>🙋 Allein:</b> das Wort des Tages in einem eigenen Satz benutzen und – an vielen Tagen – ein bis zwei Schritte der großen Wiederholung (Anfänger L1–L24 oder L1–L10).</li>
       <li><b>🎯 Als Team:</b> eine gemeinsame Challenge. Manchmal seht ihr die Antworten der anderen erst, wenn ihr selbst geantwortet habt – wie in einer Gruppe auf WhatsApp. Bei Ketten-Aufgaben wartet ihr auf die anderen.</li>
       <li><b>🎮 Spiel:</b> An manchen Tagen moderiert eine Person aus der Gruppe ein Spiel (es wechselt jeden Tag). Wer moderiert, sieht eine Karte mit Anleitung und Material und gibt ✅ für richtige Antworten. Wenn die Person keine Zeit hat: „Ich übernehme“.</li>
       <li><b>📸 Ferienblog:</b> Fotos und kurze Texte auf Persisch – kommentiert und ❤️ die Beiträge der anderen.${S.info.fotosFrei ? "" : " Fotos sieht die Gruppe, sobald die Lehrkraft sie freigegeben hat."}</li>
@@ -273,8 +280,8 @@
     h += `<div class="wortkarte" style="margin-top:12px"><div class="klein-h" style="margin:0">📝 Wort des Tages</div><div class="w">${esc(t.wort.fa)} ${sayBtn(t.wort.fa)}</div><div class="s">${esc(t.wort.satz)} ${sayBtn(t.wort.satz)}</div>
       <div class="klein muted">Benutze das Wort heute in einem eigenen Satz – im Team, im Spiel oder im Chat.</div></div>`;
     if (!ME.lk) {
-      const st = status(ME.id, t), lab = { wort: "📝 Wort des Tages in einem eigenen Satz", team: "🎯 Beitrag zur Team-Challenge", wh: "🔁 Schritt der großen Wiederholung", spiel: "🎮 beim Spiel mitmachen", blog: "📸 Beitrag im Ferienblog" };
-      h += `<div class="karte" style="margin-top:12px"><h3 style="margin:0">🙋 Deine Aufgaben heute <span class="klein muted">${st.n}/${st.von}</span></h3><div class="check">${st.items.map(x => `<div class="z ${x.ok ? "ok" : ""}"><span class="h">${x.ok ? "✅" : "⬜"}</span><span style="flex:1">${lab[x.k]}${x.k === "wh" && WHSET ? ` – <b>${esc((WHSET.schritte.find(s => s.id === t.wh) || {}).titel || "")}</b>` : ""}</span>
+      const st = status(ME.id, t), lab = { wort: "📝 Wort des Tages in einem eigenen Satz", team: "🎯 Beitrag zur Team-Challenge", wh: "🔁 Große Wiederholung", spiel: "🎮 beim Spiel mitmachen", blog: "📸 Beitrag im Ferienblog" };
+      h += `<div class="karte" style="margin-top:12px"><h3 style="margin:0">🙋 Deine Aufgaben heute <span class="klein muted">${st.n}/${st.von}</span></h3><div class="check">${st.items.map(x => `<div class="z ${x.ok ? "ok" : ""}"><span class="h">${x.ok ? "✅" : "⬜"}</span><span style="flex:1">${lab[x.k]}${x.k === "wh" && WHSET ? ` – <b>${whSchritte(t).map(sid => esc((WHSET.schritte.find(s => s.id === sid) || {}).titel || "")).join(" + ")}</b>` : ""}</span>
         ${x.k === "wh" && !x.ok && S.info.whCode ? `<a class="btn klein" href="wiederholung.html?code=${S.info.whCode}" target="_blank" rel="noopener">▶ öffnen</a>` : ""}${x.k === "blog" && !x.ok ? `<button class="btn zwei klein" data-tab="blog">📸 posten</button>` : ""}</div>`).join("")}</div>
         ${st.n === st.von ? `<p style="margin:8px 0 0;font-weight:800">🌟 Alles geschafft – شاباش!</p>` : ""}</div>`;
     }
@@ -464,8 +471,9 @@
       if (CODE) { ME = { id: "lk", name: "Lehrkraft", lk: true }; return starteListener(); }
       app().innerHTML = `<div class="karte" style="margin-top:18px"><h2 style="margin-top:0">📋 Meine Ferien-Gruppen</h2><div id="liste"><p class="muted klein">Lade …</p></div></div>
         <div class="karte" style="margin-top:12px"><h2 style="margin-top:0">➕ Neue Ferien-Gruppe freischalten</h2>
-        <p>${esc(DATA.titel)}: ${TAGE().length} Tage (${tagTxt(DATA.start)} – ${tagTxt(DATA.ende)}). Jeden Tag Wort des Tages, ein Schritt der großen Wiederholung (Anfänger L1–L10), Team-Challenge, an manchen Tagen ein Spiel, das die Gruppe selbst moderiert, Gruppenchat und Ferienblog mit Fotos. Die Wiederholung wird automatisch mit angelegt.</p>
+        <p>${esc(DATA.titel)}: ${TAGE().length} Tage (${tagTxt(DATA.start)} – ${tagTxt(DATA.ende)}). Jeden Tag Wort des Tages, Schritte der großen Wiederholung (Anfänger L1–L24 oder L1–L10), Team-Challenge, an manchen Tagen ein Spiel, das die Gruppe selbst moderiert, Gruppenchat und Ferienblog mit Fotos. Die Wiederholung wird automatisch mit angelegt.</p>
         <div class="klein-h">Gruppe</div><input class="feld" id="gruppe" placeholder="z. B. Fortgeschrittene I" style="max-width:320px">
+        <div class="klein-h">Große Wiederholung dazu</div><select class="feld" id="whSet" style="max-width:420px"><option value="a-l1-24" selected>Lektion 1–24 (27 Schritte, 1–2 pro Ferientag)</option><option value="a-l1-10">Lektion 1–10 (12 Schritte)</option></select>
         <label style="display:flex;gap:8px;align-items:center;margin-top:10px"><input type="checkbox" id="fotosFrei"> Fotos sofort für alle sichtbar (ohne meine Freigabe)</label>
         <div class="btnreihe" style="margin-top:14px"><button class="btn" id="neu">➕ Freischalten</button></div></div>`;
       $("#neu").onclick = async () => {
@@ -473,7 +481,7 @@
         $("#neu").disabled = true;
         try {
           const bis = new Date(DATA.ende + "T23:59:00").getTime();
-          const wh = await LT.neueRunde(c => F.ref(`live/wiederholung/${c}`), { erstellt: Date.now(), phase: "spiel", set: DATA.wiederholung || "a-l1-10", bis, titel: "Ferien-Wiederholung · " + gruppe });
+          const wh = await LT.neueRunde(c => F.ref(`live/wiederholung/${c}`), { erstellt: Date.now(), phase: "spiel", set: $("#whSet").value || DATA.wiederholung || "a-l1-10", bis, titel: "Ferien-Wiederholung · " + gruppe });
           const c = await LT.neueRunde(gRef, { erstellt: Date.now(), phase: "spiel", info: { set: DATA.id, gruppe, whCode: wh, fotosFrei: $("#fotosFrei").checked, erstellt: Date.now() } });
           location.href = "?leitung=1&code=" + c;
         } catch (e) { $("#neu").disabled = false; toast("Das hat nicht geklappt: " + (e.message || e)); }
@@ -507,7 +515,7 @@
         let pkt = 0, w = 0;
         const zellen = TAGE().map(t => { if (t.tag > h0 && !ALLE) return `<td class="c0">·</td>`; const st = status(id, t); pkt += st.punkte; w += st.woerter; const k = st.n === 0 ? 0 : Math.min(4, Math.ceil(4 * st.n / st.von)); return `<td class="c${k}" title="${esc(t.titel)}: ${st.n}/${st.von}">${st.n || ""}</td>`; }).join("");
         const whDone = WHSET ? WHSET.schritte.filter(x => whFertig(id, x.id)).length : 0;
-        h += `<tr><td class="n">${esc(s.name)}</td>${zellen}<td>${streak(id)}</td><td>${pkt}</td><td>${w}</td><td>${arr(S.blog).filter(p => p.pid === id).length}</td><td>${whDone}/12</td><td class="klein muted">${s.last ? new Date(s.last).toLocaleString("de-DE", { weekday: "short", hour: "2-digit", minute: "2-digit" }) : "–"}</td></tr>`;
+        h += `<tr><td class="n">${esc(s.name)}</td>${zellen}<td>${streak(id)}</td><td>${pkt}</td><td>${w}</td><td>${arr(S.blog).filter(p => p.pid === id).length}</td><td>${whDone}/${WHSET ? WHSET.schritte.length : 12}</td><td class="klein muted">${s.last ? new Date(s.last).toLocaleString("de-DE", { weekday: "short", hour: "2-digit", minute: "2-digit" }) : "–"}</td></tr>`;
       });
       h += `</table><p class="klein muted">Zahl = erledigte Tagesaufgaben (Wort des Tages, Team, Wiederholung, Spiel, Blog) · 🔥 Tage aktiv · ✅ richtige Antworten in Spielen · ✍️ persische Wörter · 📸 Blogbeiträge · 🔁 Schritte der Wiederholung</p>`;
     }

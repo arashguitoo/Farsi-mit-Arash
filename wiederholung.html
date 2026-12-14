@@ -247,7 +247,7 @@
       <div style="margin-top:12px"><div class="balken"><i style="width:${Math.round(100 * fertig / alle.length)}%"></i></div>
       <div class="klein muted" style="display:flex;justify-content:space-between;margin-top:4px"><span>${fertig} von ${alle.length} Aufgaben</span><span>${q != null ? q + " % beim ersten Versuch richtig" : ""}${ST.sek ? " · " + minTxt(ST.sek) : ""}</span></div></div>
       <details class="klein" ${fertig ? "" : "open"} style="margin-top:10px"><summary style="cursor:pointer;font-weight:800">ℹ️ So funktioniert die Wiederholung</summary><ol class="ablauf">
-        <li><b>12 Schritte</b> – einer nach dem anderen. Der nächste Schritt öffnet sich, wenn der vorige fertig ist. Plane etwa <b>20–25 Minuten pro Schritt</b> – am besten jeden Tag ein bis zwei Schritte.</li>
+        <li><b>${SET.schritte.length} Schritte</b> – einer nach dem anderen. Der nächste Schritt öffnet sich, wenn der vorige fertig ist. Plane etwa <b>20–25 Minuten pro Schritt</b> – am besten jeden Tag ein bis zwei Schritte.</li>
         <li>Alles ist <b>nur auf Persisch</b>: ohne Umschrift und ohne Übersetzung. Die Anleitungen stehen auf Deutsch.</li>
         <li>Bei Hörübungen kannst du so oft hören, wie du willst: 🔊 normal, 🐢 langsam.</li>
         <li>Was du falsch hattest, kommt am Ende der Aufgabe <b>noch einmal</b>. Gezählt wird der erste Versuch – ehrlich üben lohnt sich!</li>
@@ -466,11 +466,12 @@
         <p>Selbstständige Wiederholung Schritt für Schritt – ohne Umschrift und Übersetzung, mit Hörübungen (Wort hören, Diktat, Satz hören und aus dem Wortsalat bauen, Hörtext). Du siehst live, wer wie weit ist, die Quote beim ersten Versuch pro Schritt, die Entwicklung, die Lernzeit pro Tag und alle Fehler.</p>
         <div class="klein-h">Wiederholung</div><select class="feld" id="set">${idx.sets.map(s => `<option value="${s.id}">${esc(s.titel)} – ${esc(s.kurs)}</option>`).join("")}</select>
         <div class="klein-h">Abgabe bis</div><input class="feld" type="datetime-local" id="bis" value="${dtLocal(naechsterMontag())}" style="max-width:260px">
-        <div class="btnreihe" style="margin-top:14px"><button class="btn" id="neu">➕ Hausaufgabe anlegen</button><a class="btn zwei" href="wiederholung.html?probe=1" target="_blank">👀 Selbst ausprobieren (alles offen)</a></div>
+        <div class="btnreihe" style="margin-top:14px"><button class="btn" id="neu">➕ Hausaufgabe anlegen</button><a class="btn zwei" id="probeLink" href="wiederholung.html?probe=1" target="_blank">👀 Selbst ausprobieren (alles offen)</a></div>
         </div>`;
       const oeffne = () => { const c = $("#codeAuf").value.replace(/\D/g, ""); if (/^\d{4}$/.test(c)) location.href = "?leitung=1&code=" + c; else toast("Der Code hat vier Ziffern."); };
       $("#codeLos").onclick = oeffne; $("#codeAuf").onkeydown = e => { if (e.key === "Enter") oeffne(); };
       ladeListe();
+      const pl = () => $("#probeLink").href = "wiederholung.html?probe=1&set=" + $("#set").value; pl(); $("#set").onchange = pl;
       $("#neu").onclick = async () => {
         const set = $("#set").value, bis = $("#bis").value ? new Date($("#bis").value).getTime() : null, titel = (idx.sets.find(s => s.id === set) || {}).titel || "";
         $("#neu").disabled = true;
@@ -503,7 +504,9 @@
     catch (e) { toast("Das hat nicht geklappt: " + (e.message || e)); }
   }
   let DETAIL = null;
+  let IDX = { sets: [] };
   function hoereLeitung(c) {
+    F.ladeJSON("assets/wiederholung/index.json").then(d => { IDX = d; if (G) zeichneLeitung(); }).catch(() => { });
     gRef(c).on("value", async s => {
       G = s.val();
       if (!G) { app().innerHTML = `<div class="karte" style="margin-top:20px">Diesen Code gibt es nicht.</div>`; return; }
@@ -535,9 +538,10 @@
     const bisD = G.bis ? new Date(G.bis) : null;
     let h = `<div class="karte" style="margin-top:16px"><div class="lk-grid"><div><div class="klein muted">${esc(SET.titel)} · Code für die Teilnehmenden</div><div class="lk-code">${CODE}</div>
         <div class="klein" style="word-break:break-all">${esc(url)}</div>
-        <div class="btnreihe" style="margin-top:8px"><button class="btn zwei klein" id="kopie">📋 Text für die Gruppe kopieren</button><a class="btn zwei klein" href="wiederholung.html?probe=1" target="_blank">👀 Vorschau</a></div>
+        <div class="btnreihe" style="margin-top:8px"><button class="btn zwei klein" id="kopie">📋 Text für die Gruppe kopieren</button><a class="btn zwei klein" href="wiederholung.html?probe=1&set=${esc(SET.id)}" target="_blank">👀 Vorschau</a></div>
         <div style="margin-top:10px;display:flex;gap:6px;align-items:center;flex-wrap:wrap"><label class="klein">📌 Abgabe bis: <input class="feld" type="datetime-local" id="bis" style="max-width:230px;padding:4px 8px" value="${bisD ? dtLocal(bisD) : ""}"></label>
           <span class="klein muted">verlängern:</span><button class="btn zwei klein" data-ext="1">+1 Tag</button><button class="btn zwei klein" data-ext="3">+3 Tage</button><button class="btn zwei klein" data-ext="7">+1 Woche</button>${bisD && bisD < new Date() ? `<span class="klein" style="color:var(--granat);font-weight:800">Frist ist vorbei</span>` : ""}</div>
+        ${IDX.sets.length > 1 ? `<div style="margin-top:8px"><label class="klein">📚 Umfang: <select class="feld" id="setWahl" style="max-width:320px;padding:4px 8px;display:inline-block;width:auto">${IDX.sets.map(x => `<option value="${x.id}" ${x.id === SET.id ? "selected" : ""}>${esc(x.titel)}</option>`).join("")}</select></label> <span class="klein muted">– bisheriger Fortschritt bleibt erhalten</span></div>` : ""}
         <div style="margin-top:8px"><a class="klein" href="?leitung=1">← alle Hausaufgaben</a></div></div><div id="qr"></div></div></div>`;
     h += `<div class="karte" style="margin-top:12px;overflow:auto"><h3 style="margin-top:0">📊 Fortschritt (${ids.length} TN)</h3>`;
     if (!ids.length) h += `<p class="muted">Noch niemand dabei. Schick den Code an die Gruppe!</p>`;
@@ -560,11 +564,17 @@
     try { new QRCode($("#qr"), { text: url, width: 140, height: 140 }); } catch (e) { }
     $("#kopie").onclick = () => {
       const bis = G.bis ? new Date(G.bis).toLocaleString("de-DE", { weekday: "long", day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit" }) : "";
-      const t = `🔁 Hausaufgabe: ${SET.titel}${bis ? " – bis " + bis : ""}\n${url}\nCode: ${CODE} – mit deinem Vornamen anmelden.\n\nSo geht's:\n• 12 Schritte, einer nach dem anderen (je ca. 20–25 Min.) – am besten jeden Tag ein bis zwei Schritte.\n• Alles nur auf Persisch, ohne Umschrift und Übersetzung – mit vielen Hörübungen (🔊 so oft du willst, 🐢 langsam).\n• Fehler kommen am Ende jeder Aufgabe noch einmal. Gezählt wird der erste Versuch.\n• Du kannst jederzeit aufhören und später weitermachen (gleicher Code, gleicher Vorname – auch auf einem anderen Gerät).\n• Zum Schluss gibt es einen Abschluss-Check.\nViel Erfolg! 🙂`;
+      const t = `🔁 Hausaufgabe: ${SET.titel}${bis ? " – bis " + bis : ""}\n${url}\nCode: ${CODE} – mit deinem Vornamen anmelden.\n\nSo geht's:\n• ${SET.schritte.length} Schritte, einer nach dem anderen (je ca. 20–25 Min.) – am besten jeden Tag ein bis zwei Schritte.\n• Alles nur auf Persisch, ohne Umschrift und Übersetzung – mit vielen Hörübungen (🔊 so oft du willst, 🐢 langsam).\n• Fehler kommen am Ende jeder Aufgabe noch einmal. Gezählt wird der erste Versuch.\n• Du kannst jederzeit aufhören und später weitermachen (gleicher Code, gleicher Vorname – auch auf einem anderen Gerät).\n• Zum Schluss gibt es einen Abschluss-Check.\nViel Erfolg! 🙂`;
       (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast("📋 Kopiert!")).catch(() => prompt("Bitte kopieren:", t));
     };
     $$("[data-ext]").forEach(b => b.onclick = () => verlaengern(CODE, G.bis, +b.dataset.ext));
     $("#bis").onchange = e => gRef(CODE).child("bis").set(e.target.value ? new Date(e.target.value).getTime() : null).then(() => toast("📌 Abgabe gespeichert"));
+    if ($("#setWahl")) $("#setWahl").onchange = async e => {
+      const neu = IDX.sets.find(x => x.id === e.target.value); if (!neu || neu.id === SET.id) return;
+      if (!confirm(`Umfang ändern auf „${neu.titel}“?\nWer die Seite schon offen hat, sieht die neuen Schritte nach dem Neuladen. Bereits gemachte Aufgaben bleiben erhalten.`)) { e.target.value = SET.id; return; }
+      const alt = SET.titel, upd = { set: neu.id }; if (!G.titel || G.titel === alt) upd.titel = neu.titel;
+      e.target.blur(); await gRef(CODE).update(upd); toast("📚 Umfang geändert");
+    };
     $$("[data-d]").forEach(z => z.onclick = () => { DETAIL = z.dataset.d; zeigeDetail(); $("#detail").scrollIntoView({ behavior: "smooth", block: "start" }); });
     if (DETAIL) zeigeDetail();
   }
@@ -619,7 +629,7 @@
   window.WH = { get RUN() { return RUN; }, get ST() { return ST; }, get SET() { return SET; } };
   /* ---------- Start ---------- */
   F.initFB();
-  F.ladeJSON("assets/wiederholung/a-l1-10.json").then(d => {
+  F.ladeJSON("assets/wiederholung/" + (PROBE && /^[\w-]+$/.test(qs.get("set") || "") ? qs.get("set") : "a-l1-10") + ".json").then(d => {
     SET = d;
     if (LEITUNG) return startLeitung();
     if (PROBE) { $("#kopfInfo").textContent = "👀 Vorschau – alles offen, nichts wird gespeichert"; CODE = null; ME = { id: "probe", name: "Vorschau" }; ST = lsGet(lsKey(), null) || { a: {}, tage: {}, sek: 0 }; G = null; return zeichneWeg(); }

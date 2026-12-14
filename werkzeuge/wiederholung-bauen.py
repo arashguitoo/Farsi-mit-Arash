@@ -436,7 +436,10 @@ DATA = {'id': 'a-l1-10', 'titel': 'Große Wiederholung · Lektion 1–10', 'fa':
         'schritte': S}
 os.makedirs(f'{R}/assets/wiederholung', exist_ok=True)
 json.dump(DATA, open(f'{R}/assets/wiederholung/a-l1-10.json', 'w'), ensure_ascii=False, indent=1)
-json.dump({'sets': [{'id': 'a-l1-10', 'datei': 'a-l1-10.json', 'titel': DATA['titel'], 'kurs': DATA['kurs'], 'beschreibung': DATA['beschreibung']}]},
-          open(f'{R}/assets/wiederholung/index.json', 'w'), ensure_ascii=False, indent=1)
+_ip = f'{R}/assets/wiederholung/index.json'   # andere Sets (z. B. a-l1-24) im Index behalten
+_idx = json.load(open(_ip)) if os.path.exists(_ip) else {'sets': []}
+_e = {'id': 'a-l1-10', 'datei': 'a-l1-10.json', 'titel': DATA['titel'], 'kurs': DATA['kurs'], 'beschreibung': DATA['beschreibung']}
+_idx['sets'] = [_e if x['id'] == 'a-l1-10' else x for x in _idx['sets']] if any(x['id'] == 'a-l1-10' for x in _idx['sets']) else [_e] + _idx['sets']
+json.dump(_idx, open(_ip, 'w'), ensure_ascii=False, indent=1)
 n = sum(len(a['items']) if a['typ'] != 'paare' else sum(len(p['paare']) for p in a['items']) for s in S for a in s['aufgaben'])
 print('Schritte', len(S), 'Aufgaben', sum(len(s['aufgaben']) for s in S), 'Items', n)
