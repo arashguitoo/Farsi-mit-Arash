@@ -105,6 +105,10 @@
   const F = window.FARSI, { $, $$, esc, toast } = F, LT = window.LIVE_TOOLS;
   const qs = new URLSearchParams(location.search);
   const LEINWAND = (qs.get("leinwand") || "").replace(/\D/g, "");
+  const LEITUNG = !!qs.get("leitung"), TNCODE = !LEITUNG && !LEINWAND ? (qs.get("code") || "").replace(/\D/g, "") : "";
+  const pidVon = n => "p_" + n.trim().toLowerCase().replace(/[.#$\[\]\/\s]+/g, "_").slice(0, 30);
+  let SPL = {};   // angemeldete TN (nur Leitung)
+  const mitglieder = t => Object.entries(SPL).filter(([, x]) => x && x.name && x.team === t).sort((a, b) => (a[1].ts || 0) - (b[1].ts || 0));
   const app = () => $("#app");
   const LS = "farsi_party_v1";
   const lsGet = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
@@ -230,7 +234,7 @@
     ST.runde = r; ST.gestartet = true; speichern(); zeichne();
   }
   function naechsteFrage(r) {
-    r = r || ST.runde; r.nr++; r.phase = "frage";
+    r = r || ST.runde; r.nr++; r.phase = "frage"; ST.qid = (ST.qid || 0) + 1; r.qid = ST.qid;
     const x = ziehe(r.typ, POOL[r.typ]);
     r.item = r.typ === "quiz" ? Object.assign({}, x, { opts: mischen(x.o) }) : r.typ === "puzzle" ? Object.assign({}, x, { gemischt: mischenAnders(x.teile) }) : x;
     if (r.typ === "diktat") setTimeout(() => hoere(x.fa), 350);
@@ -255,7 +259,7 @@
     const r = ST.runde;
     if (!r) h += menueHtml();
     else h += rundeHtml(r);
-    h += `<div class="pa-fuss"><button class="btn zwei klein" id="menue">🏠 Runden</button><button class="btn zwei klein" id="undo">↩︎ rückgängig</button><button class="btn zwei klein" id="einst">⚙️ Teams & Leinwand</button></div>`;
+    h += `<div class="pa-fuss"><button class="btn zwei klein" id="menue">🏠 Runden</button><button class="btn zwei klein" id="undo">↩︎ rückgängig</button><button class="btn zwei klein" id="einst">⚙️ ${ST.code ? `Code ${ST.code} · ${Object.values(SPL).filter(x => x && x.name).length} TN` : "Teams & Leinwand"}</button></div>`;
     app().innerHTML = h;
     verdrahte();
     if (r && (r.phase === "laeuft")) uhrLaeuft();
@@ -282,9 +286,11 @@
           <div class="pa-hinweis">${r.typ === "scharade" ? "Eine Person spielt pantomimisch vor – ohne Wörter, ohne Geräusche. Das eigene Team ruft die Lösung <b>auf Persisch</b>." : r.typ === "malen" ? "Eine Person malt an die Tafel oder auf Papier – keine Buchstaben, keine Zahlen. Das eigene Team ruft die Lösung <b>auf Persisch</b>." : "Eine Person erklärt das Wort <b>auf Persisch</b>, ohne es zu sagen (auch kein Deutsch, keine Gesten). Das eigene Team rät."}<br>Gib der Person das Handy oder zeig ihr das Wort. ✅ = erraten (+1), ⏭ = überspringen.</div>
           <div class="pa-seg" style="justify-content:center;margin-top:12px">${[45, 60, 90, 120].map(s => `<button data-sek="${s}" class="${r.sek === s ? "an" : ""}">${s} s</button>`).join("")}</div>
           <div class="pa-reihe"><button class="btn pa-gross" id="los">▶ Start</button></div>
+          ${mitglieder(ST.dran).length ? `<div class="pa-mini">Spielt als Nächstes: <b>${esc(mitglieder(ST.dran)[((ST.perf || {})[ST.dran] || 0) % mitglieder(ST.dran).length][1].name)}</b> (sieht das Wort auf dem eigenen Handy)</div>` : ""}
           <div class="pa-reihe" style="margin-top:6px"><span class="klein muted">anderes Team dran?</span>${ST.teams.map((x, i) => i === ST.dran ? "" : `<button class="btn zwei klein" data-dran="${i}">${x.e} ${esc(x.n.replace(/^Team /, ""))}</button>`).join("")}</div>`;
       } else if (r.phase === "laeuft") {
         h += `<div class="pa-uhr" id="uhr">${Math.max(0, Math.ceil((r.ende - Date.now()) / 1000))}</div>`;
+        if (r.spieler) h += `<div class="pa-hinweis" style="text-align:center">🎭 <b>${esc(r.spieler.name)}</b> spielt – das Wort steht auf ihrem/seinem Handy.</div>`;
         h += r.offen ? `<div id="karte" style="cursor:pointer"><div class="pa-emoji">${r.karte[1]}</div><div class="pa-wort">${esc(r.karte[0])}</div><div class="pa-de">${esc(r.karte[2])}</div><div class="pa-mini">antippen = verdecken</div></div>`
           : `<div class="pa-zu" id="karte">👁 antippen = Wort zeigen<br><span class="klein" style="font-weight:400">(nur die spielende Person schaut)</span></div>`;
         h += `<div class="pa-reihe"><button class="btn pa-gross" id="richtig" style="background:var(--gruen);border-color:var(--gruen)">✅ erraten</button><button class="btn zwei pa-gross" id="skip">⏭ weiter</button></div>
@@ -306,7 +312,7 @@
     } else {
       const it = r.item, auf = r.phase === "auf";
       if (r.typ === "quiz") h += `<div class="pa-frage">${esc(it.q)}</div><div class="pa-opts">${it.opts.map((o, k) => `<div class="pa-opt ${auf && o === it.o[0] ? "ok" : ""}"><i>${"ABC"[k]}</i>${esc(o)}</div>`).join("")}</div>
-          <div class="pa-mini">Vorlesen – das Team, das zuerst die richtige Lösung ruft (Buchstabe oder Wort), bekommt den Punkt.</div>`;
+          <div class="pa-mini">${ST.code && Object.keys(SPL).length ? "Alle tippen ihre Antwort aufs Handy." : "Vorlesen – das Team, das zuerst die richtige Lösung ruft (Buchstabe oder Wort), bekommt den Punkt."}</div>${antwortenHtml(r)}`;
       if (r.typ === "diktat") h += `<div class="pa-emoji">🎧</div><div class="pa-reihe"><button class="btn pa-gross" data-hoer="0">🔊 hören</button><button class="btn zwei pa-gross" data-hoer="1">🐢 langsam</button></div>
           <div class="pa-mini">Jedes Team schreibt den Satz auf Persisch auf. Beim Aufdecken: +1 für jeden fehlerfreien Satz (oder +1 pro richtigem Wort-Block – wie du magst).</div>`;
       if (r.typ === "puzzle") h += `<div class="pa-teile">${it.gemischt.map(w => `<span>${esc(w)}</span>`).join("")}</div><div class="pa-mini">Lies die Wörter vor (oder schreib sie an die Tafel). Die Teams schreiben den Satz in der richtigen Reihenfolge auf.</div>`;
@@ -317,6 +323,13 @@
         : `${punkteBtns("frage")}<div class="pa-reihe"><button class="btn pa-gross" id="weiterFrage">➡ nächste Aufgabe</button></div>`;
     }
     return h + `</div>`;
+  }
+  function antwortenHtml(r) {
+    const a = Object.entries(SPL).filter(([, x]) => x && x.a && x.a.q === r.qid).sort((x, y) => x[1].a.ts - y[1].a.ts);
+    if (!Object.keys(SPL).length) return "";
+    if (r.phase !== "auf") return `<div class="pa-mini">📱 ${a.length} von ${Object.values(SPL).filter(x => x && x.name).length} haben geantwortet</div>`;
+    const ok = a.filter(([, x]) => x.a.o === r.item.o[0]);
+    return `<div class="pa-hinweis"><b>Richtig (schnellste zuerst):</b> ${ok.length ? ok.map(([, x], k) => `${k + 1}. ${esc(x.name)} ${team(x.team).e}`).join(" · ") : "niemand"}${a.length - ok.length ? ` <span class="muted">· falsch: ${a.length - ok.length}</span>` : ""}</div>`;
   }
   function finaleHtml(r) {
     let h = kopf(r) + `<div class="pa-buehne">`;
@@ -343,7 +356,13 @@
       <div class="pa-reihe"><button class="btn zwei" data-ende="1">zurück zu den Runden</button></div></div>`;
   }
   function zeichneStart() {
-    let h = `<div class="karte" style="margin-top:16px"><h2 style="margin-top:0">🎉 Team-Party einrichten</h2>
+    const url = location.origin + location.pathname + "?code=" + ST.code;
+    let h = ST.code ? `<div class="karte" style="margin-top:16px"><div class="klein muted">Code für die Teilnehmenden</div><div style="font-size:2.4rem;font-weight:800;letter-spacing:.12em">${ST.code}</div>
+      <div class="klein" style="word-break:break-all">${esc(url)}</div><div id="qrTN" style="margin-top:8px"></div>
+      <div class="btnreihe" style="margin-top:8px"><button class="btn zwei klein" id="kopieTN">📋 Link kopieren</button></div>
+      <div class="pa-h">Angemeldet (${Object.values(SPL).filter(x => x && x.name).length})</div>${ST.teams.map((t, i) => `<div class="klein" style="margin:3px 0"><b style="color:${t.c}">${t.e} ${esc(t.n)}:</b> ${mitglieder(i).map(([, x]) => esc(x.name)).join(", ") || "<span class='muted'>–</span>"}</div>`).join("")}
+      <p class="klein muted" style="margin-bottom:0">Die TN öffnen den Link (oder Aktivitäten → Team-Party → Code), geben den Vornamen ein und wählen ihr Team. Bei Scharade, Malen und Erklären sieht die spielende Person das Wort auf dem eigenen Handy; beim Grammatik-Blitz tippen alle ihre Antwort.</p></div>` : "";
+    h += `<div class="karte" style="margin-top:16px"><h2 style="margin-top:0">🎉 Team-Party einrichten</h2>
       <p class="klein">Spiele zur Wiederholung – du leitest alles mit dem Handy, eine Leinwand ist nicht nötig. Punkte, Uhr, Wörter und Lösungen sind auf deinem Handy.</p>
       <div class="pa-h">Teams</div><div class="pa-seg" id="anz">${[2, 3, 4].map(n => `<button data-anz="${n}" class="${ST.teams.length === n ? "an" : ""}">${n} Teams</button>`).join("")}</div>
       ${ST.teams.map((t, i) => `<div class="pa-team-ed"><span class="f" style="background:${t.c}">${t.e}</span><input class="feld" data-tn="${i}" value="${esc(t.n)}"></div>`).join("")}
@@ -355,12 +374,14 @@
       ${ST.code ? `<div>Leinwand-Code: <b style="font-size:1.4rem;letter-spacing:.1em">${ST.code}</b> <span class="klein muted">· ${esc(location.origin + location.pathname)}?leinwand=${ST.code}</span></div><div id="qr" style="margin-top:8px"></div><div class="btnreihe"><button class="btn zwei klein" id="lwAus">Leinwand trennen</button></div>` : `<button class="btn zwei" id="lwAn">📺 Leinwand verbinden</button>`}</div>`;
     app().innerHTML = h;
     $$("[data-anz]").forEach(b => b.onclick = () => { const n = +b.dataset.anz; while (ST.teams.length < n) ST.teams.push(Object.assign({ p: 0 }, TEAM_VORLAGE[ST.teams.length])); ST.teams.length = n; ST.dran %= n; speichern(); zeichneStart(); });
-    $$("[data-tn]").forEach(x => x.oninput = () => { ST.teams[+x.dataset.tn].n = x.value.trim() || TEAM_VORLAGE[+x.dataset.tn].n; lsSet(LS, ST); });
+    $$("[data-tn]").forEach(x => x.oninput = () => { ST.teams[+x.dataset.tn].n = x.value.trim() || TEAM_VORLAGE[+x.dataset.tn].n; lsSet(LS, ST); spiegeln(); });
     $$("[data-umf]").forEach(b => b.onclick = () => { ST.umfang = b.dataset.umf; ST.benutzt = {}; pools(); speichern(); zeichneStart(); });
     $("#start").onclick = () => { ST.gestartet = true; ST.zeigeStart = false; speichern(); zeichne(); };
     if ($("#reset")) $("#reset").onclick = () => { if (!confirm("Neues Spiel? Alle Punkte gehen auf 0.")) return; ST.teams.forEach(t => t.p = 0); ST.hist = []; ST.runde = null; ST.benutzt = {}; ST.dran = 0; speichern(); zeichneStart(); };
     if ($("#lwAn")) $("#lwAn").onclick = leinwandAn;
     if ($("#lwAus")) $("#lwAus").onclick = () => { ST.code = null; speichern(); zeichneStart(); };
+    if (ST.code && $("#qrTN")) try { new QRCode($("#qrTN"), { text: url, width: 130, height: 130 }); } catch (e) { }
+    if ($("#kopieTN")) $("#kopieTN").onclick = () => (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(() => toast("📋 Kopiert!")).catch(() => prompt("Bitte kopieren:", url));
     if (ST.code && $("#qr")) try { new QRCode($("#qr"), { text: location.origin + location.pathname + "?leinwand=" + ST.code, width: 120, height: 120 }); } catch (e) { }
   }
 
@@ -380,7 +401,12 @@
     if (!r) return;
     const T = TYPEN[r.typ];
     if (T && T.karten) {
-      if ($("#los")) $("#los").onclick = () => { r.phase = "laeuft"; r.wer = ST.dran; r.ende = Date.now() + r.sek * 1000; r.erraten = []; r.weg = []; karteZiehen(); z(); };
+      if ($("#los")) $("#los").onclick = () => {
+        r.phase = "laeuft"; r.wer = ST.dran; r.ende = Date.now() + r.sek * 1000; r.erraten = []; r.weg = [];
+        const m = mitglieder(ST.dran); ST.perf = ST.perf || {};
+        if (m.length) { const k = (ST.perf[ST.dran] || 0) % m.length; ST.perf[ST.dran] = k + 1; r.spieler = { pid: m[k][0], name: m[k][1].name }; } else r.spieler = null;
+        karteZiehen(); z();
+      };
       if ($("#karte")) $("#karte").onclick = () => { r.offen = !r.offen; zeichne(); };
       if ($("#richtig")) $("#richtig").onclick = () => { r.erraten.push(r.karte[0]); punkt(r.wer, 1, "karte"); karteZiehen(); z(); };
       if ($("#skip")) $("#skip").onclick = () => { r.weg.push(r.karte[0]); karteZiehen(); F.ton("nein"); z(); };
@@ -406,7 +432,7 @@
   /* ---------- Leinwand: Spiegel in Firebase (nur wenn verbunden) ---------- */
   async function leinwandAn() {
     if (!F.initFB()) return toast("Keine Verbindung.");
-    const u = await new Promise(res => { const off = firebase.auth().onAuthStateChanged(x => { off(); res(x); }); });
+    const u = await new Promise(res => { let fertig = false; firebase.auth().onAuthStateChanged(x => { if (!fertig) { fertig = true; res(x); } }); });
     if (!u) return toast("Bitte zuerst in der Konsole anmelden – dann hier noch einmal.");
     try { ST.code = await LT.neueRunde(c => F.ref(`live/party/${c}`), { erstellt: Date.now(), phase: "spiel" }); speichern(); zeichneStart(); toast("📺 Leinwand-Code " + ST.code); }
     catch (e) { toast("Hat nicht geklappt – bitte noch einmal."); }
@@ -421,6 +447,7 @@
     if (TYPEN[r.typ] && TYPEN[r.typ].karten) Object.assign(o.r, { wer: r.wer, erraten: r.erraten || [], weg: r.weg || [] });
     if (r.typ === "bombe") Object.assign(o.r, { kat: r.kat, halter: r.halter, verlierer: r.verlierer });
     const it = r.item;
+    if (r.qid) o.r.qid = r.qid;
     if (it && r.typ === "quiz") o.r.item = { q: it.q, opts: it.opts, ok: r.phase === "auf" ? it.o[0] : null, voll: r.phase === "auf" ? it.voll : null };
     if (it && r.typ === "diktat") o.r.item = { fa: r.phase === "auf" ? it.fa : null };
     if (it && r.typ === "puzzle") o.r.item = { gemischt: it.gemischt, fa: r.phase === "auf" ? it.fa : null };
@@ -431,57 +458,119 @@
   function spiegeln(ton) {
     if (!ST.code || LEINWAND) return;
     clearTimeout(spiegelT);
-    const los = () => { try { if (F.initFB() && firebase.auth().currentUser) F.ref(`live/party/${ST.code}/s`).set(oeffentlich(ton)); } catch (e) { } };
+    const los = () => { try { if (F.initFB() && firebase.auth().currentUser) {
+      F.ref(`live/party/${ST.code}/s`).set(oeffentlich(ton));
+      const r = ST.runde, g = r && TYPEN[r.typ] && TYPEN[r.typ].karten && r.phase === "laeuft" && r.spieler && r.karte ? { fuer: r.spieler.pid, fa: r.karte[0], e: r.karte[1], de: r.karte[2], typ: r.typ } : null;
+      F.ref(`live/party/${ST.code}/g`).set(g);
+    } } catch (e) { } };
     if (ton) los(); else spiegelT = setTimeout(los, 120);
   }
 
   /* ---------- Leinwand-Ansicht ---------- */
+  function lwHtml(P) {
+      const r = P.r, tm = i => P.teams[i] || P.teams[0];
+    let h = `<div class="pa-stand n${P.teams.length}">${P.teams.map((t, i) => `<div class="pa-team ${r && ["scharade", "malen", "erklaeren", "bombe"].includes(r.typ) && i === (r.typ === "bombe" && r.halter != null ? r.halter : P.dran) ? "dran" : ""}" style="background:${t.c}"><div class="n">${t.e} ${esc(t.n)}</div><div class="p">${t.p}</div></div>`).join("")}</div><div class="pa-buehne">`;
+    if (!r) h += `<div class="pa-emoji">🎉</div><div class="pa-wort">جَشنِ پایانِ تِرم</div><div class="pa-typtitel">Team-Party – gleich geht's weiter</div>`;
+    else {
+      const T = TYPEN[r.typ] || { e: "🏆", t: r.typ === "sieger" ? "Siegerehrung" : "Finale" };
+      if (r.typ !== "sieger") h += `<div class="pa-typtitel">${T.e} ${T.t}</div>`;
+      if (T.karten) {
+        if (r.phase === "bereit") h += `<div class="pa-sieger" style="color:${tm(P.dran).c};font-size:2.4rem">${tm(P.dran).e} ${esc(tm(P.dran).n)} ist dran</div>`;
+        else h += `<div class="pa-uhr" id="uhr">${r.phase === "laeuft" ? Math.max(0, Math.ceil((r.ende - Date.now()) / 1000)) : "⏰"}</div><div class="pa-sieger" style="color:${tm(r.wer).c}">${tm(r.wer).e} ${esc(tm(r.wer).n)} · ${(r.erraten || []).length} erraten</div><div class="pa-liste" style="font-size:2rem">${(r.erraten || []).map(k => `<span>${esc(k)}</span>`).join("")}</div>`;
+      } else if (r.typ === "bombe") {
+        h += `<div class="pa-wort" style="font-size:4rem">${esc(r.kat[0])}</div><div class="pa-de" style="font-size:1.5rem">${esc(r.kat[1])}</div>`;
+        h += r.phase === "ende" ? `<div class="pa-knall">💥</div><div class="pa-sieger" style="font-size:2.2rem;color:${tm(r.verlierer).c}">${tm(r.verlierer).e} ${esc(tm(r.verlierer).n)} hatte die Bombe!</div>` : `<div class="pa-bombe ${r.phase === "laeuft" ? "tick" : ""}">💣</div>${r.phase === "laeuft" ? `<div class="pa-sieger" style="font-size:2.2rem;color:${tm(r.halter).c}">${tm(r.halter).e} ${esc(tm(r.halter).n)}</div>` : ""}`;
+      } else if (r.typ === "sieger") {
+        const rr = P.teams.slice().sort((a, b) => b.p - a.p), med = ["🥇", "🥈", "🥉", "🎖️"];
+        h += `<div class="pa-emoji">🎉</div><div class="pa-wort">آفَرین!</div>${rr.map((t, k) => `<div class="pa-sieger" style="font-size:2.4rem;color:${t.c}">${med[k]} ${t.e} ${esc(t.n)} – ${t.p}</div>`).join("")}<div class="pa-sieger pa-fa">تَعطیلاتِ خوبی داشته باشید!</div>`;
+      } else {
+        const it = r.item || {};
+        if (r.typ === "quiz") h += `<div class="pa-frage">${esc(it.q)}</div><div class="pa-opts">${it.opts.map((o, k) => `<div class="pa-opt ${it.ok === o ? "ok" : ""}"><i>${"ABC"[k]}</i>${esc(o)}</div>`).join("")}</div>`;
+        if (r.typ === "diktat") h += it.fa ? `<div class="pa-loes"><div class="pa-satz">${esc(it.fa)}</div></div>` : `<div class="pa-emoji">🎧</div><div class="pa-typtitel">Hör gut zu und schreib den Satz auf!</div>`;
+        if (r.typ === "puzzle") h += `<div class="pa-teile">${it.gemischt.map(w => `<span>${esc(w)}</span>`).join("")}</div>${it.fa ? `<div class="pa-loes"><div class="pa-satz">${esc(it.fa)}</div></div>` : ""}`;
+        if (r.typ === "uebersetzen" || r.typ === "finale") h += it.de ? `<div class="pa-desatz">🇩🇪 ${esc(it.de)}</div>${it.fa ? `<div class="pa-loes"><div class="pa-satz">${esc(it.fa)}</div></div>` : ""}` : `<div class="pa-emoji">🏆</div><div class="pa-typtitel">Die Teams setzen ihre Punkte …</div>`;
+        if (r.typ === "quiz" && it.voll) h += `<div class="pa-loes"><div class="pa-satz">${esc(it.voll)}</div></div>`;
+      }
+    }
+    return h + `</div>`;
+  }
+  function lwUhr(P) {
+    clearInterval(lwUhr.t); const r = P.r;
+    if (r && r.phase === "laeuft" && r.ende) lwUhr.t = setInterval(() => { const u = $("#uhr"); if (!u) return clearInterval(lwUhr.t); const rest = Math.max(0, Math.ceil((r.ende - Date.now()) / 1000)); u.textContent = rest; u.className = "pa-uhr" + (rest <= 10 ? " knapp" : "") + (rest <= 0 ? " aus" : ""); }, 250);
+  }
   function startLeinwand() {
     document.body.classList.add("pa-lw");
     if (!F.initFB()) { app().innerHTML = `<p>Keine Verbindung.</p>`; return; }
-    let P = null, letzterTon = null, tonAn = false, ut = null;
+    let P = null, letzterTon = null, tonAn = false;
     app().innerHTML = `<div class="pa-buehne" style="margin-top:30px"><div class="pa-emoji">📺</div><div class="pa-sieger">Leinwand ${LEINWAND}</div><div class="muted">wartet auf die Leitung …</div><div class="pa-reihe"><button class="btn" id="tonAn">🔊 Ton auf der Leinwand einschalten</button></div></div>`;
     $("#tonAn").onclick = () => { tonAn = true; F.ton("ok"); $("#tonAn").remove(); };
     F.ref(`live/party/${LEINWAND}/s`).on("value", s => {
       P = s.val(); if (!P) return;
-      if (P.audio && P.audio.nr !== letzterTon) { if (letzterTon != null && tonAn) hoere(P.audio.t, P.audio.langsam); letzterTon = P.audio.nr; }
-      zeichneLW();
+      if (P.audio && P.audio.nr !== letzterTon) { if (letzterTon != null && tonAn && P.audio.t) hoere(P.audio.t, P.audio.langsam); letzterTon = P.audio.nr; }
+      app().innerHTML = lwHtml(P); lwUhr(P);
     });
-    function zeichneLW() {
-      const r = P.r, tm = i => P.teams[i] || P.teams[0];
-      let h = `<div class="pa-stand n${P.teams.length}">${P.teams.map((t, i) => `<div class="pa-team ${r && ["scharade", "malen", "erklaeren", "bombe"].includes(r.typ) && i === (r.typ === "bombe" && r.halter != null ? r.halter : P.dran) ? "dran" : ""}" style="background:${t.c}"><div class="n">${t.e} ${esc(t.n)}</div><div class="p">${t.p}</div></div>`).join("")}</div><div class="pa-buehne">`;
-      if (!r) h += `<div class="pa-emoji">🎉</div><div class="pa-wort">جَشنِ پایانِ تِرم</div><div class="pa-typtitel">Team-Party – gleich geht's weiter</div>`;
-      else {
-        const T = TYPEN[r.typ] || { e: "🏆", t: r.typ === "sieger" ? "Siegerehrung" : "Finale" };
-        if (r.typ !== "sieger") h += `<div class="pa-typtitel">${T.e} ${T.t}</div>`;
-        if (T.karten) {
-          if (r.phase === "bereit") h += `<div class="pa-sieger" style="color:${tm(P.dran).c};font-size:2.4rem">${tm(P.dran).e} ${esc(tm(P.dran).n)} ist dran</div>`;
-          else h += `<div class="pa-uhr" id="uhr">${r.phase === "laeuft" ? Math.max(0, Math.ceil((r.ende - Date.now()) / 1000)) : "⏰"}</div><div class="pa-sieger" style="color:${tm(r.wer).c}">${tm(r.wer).e} ${esc(tm(r.wer).n)} · ${(r.erraten || []).length} erraten</div><div class="pa-liste" style="font-size:2rem">${(r.erraten || []).map(k => `<span>${esc(k)}</span>`).join("")}</div>`;
-        } else if (r.typ === "bombe") {
-          h += `<div class="pa-wort" style="font-size:4rem">${esc(r.kat[0])}</div><div class="pa-de" style="font-size:1.5rem">${esc(r.kat[1])}</div>`;
-          h += r.phase === "ende" ? `<div class="pa-knall">💥</div><div class="pa-sieger" style="font-size:2.2rem;color:${tm(r.verlierer).c}">${tm(r.verlierer).e} ${esc(tm(r.verlierer).n)} hatte die Bombe!</div>` : `<div class="pa-bombe ${r.phase === "laeuft" ? "tick" : ""}">💣</div>${r.phase === "laeuft" ? `<div class="pa-sieger" style="font-size:2.2rem;color:${tm(r.halter).c}">${tm(r.halter).e} ${esc(tm(r.halter).n)}</div>` : ""}`;
-        } else if (r.typ === "sieger") {
-          const rr = P.teams.slice().sort((a, b) => b.p - a.p), med = ["🥇", "🥈", "🥉", "🎖️"];
-          h += `<div class="pa-emoji">🎉</div><div class="pa-wort">آفَرین!</div>${rr.map((t, k) => `<div class="pa-sieger" style="font-size:2.4rem;color:${t.c}">${med[k]} ${t.e} ${esc(t.n)} – ${t.p}</div>`).join("")}<div class="pa-sieger pa-fa">تَعطیلاتِ خوبی داشته باشید!</div>`;
-        } else {
-          const it = r.item || {};
-          if (r.typ === "quiz") h += `<div class="pa-frage">${esc(it.q)}</div><div class="pa-opts">${it.opts.map((o, k) => `<div class="pa-opt ${it.ok === o ? "ok" : ""}"><i>${"ABC"[k]}</i>${esc(o)}</div>`).join("")}</div>`;
-          if (r.typ === "diktat") h += it.fa ? `<div class="pa-loes"><div class="pa-satz">${esc(it.fa)}</div></div>` : `<div class="pa-emoji">🎧</div><div class="pa-typtitel">Hör gut zu und schreib den Satz auf!</div>`;
-          if (r.typ === "puzzle") h += `<div class="pa-teile">${it.gemischt.map(w => `<span>${esc(w)}</span>`).join("")}</div>${it.fa ? `<div class="pa-loes"><div class="pa-satz">${esc(it.fa)}</div></div>` : ""}`;
-          if (r.typ === "uebersetzen" || r.typ === "finale") h += it.de ? `<div class="pa-desatz">🇩🇪 ${esc(it.de)}</div>${it.fa ? `<div class="pa-loes"><div class="pa-satz">${esc(it.fa)}</div></div>` : ""}` : `<div class="pa-emoji">🏆</div><div class="pa-typtitel">Die Teams setzen ihre Punkte …</div>`;
-          if (r.typ === "quiz" && it.voll) h += `<div class="pa-loes"><div class="pa-satz">${esc(it.voll)}</div></div>`;
-        }
-      }
-      app().innerHTML = h + `</div>`;
-      clearInterval(ut);
-      if (r && r.phase === "laeuft" && r.ende) ut = setInterval(() => { const u = $("#uhr"); if (!u) return clearInterval(ut); const rest = Math.max(0, Math.ceil((r.ende - Date.now()) / 1000)); u.textContent = rest; u.className = "pa-uhr" + (rest <= 10 ? " knapp" : "") + (rest <= 0 ? " aus" : ""); }, 250);
+  }
+
+  /* ---------- Teilnehmende am eigenen Handy ---------- */
+  function startTN() {
+    $("#kopfInfo").textContent = "Code " + TNCODE;
+    if (!F.initFB()) { app().innerHTML = `<div class="karte" style="margin-top:20px">Keine Verbindung.</div>`; return; }
+    const LSK = "farsi_party_tn_" + TNCODE, gr = F.ref(`live/party/${TNCODE}`);
+    let ME = lsGet(LSK, null), P = null, G = null, ICH = null, gesendet = {};
+    gr.child("phase").once("value").then(x => { if (!x.val()) app().innerHTML = `<div class="karte" style="margin-top:20px">Diesen Code gibt es nicht. Bitte noch einmal prüfen.</div>`; });
+    gr.child("s").on("value", x => { P = x.val(); male(); });
+    gr.child("g").on("value", x => { G = x.val(); male(); });
+    const tippt = () => document.activeElement && document.activeElement.tagName === "INPUT";
+    function beitreten(name, t) {
+      const pid = pidVon(name); ME = { pid, name };
+      if (t == null) { const z = (P.teams || []).map((_, i) => 0); Object.values(ICH ? {} : {}).forEach(() => { }); t = Math.floor(Math.random() * P.teams.length); }
+      gr.child("spieler/" + pid).update({ name, team: t, ts: Date.now() }).then(() => { lsSet(LSK, ME); ICH = { team: t }; male(); }).catch(() => toast("Anmelden hat nicht geklappt – bitte noch einmal."));
     }
+    function male() {
+      if (!P) return; if (tippt()) return;
+      if (!ME || !ICH) {
+        if (ME && !ICH) { gr.child("spieler/" + ME.pid).once("value").then(x => { const v = x.val(); if (v && v.team != null) { ICH = v; male(); } else { ME = null; male(); } }); return; }
+        app().innerHTML = `<div class="karte" style="margin-top:16px"><h2 style="margin-top:0">🎉 Team-Party</h2><div class="pa-h">Dein Vorname</div><input class="feld" id="nm" maxlength="24" autocomplete="given-name">
+          <div class="pa-h">Dein Team</div><div class="pa-punkte n${P.teams.length}">${P.teams.map((t, i) => `<button class="pa-pbtn" style="background:${t.c}" data-t="${i}">${t.e} ${esc(t.n)}</button>`).join("")}</div>
+          <p class="klein muted">Name eingeben und dein Team antippen.</p></div>`;
+        $$("[data-t]").forEach(b => b.onclick = () => { const n = $("#nm").value.trim(); if (!n) return toast("Bitte zuerst deinen Vornamen eingeben."); beitreten(n, +b.dataset.t); });
+        return;
+      }
+      const t = P.teams[ICH.team] || P.teams[0], r = P.r;
+      let h = `<div class="pa-hinweis" style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;background:${t.c};color:#fff"><b>${t.e} ${esc(ME.name)} · ${esc(t.n)}</b><button class="btn zwei klein" id="wechsel">Team wechseln</button></div>`;
+      if (G && G.fuer === ME.pid) h += `<div class="pa-buehne" style="border:3px solid var(--safran)"><div class="pa-mini" style="margin-top:0">🤫 Nur du siehst das – ${G.typ === "malen" ? "male es!" : G.typ === "erklaeren" ? "erkläre es auf Persisch, ohne das Wort!" : "spiele es vor, ohne zu sprechen!"}</div><div class="pa-emoji">${G.e}</div><div class="pa-wort">${esc(G.fa)}</div><div class="pa-de">${esc(G.de)}</div></div>`;
+      if (r && r.typ === "quiz" && r.phase === "frage" && r.item) {
+        const mein = gesendet[r.qid];
+        h += `<div class="pa-buehne"><div class="pa-frage">${esc(r.item.q)}</div><div class="pa-opts">${r.item.opts.map((o, k) => `<button class="pa-opt" style="width:100%;font:inherit;font-family:var(--fa);font-size:1.3rem;cursor:pointer;${mein === o ? "border-color:var(--lapis);background:var(--lapis-hell)" : ""}" data-o="${esc(o)}" ${mein ? "disabled" : ""}><i>${"ABC"[k]}</i>${esc(o)}</button>`).join("")}</div>
+          <div class="pa-mini">${mein ? "✓ gesendet – warte auf die Lösung" : "Tippe deine Antwort – Schnelligkeit zählt!"}</div></div>`;
+      } else h += lwHtml(P);
+      app().innerHTML = h; lwUhr(P);
+      $("#wechsel").onclick = () => { ICH = null; ME = { pid: ME.pid, name: ME.name }; lsSet(LSK, null); const n = ME.name; ME = null; male(); setTimeout(() => { if ($("#nm")) $("#nm").value = n; }, 0); };
+      $$("[data-o]").forEach(b => b.onclick = () => { if (gesendet[r.qid]) return; gesendet[r.qid] = b.dataset.o; gr.child("spieler/" + ME.pid + "/a").set({ q: r.qid, o: b.dataset.o, ts: firebase.database.ServerValue.TIMESTAMP }); F.ton("ok"); male(); });
+    }
+  }
+
+  /* ---------- Leitung mit Code ---------- */
+  async function verbindeLeitung() {
+    if (!F.initFB()) return toast("Keine Verbindung – du kannst trotzdem ohne Code spielen.");
+    const u = await new Promise(res => { let fertig = false; firebase.auth().onAuthStateChanged(x => { if (!fertig) { fertig = true; res(x); } }); });
+    if (!u) { app().insertAdjacentHTML("afterbegin", `<div class="pa-hinweis" style="margin-top:12px">🔑 Für einen Code mit Anmeldung der Teilnehmenden bitte zuerst in der <a href="konsole.html">Konsole</a> anmelden. Ohne Anmeldung kannst du trotzdem nur mit deinem Handy spielen.</div>`); return; }
+    if (ST.code) { const x = await F.ref(`live/party/${ST.code}/phase`).once("value").catch(() => null); if (!x || !x.val()) ST.code = null; }
+    if (!ST.code) { try { ST.code = await LT.neueRunde(c => F.ref(`live/party/${c}`), { erstellt: Date.now(), phase: "spiel" }); ST.teams.forEach(t => t.p = 0); ST.hist = []; ST.runde = null; ST.gestartet = false; } catch (e) { return toast("Code konnte nicht erzeugt werden."); } }
+    speichern(); spiegeln({ t: "", langsam: false });
+    F.ref(`live/party/${ST.code}/spieler`).on("value", x => {
+      SPL = x.val() || {};
+      if (document.activeElement && document.activeElement.tagName === "INPUT") return;
+      if (!ST.gestartet || ST.zeigeStart) zeichneStart(); else if (ST.runde && (ST.runde.typ === "quiz" || ST.runde.phase === "bereit")) zeichne(); else if (!ST.runde) zeichne();
+    });
+    ST.gestartet && !ST.zeigeStart ? zeichne() : zeichneStart();
   }
 
   /* ---------- Start ---------- */
   window.PARTY = { get ST() { return ST; }, get POOL() { return POOL; } };
   if (LEINWAND) { startLeinwand(); return; }
-  F.ladeJSON("assets/wiederholung/a-l1-24.json").then(d => { SET = d; pools(); if (ST.runde && ST.runde.phase === "laeuft" && ST.runde.typ !== "bombe" && ST.runde.ende < Date.now()) ST.runde.phase = "ende"; if (ST.runde && ST.runde.typ === "bombe" && ST.runde.phase === "laeuft") ST.runde.phase = "bereit"; ST.gestartet ? zeichne() : zeichneStart(); })
+  if (TNCODE) { startTN(); return; }
+  F.ladeJSON("assets/wiederholung/a-l1-24.json").then(d => { SET = d; pools(); if (ST.runde && ST.runde.phase === "laeuft" && ST.runde.typ !== "bombe" && ST.runde.ende < Date.now()) ST.runde.phase = "ende"; if (ST.runde && ST.runde.typ === "bombe" && ST.runde.phase === "laeuft") ST.runde.phase = "bereit"; ST.gestartet ? zeichne() : zeichneStart(); if (LEITUNG) verbindeLeitung(); })
     .catch(e => { app().innerHTML = `<div class="karte" style="margin-top:20px">Konnte die Aufgaben nicht laden.<br><span class="klein muted">${esc(e.message || e)}</span></div>`; });
 })();
 </script>

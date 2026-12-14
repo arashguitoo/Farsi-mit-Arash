@@ -58,7 +58,7 @@
     challenge: { titel: "Vokabel-Challenge", icon: "🏆", url: c => `vokabel-challenge.html?code=${c}` },
     wiederholung: { titel: "Große Wiederholung (Hausaufgabe)", icon: "🔁", url: c => `wiederholung.html?code=${c}`, klein: true },
     ferien: { titel: "Ferien-Challenge", icon: "❄️", url: c => `ferien.html?code=${c}`, klein: true },
-    party: { titel: "Team-Party (Leinwand)", icon: "🎉", url: c => `party.html?leinwand=${c}` }
+    party: { titel: "Team-Party", icon: "🎉", url: c => `party.html?code=${c}` }
   };
   const liveRef = (s, c) => window.FARSI.ref(`live/${s}/${c}`);
   /* Große Runden (Fotos, viele Antworten) nicht komplett laden – nur phase/erstellt */
