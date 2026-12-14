@@ -55,13 +55,21 @@
     test: { titel: "Online-Test", icon: "📝", url: c => `online-test.html?code=${c}` },
     schreibtisch: { titel: "Mein Schreibtisch (Hausaufgabe)", icon: "🗂️", url: c => `schreibtisch.html?code=${c}` },
     wg: { titel: "Unsere WG zieht aus", icon: "🏠", url: c => `wg.html?code=${c}` },
-    challenge: { titel: "Vokabel-Challenge", icon: "🏆", url: c => `vokabel-challenge.html?code=${c}` }
+    challenge: { titel: "Vokabel-Challenge", icon: "🏆", url: c => `vokabel-challenge.html?code=${c}` },
+    wiederholung: { titel: "Große Wiederholung (Hausaufgabe)", icon: "🔁", url: c => `wiederholung.html?code=${c}`, klein: true },
+    ferien: { titel: "Ferien-Challenge", icon: "❄️", url: c => `ferien.html?code=${c}`, klein: true }
   };
   const liveRef = (s, c) => window.FARSI.ref(`live/${s}/${c}`);
+  /* Große Runden (Fotos, viele Antworten) nicht komplett laden – nur phase/erstellt */
+  async function kopf(s, c) {
+    if (!LT.SPIELE[s].klein) return (await liveRef(s, c).once("value")).val();
+    const [p, e] = await Promise.all([liveRef(s, c).child("phase").once("value"), liveRef(s, c).child("erstellt").once("value")]);
+    return p.val() ? { phase: p.val(), erstellt: e.val() } : null;
+  }
   /* Spielcode in allen Aktivitäten suchen → { spiel, titel, icon, url } oder null (neueste/laufende Runde gewinnt) */
   LT.findeRunde = async function (c) {
     c = String(c || "").replace(/\D/g, ""); if (!/^\d{4}$/.test(c)) return null;
-    const tr = await Promise.all(Object.keys(LT.SPIELE).map(async s => { try { const g = (await liveRef(s, c).once("value")).val(); return g ? { s, g } : null; } catch (e) { return null; } }));
+    const tr = await Promise.all(Object.keys(LT.SPIELE).map(async s => { try { const g = await kopf(s, c); return g ? { s, g } : null; } catch (e) { return null; } }));
     const da = tr.filter(Boolean).sort((a, b) => ((a.g.phase === "ende") - (b.g.phase === "ende")) || ((b.g.erstellt || 0) - (a.g.erstellt || 0)));
     if (!da.length) return null;
     const { s, g } = da[0], S = LT.SPIELE[s];
@@ -76,7 +84,7 @@
       try {
         frei = !(await ref.once("value")).exists();
         if (frei && window.FARSI && window.FARSI.ref) {
-          const andere = await Promise.all(Object.keys(LT.SPIELE).map(s => liveRef(s, c).once("value").then(x => x.exists()).catch(() => false)));
+          const andere = await Promise.all(Object.keys(LT.SPIELE).map(s => kopf(s, c).then(x => !!x).catch(() => false)));
           frei = !andere.some(Boolean);
         }
       } catch (e) { frei = false; }

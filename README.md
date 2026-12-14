@@ -377,6 +377,14 @@ Gruppenchat im WhatsApp-Stil für 2–8 Personen (oder allein). Wer dran ist, be
 - Firebase: `live/chat/{code}` (keine Regeländerung nötig).
 
 
+## ❄️ Ferien-Challenge (ferien.html)
+
+Selbst organisierte Ferienumgebung für eine Gruppe. Konsole → „❄️ Ferien-Challenge“ (`?leitung=1`): Gruppe freischalten → Code (legt automatisch eine große Wiederholung mit Abgabe am letzten Ferientag an). TN: Code + Vorname. Inhalte: `assets/ferien/winter-2026.json`, gebaut mit `python3 werkzeuge/ferien-bauen.py` (20 Tage, danach Audio erzeugen).
+- **Pro Tag:** Wort des Tages (eigener Satz wird erkannt), Schritt der Wiederholung (Fortschritt aus `live/wiederholung/{whCode}`), Team-Challenge (`runde`: Antworten der anderen erst nach der eigenen sichtbar + Warteliste · `sammeln`: Ziel N, keine Doppelten, optional Plural/Infinitiv · `kette`: nicht zweimal hintereinander · `wortkette`: Anfangsbuchstabe wird geprüft), optional Spiel mit Moderation (reihum nach Beitritt, „Ich übernehme“; Moderationskarte mit Material; ✅ durch Moderation oder Autor/in der beantworteten Nachricht), Gruppenchat.
+- **Ferienblog:** Foto (im Browser auf max. 1000 px / ~330 KB JPEG verkleinert) + persischer Text, ❤️, Kommentare. Fotos sieht die Gruppe erst nach Freigabe (Leitung oder Moderationsansicht), außer „Fotos sofort sichtbar“ ist an.
+- **Leitung:** Freigabe-Liste, Matrix Person × Tag (erledigte Tagesaufgaben), 🔥 Tage aktiv, ✅, persische Wörter, Blogbeiträge, Wiederholungs-Schritte; „👀 Gruppe ansehen & moderieren“ (`?code=…&lk=1`, alle Tage offen, löschen, als Lehrkraft schreiben).
+- **Daten:** `live/ferien/{code}`: `info` (gruppe, whCode, fotosFrei), `spieler/{pid}`, `teams/d/{tag}/{team|spiel|chat}/{id}`, `teams/blog`, `teams/bild/{id}` (Foto getrennt, wird einzeln geladen), `teams/like`, `teams/komm`, `teams/mod/{tag}`. Regeln `live/$spiel` genügen. `code.html` lädt bei großen Runden nur `phase`/`erstellt`.
+
 ## 🔁 Große Wiederholung als Hausaufgabe (wiederholung.html)
 
 Selbstständige Wiederholung mit Fortschritt für die Lehrkraft. Konsole → „🔁 Wiederholung (HA)“ (`?leitung=1`): Wiederholung wählen, Abgabe (Standard: nächster Montag 10:00) → Code, QR, „📋 Text für die Gruppe kopieren“. TN: Code + Vorname (Fortschritt hängt am Vornamen → geht auch auf einem anderen Gerät weiter). Vorschau mit allem offen: `wiederholung.html?probe=1`.

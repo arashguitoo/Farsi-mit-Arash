@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="de" translate="no" class="notranslate">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Ferien-Challenge · Farsi-Lernpfad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+<style>
+  .wrap{max-width:860px}
+  .klein-h{font-size:.76rem;font-weight:800;color:var(--tinte2);text-transform:uppercase;letter-spacing:.05em;margin:14px 0 6px}
+  .tabs{display:flex;gap:6px;margin:14px 0 10px;flex-wrap:wrap;position:sticky;top:0;z-index:5;background:var(--papier);padding:6px 0}
+  .tabs button{border:1px solid var(--linie);background:#fff;border-radius:999px;padding:7px 14px;font:inherit;font-weight:800;font-size:.9rem;cursor:pointer}
+  .tabs button.an{background:var(--lapis);border-color:var(--lapis);color:#fff}
+  .tabs .badge{background:var(--granat);color:#fff;border-radius:99px;padding:0 6px;font-size:.72rem;margin-left:3px}
+  .tagkopf{display:flex;gap:12px;align-items:center}
+  .tagkopf .ic{font-size:2.4rem}
+  .tagnav{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px}
+  .wortkarte{background:linear-gradient(135deg,var(--safran-hell),#fff);border:1px solid #ecd9b0;border-radius:16px;padding:12px 14px;text-align:center}
+  .wortkarte .w{font-family:var(--fa);font-size:2rem;font-weight:700;line-height:1.7}
+  .wortkarte .s{font-family:var(--fa);font-size:1.15rem;direction:rtl}
+  .check{display:grid;gap:6px;margin-top:8px}
+  .check .z{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--linie);border-radius:12px;padding:8px 12px}
+  .check .z.ok{background:var(--gruen-hell);border-color:#bcd9c6}
+  .check .z .h{font-size:1.2rem;width:26px;text-align:center}
+  .fe-box{background:#fff;border:1px solid var(--linie);border-radius:16px;padding:12px 14px;margin-top:12px}
+  .fe-box h3{margin:0 0 4px;display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+  .aufgabe-fa{font-family:var(--fa);direction:rtl;font-size:1.2rem;line-height:1.9;background:var(--papier);border-radius:10px;padding:8px 12px;margin:6px 0}
+  .bsp{font-family:var(--fa);direction:rtl;color:var(--tinte2);font-size:1rem}
+  .fortschritt{display:flex;align-items:center;gap:10px;margin:8px 0}
+  .fortschritt .balken{flex:1;height:10px;border-radius:99px;background:var(--papier2);overflow:hidden}
+  .fortschritt .balken i{display:block;height:100%;background:var(--gruen)}
+  .warten{font-size:.85rem;color:var(--tinte2)}
+  /* Chat (WhatsApp-Prinzip) */
+  .verlauf{background:#ece5dd;border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:6px;max-height:60vh;overflow:auto;margin-top:8px}
+  .bl{max-width:86%;background:#fff;border-radius:12px;padding:6px 10px;box-shadow:0 1px 1px rgba(0,0,0,.08);align-self:flex-start;position:relative}
+  .bl.ich{align-self:flex-end;background:#dcf8c6}
+  .bl.lk{background:#e7f0ff}.bl.mod{border:2px solid var(--safran)}
+  .bl .wer{font-size:.74rem;font-weight:800;color:var(--lapis)}
+  .bl .txt{font-family:var(--fa);font-size:1.12rem;line-height:1.8;white-space:pre-wrap;word-break:break-word}
+  .bl .fuss{display:flex;gap:8px;justify-content:flex-end;align-items:center;font-size:.7rem;color:var(--tinte2)}
+  .bl .fuss button{border:0;background:none;cursor:pointer;font-size:.78rem;color:var(--tinte2);padding:0 2px}
+  .bl .zitat{border-left:3px solid var(--lapis);background:rgba(0,0,0,.04);border-radius:6px;padding:3px 8px;font-size:.85rem;margin-bottom:3px}
+  .bl .zitat .fa{font-size:.95rem}
+  .bl.ok::after{content:"✅";position:absolute;top:-8px;right:-6px;font-size:1.1rem}
+  .bl.falsch{opacity:.6}.bl .hinweis{font-size:.72rem;color:var(--granat);font-weight:800}
+  .bl.zu .txt{filter:blur(5px);user-select:none}
+  .sysmsg{align-self:center;background:rgba(255,255,255,.85);border-radius:99px;padding:3px 12px;font-size:.8rem;text-align:center}
+  .eingabe{margin-top:8px}
+  .eingabe textarea{width:100%;min-height:64px;font-family:var(--fa);font-size:1.15rem;direction:rtl;border:2px solid var(--linie);border-radius:12px;padding:8px 10px;resize:vertical}
+  .eingabe .antwortauf{background:var(--lapis-hell);border-radius:10px;padding:4px 10px;font-size:.85rem;display:flex;justify-content:space-between;gap:8px;margin-bottom:4px}
+  .knopf-reihe{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:6px}
+  .tast{background:#eceae4;border-radius:12px;padding:6px;margin-top:6px;direction:rtl}
+  .tast .z{display:flex;gap:3px;justify-content:center;margin:3px 0;flex-wrap:wrap}
+  .tast button{min-width:30px;height:38px;border:0;border-radius:7px;background:#fff;font-family:var(--fa);font-size:1.15rem;cursor:pointer;box-shadow:0 1px 0 #ccc}
+  .tast button.breit{min-width:80px;font-family:var(--ui,inherit);font-size:.8rem}
+  .wbbox{background:#fff;border:1px solid var(--linie);border-radius:12px;padding:10px;margin-top:6px}
+  .modkarte{background:#fff7e3;border:2px dashed var(--safran);border-radius:14px;padding:10px 12px;margin-top:8px}
+  .modkarte li{font-family:var(--fa);direction:rtl;text-align:right;font-size:1.05rem;line-height:1.9}
+  /* Kalender */
+  .kal{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
+  .kt{border:1px solid var(--linie);background:#fff;border-radius:12px;padding:8px;text-align:center;cursor:pointer;font:inherit;color:inherit}
+  .kt .d{font-size:.75rem;color:var(--tinte2);font-weight:800}.kt .e{font-size:1.6rem}.kt .t{font-size:.8rem;font-weight:800;line-height:1.2}
+  .kt.heute{border:2px solid var(--safran)}.kt.zu{opacity:.45;cursor:default}.kt.voll{background:var(--gruen-hell)}
+  .kt .p{font-size:.72rem;margin-top:3px}
+  /* Blog */
+  .post{background:#fff;border:1px solid var(--linie);border-radius:16px;margin-top:12px;overflow:hidden}
+  .post .kopf2{display:flex;justify-content:space-between;gap:8px;padding:10px 12px;font-size:.85rem}
+  .post img{width:100%;display:block;max-height:70vh;object-fit:contain;background:#111}
+  .post .warte{background:var(--papier2);padding:30px 12px;text-align:center;color:var(--tinte2)}
+  .post .ptxt{font-family:var(--fa);direction:rtl;font-size:1.15rem;line-height:1.9;padding:8px 12px;white-space:pre-wrap}
+  .post .aktion{display:flex;gap:10px;padding:0 12px 8px;align-items:center;flex-wrap:wrap}
+  .post .komm{padding:0 12px 10px}
+  .post .komm .k{font-size:.92rem;margin:4px 0}.post .komm .k .fa{font-size:1.05rem}
+  .herz{border:0;background:none;cursor:pointer;font-size:1.1rem}
+  .vorschau img{max-width:100%;max-height:300px;border-radius:12px;margin-top:8px}
+  /* Gruppe / Leitung */
+  .mitglied{display:grid;grid-template-columns:1fr auto auto auto;gap:10px;align-items:center;background:#fff;border:1px solid var(--linie);border-radius:12px;padding:8px 12px;margin-top:6px}
+  table.mat{border-collapse:separate;border-spacing:3px;font-size:.82rem;width:100%}
+  table.mat th{font-size:.72rem;color:var(--tinte2);font-weight:800;text-align:center;white-space:nowrap}
+  table.mat td{text-align:center;border-radius:7px;padding:4px 3px;white-space:nowrap}
+  table.mat td.n{text-align:left;font-weight:800}
+  td.c0{background:var(--papier2);color:#bbb}td.c1{background:#e6f1e9}td.c2{background:#c9e3d1}td.c3{background:#9fcfae}td.c4{background:#6fb486;color:#fff}
+  .lk-code{font-size:2.4rem;font-weight:800;letter-spacing:.15em;color:var(--lapis)}
+  .freigabe{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+  .freigabe .f{background:#fff;border:1px solid var(--linie);border-radius:12px;overflow:hidden;font-size:.82rem}
+  .freigabe img{width:100%;height:130px;object-fit:cover;display:block;background:#eee}
+</style>
+</head>
+<body>
+<header class="kopf">
+  <div class="wrap">
+    <a href="index.html" class="medaillon" style="text-decoration:none">فا</a>
+    <div><h1 id="kopfTitel">❄️ Ferien-Challenge</h1><div class="unter" id="kopfUnter">Gemeinsam wiederholen · Farsi-Lernpfad</div></div>
+    <div class="rechts"><span class="kopf-btn" id="kopfInfo" style="background:transparent;border-color:transparent"></span></div>
+  </div>
+</header>
+<main class="wrap" style="padding-bottom:70px"><div id="app"><p class="muted" style="margin-top:30px">Lade …</p></div></main>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="assets/core.js"></script>
+<script src="assets/live-tools.js"></script>
+<script src="assets/schreiben/werkzeuge.js"></script>
+<script src="assets/woerterbuch.js"></script>
+<script>
+(function () {
+  const F = window.FARSI, { $, $$, esc, toast } = F, LT = window.LIVE_TOOLS, SW = window.SCHREIB_WERKZEUGE, WB = window.WOERTERBUCH;
+  const qs = new URLSearchParams(location.search);
+  const LEITUNG = !!qs.get("leitung"), LK = !!qs.get("lk"), ALLE = !!qs.get("alle");
+  let CODE = (qs.get("code") || "").replace(/\D/g, "") || null;
+  const gRef = c => F.ref(`live/ferien/${c}`);
+  const app = () => $("#app");
+  let DATA = null, ME = null, TAB = "heute", TAG = null, ANTWORT = {}, ENTWURF = { bild: null };
+  const S = { info: null, spieler: {}, d: {}, blog: {}, like: {}, komm: {}, mod: {}, wh: {} };
+  const BILD = {};
+
+  /* ---------- Hilfen ---------- */
+  const lsGet = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
+  const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } };
+  const pidVon = n => "p_" + n.trim().toLowerCase().replace(/[.#$\[\]\/\s]+/g, "_").slice(0, 30);
+  const HAR = /[ً-ْٰ]/g;
+  const norm = s => String(s || "").replace(HAR, "").replace(/[آأإ]/g, "ا").replace(/ي/g, "ی").replace(/ك/g, "ک").replace(/[.،؟!:«»()\-–]/g, " ").replace(/‌/g, "").replace(/\s+/g, " ").trim();
+  const isoTag = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  const HEUTE = () => isoTag(new Date());
+  const tagTxt = (t, lang) => new Date(t + "T12:00:00").toLocaleDateString("de-DE", lang ? { weekday: "long", day: "numeric", month: "long" } : { weekday: "short", day: "numeric", month: "numeric" });
+  const zeit = ts => new Date(ts).toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" });
+  const sayBtn = t => `<button class="say" data-say="${esc(t)}" title="vorlesen" style="border:0;background:none;cursor:pointer">🔊</button>`;
+  const faWoerter = s => (String(s || "").match(/[؀-ۿ‌]+/g) || []).length;
+  const arr = o => Object.entries(o || {}).filter(([, v]) => v).map(([id, v]) => Object.assign({ id }, v)).sort((a, b) => (a.ts || 0) - (b.ts || 0));
+  function verdrahteSay(el) { $$("[data-say]", el || document).forEach(b => b.onclick = e => { e.stopPropagation(); F.sprich(b.dataset.say); }); }
+  const TAGE = () => DATA.tage;
+  const tagIdx = t => TAGE().findIndex(x => x.tag === t);
+  const offen = t => ALLE || LEITUNG || LK || t <= HEUTE();
+  const mitglieder = () => Object.entries(S.spieler || {}).filter(([, s]) => s && s.name).sort((a, b) => (a[1].ts || 0) - (b[1].ts || 0));
+  const nameVon = pid => pid === "lk" ? "Lehrkraft" : ((S.spieler[pid] || {}).name || "?");
+  const msgs = (tag, b) => arr(((S.d || {})[tag] || {})[b]);
+  function moderator(t) {
+    const m = (S.mod || {})[t.tag]; if (m) return m;
+    const ms = mitglieder(); if (!ms.length) return null;
+    return ms[tagIdx(t.tag) % ms.length][0];
+  }
+  /* WH-Fortschritt: Schritt fertig? */
+  let WHSET = null;
+  const whFertig = (pid, sid) => { if (!WHSET || !sid) return false; const s = WHSET.schritte.find(x => x.id === sid); const a = ((S.wh || {})[pid] || {}).a || {}; return !!s && s.aufgaben.every(x => a[x.id] && a[x.id].done); };
+
+  /* ---------- Status je Person und Tag ---------- */
+  function status(pid, t) {
+    const team = msgs(t.tag, "team").filter(m => m.pid === pid && !m.re), spiel = msgs(t.tag, "spiel").filter(m => m.pid === pid), chat = msgs(t.tag, "chat").filter(m => m.pid === pid);
+    const w = norm(t.wort.fa).split(" ")[0];
+    const alleMsgs = team.concat(spiel, chat, msgs(t.tag, "team").filter(m => m.pid === pid && m.re));
+    const wort = alleMsgs.some(m => norm(m.txt).includes(w));
+    const blog = !!t.blog && arr(S.blog).some(p => p.pid === pid && p.tag === t.tag);
+    const punkte = alleMsgs.filter(m => m.ok).length;
+    const items = [{ k: "wort", ok: wort }, { k: "team", ok: team.length > 0 }];
+    if (t.wh) items.push({ k: "wh", ok: whFertig(pid, t.wh) });
+    if (t.spiel) items.push({ k: "spiel", ok: spiel.length > 0 });
+    if (t.blog) items.push({ k: "blog", ok: blog });
+    return { items, n: items.filter(x => x.ok).length, von: items.length, aktiv: alleMsgs.length > 0 || blog, punkte, woerter: alleMsgs.reduce((s, m) => s + faWoerter(m.txt), 0) };
+  }
+  function teamStand(t) {
+    const tm = t.team, list = msgs(t.tag, "team").filter(m => !m.re), ms = mitglieder();
+    if (tm.typ === "runde") { const dabei = new Set(list.map(m => m.pid)); const fehlt = ms.filter(([id]) => !dabei.has(id)).map(([, s]) => s.name); return { n: ms.filter(([id]) => dabei.has(id)).length, ziel: ms.length || 1, fehlt }; }
+    if (tm.typ === "sammeln") { const seen = new Set(); let n = 0; list.forEach(m => { const k = norm(m.txt); if (sammelGueltig(tm, m.txt) && !seen.has(k)) { seen.add(k); n++; } }); return { n, ziel: tm.ziel }; }
+    return { n: list.filter(m => !m.falsch).length, ziel: tm.ziel };
+  }
+  function sammelGueltig(tm, txt) {
+    const k = norm(txt); if (!k) return false;
+    if (tm.plural) return /(ها|ان)$/.test(k.replace(/\s/g, ""));
+    if (tm.infinitiv) return /(تن|دن|یدن|ن)$/.test(k.split(" ").pop()) && k.length >= 3;
+    return true;
+  }
+  const letzterBuchstabe = w => { const k = norm(w).replace(/\s/g, ""); return k.slice(-1); };
+  const ersterBuchstabe = w => norm(w).replace(/\s/g, "").slice(0, 1);
+  function streak(pid) { let n = 0; const h = HEUTE(); TAGE().filter(t => t.tag <= h).forEach(t => { if (status(pid, t).aktiv) n++; }); return n; }
+
+  /* =====================================================================
+     TEILNEHMENDE
+     ===================================================================== */
+  function zeichneStart(meld) {
+    const name = lsGet("farsi_fe_name", "");
+    app().innerHTML = `<div class="karte" style="margin-top:20px;max-width:540px;margin-inline:auto;text-align:center">
+      <div style="font-size:3.2rem">❄️</div><h2 style="margin:4px 0 0">${esc(DATA.titel)}</h2><div class="fa" style="font-size:1.25rem;color:var(--tinte2)">${esc(DATA.fa)}</div>
+      <p>Jeden Tag eine kleine Challenge – allein und als Team, mit Gruppenchat, Spielen und Ferienblog.</p>
+      <div style="display:grid;gap:10px;max-width:280px;margin:14px auto 0">
+        <input class="feld" id="code" inputmode="numeric" maxlength="4" placeholder="Code" value="${esc(CODE || "")}" style="text-align:center;font-size:1.4rem;letter-spacing:.2em">
+        <input class="feld" id="name" maxlength="20" placeholder="Vorname" value="${esc(name)}" style="text-align:center;font-size:1.15rem">
+        <button class="btn" id="los">Los geht’s ➜</button></div>
+      <p class="klein muted">Immer mit demselben Vornamen anmelden – dann geht es auch auf einem anderen Gerät weiter.</p>
+      <p class="klein" style="color:var(--granat);min-height:1.2em">${meld || ""}</p></div>`;
+    $("#los").onclick = () => beitreten($("#code").value.replace(/\D/g, ""), $("#name").value.trim());
+    $$("#code,#name").forEach(i => i.addEventListener("keydown", e => { if (e.key === "Enter") $("#los").click(); }));
+  }
+  async function beitreten(c, n) {
+    if (!/^\d{4}$/.test(c)) return zeichneStart("Der Code hat vier Ziffern.");
+    if (!n) return zeichneStart("Bitte gib deinen Vornamen ein.");
+    n = n.split(/\s+/)[0].slice(0, 20);
+    app().innerHTML = `<p class="muted" style="margin-top:30px">Verbinde …</p>`;
+    let info; try { info = (await F.mitTimeout(gRef(c).child("info").once("value"), 8000)).val(); } catch (e) { return zeichneStart("Keine Verbindung – bitte noch einmal versuchen."); }
+    if (!info) return zeichneStart("Diesen Code gibt es nicht.");
+    CODE = c; lsSet("farsi_fe_name", n); lsSet("farsi_wh_name", n); history.replaceState(null, "", "?code=" + c);
+    const id = pidVon(n);
+    try { const s = (await gRef(c).child("spieler/" + id).once("value")).val(); if (!s) await gRef(c).child("spieler/" + id).set({ name: n, ts: Date.now() }); } catch (e) { return zeichneStart("Anmelden hat nicht geklappt."); }
+    ME = { id, name: n };
+    LT.verbindung(gRef(c).child("spieler/" + id));
+    starteListener();
+  }
+  async function starteLk() {
+    firebase.auth().onAuthStateChanged(u => {
+      if (!u) { app().innerHTML = `<div class="karte" style="margin-top:20px">Bitte zuerst in der <a href="konsole.html">Konsole</a> anmelden.</div>`; return; }
+      ME = { id: "lk", name: "Lehrkraft", lk: true }; starteListener();
+    });
+  }
+  let ZT = null; const neu = () => { clearTimeout(ZT); ZT = setTimeout(() => { if (LT.tipptGerade(zeichne)) return; zeichne(); }, 80); };
+  function starteListener() {
+    const r = gRef(CODE);
+    r.child("info").on("value", s => { S.info = s.val() || {}; ladeWH(); neu(); });
+    r.child("spieler").on("value", s => { S.spieler = s.val() || {}; neu(); });
+    ["d", "blog", "like", "komm", "mod"].forEach(k => r.child("teams/" + k).on("value", s => { S[k] = s.val() || {}; neu(); }));
+  }
+  let WHL = null;
+  async function ladeWH() {
+    if (!S.info || !S.info.whCode || WHL === S.info.whCode) return;
+    WHL = S.info.whCode;
+    try { WHSET = await F.ladeJSON("assets/wiederholung/" + (DATA.wiederholung || "a-l1-10") + ".json"); } catch (e) { }
+    F.ref(`live/wiederholung/${WHL}/spieler`).on("value", s => { S.wh = s.val() || {}; neu(); });
+  }
+  function zeichne() {
+    if (!ME || !S.info) return;
+    if (LEITUNG) return zeichneLeitung();
+    const h = HEUTE(), t0 = TAGE().find(t => t.tag === h) || (h < TAGE()[0].tag ? TAGE()[0] : TAGE()[TAGE().length - 1]);
+    if (!TAG) TAG = t0.tag;
+    $("#kopfTitel").textContent = "❄️ " + (S.info.gruppe ? S.info.gruppe + " · " : "") + "Ferien-Challenge";
+    $("#kopfInfo").textContent = (ME.lk ? "👩‍🏫 Lehrkraft" : "👤 " + ME.name + (S.spieler[ME.id] ? " · 🔥 " + streak(ME.id) : ""));
+    const offenePosts = arr(S.blog).filter(p => p.hatBild && !p.frei && !S.info.fotosFrei).length;
+    let h2 = `<div class="tabs">${[["heute", "📅 Tag"], ["kalender", "🗓️ Kalender"], ["blog", "📸 Ferienblog" + (ME.lk && offenePosts ? ` <span class="badge">${offenePosts}</span>` : "")], ["gruppe", "👥 Gruppe"], ["info", "ℹ️ So geht’s"]].map(([k, l]) => `<button data-tab="${k}" class="${TAB === k ? "an" : ""}">${l}</button>`).join("")}</div>`;
+    if (TAB === "heute") h2 += tagHtml(TAGE().find(t => t.tag === TAG));
+    else if (TAB === "kalender") h2 += kalenderHtml();
+    else if (TAB === "blog") h2 += blogHtml();
+    else if (TAB === "gruppe") h2 += gruppeHtml();
+    else h2 += infoHtml();
+    LT.render(app(), h2);
+    verdrahte();
+  }
+  function infoHtml() {
+    return `<div class="karte"><h2 style="margin-top:0">ℹ️ So funktioniert die Ferien-Challenge</h2><ol class="ablauf" style="padding-left:20px;line-height:1.6">
+      <li><b>Jeden Tag</b> öffnet sich ein neuer Tag (${tagTxt(DATA.start)} – ${tagTxt(DATA.ende)}). Verpasste Tage kannst du nachholen.</li>
+      <li><b>🙋 Allein:</b> das Wort des Tages in einem eigenen Satz benutzen und – an vielen Tagen – ein Schritt der großen Wiederholung (Anfänger L1–L10).</li>
+      <li><b>🎯 Als Team:</b> eine gemeinsame Challenge. Manchmal seht ihr die Antworten der anderen erst, wenn ihr selbst geantwortet habt – wie in einer Gruppe auf WhatsApp. Bei Ketten-Aufgaben wartet ihr auf die anderen.</li>
+      <li><b>🎮 Spiel:</b> An manchen Tagen moderiert eine Person aus der Gruppe ein Spiel (es wechselt jeden Tag). Wer moderiert, sieht eine Karte mit Anleitung und Material und gibt ✅ für richtige Antworten. Wenn die Person keine Zeit hat: „Ich übernehme“.</li>
+      <li><b>📸 Ferienblog:</b> Fotos und kurze Texte auf Persisch – kommentiert und ❤️ die Beiträge der anderen.${S.info.fotosFrei ? "" : " Fotos sieht die Gruppe, sobald die Lehrkraft sie freigegeben hat."}</li>
+      <li>Alles auf Persisch – ⌨️ persische Tastatur und 📖 Wörterbuch sind eingebaut. Höflich und freundlich bleiben 🙂.</li>
+      <li>🔥 zählt, an wie vielen Tagen du mitgemacht hast.</li></ol></div>`;
+  }
+  function kalenderHtml() {
+    const h = HEUTE();
+    return `<div class="kal">${TAGE().map(t => { const o = offen(t.tag), st = ME.lk ? null : status(ME.id, t), ts = teamStand(t);
+      return `<button class="kt ${t.tag === h ? "heute" : ""} ${o ? "" : "zu"} ${st && st.n === st.von ? "voll" : ""}" data-tag="${t.tag}" ${o ? "" : "disabled"}><div class="d">${tagTxt(t.tag)}</div><div class="e">${o ? t.icon : "🔒"}</div><div class="t">${esc(t.titel)}</div>
+        ${o ? `<div class="p">${st ? `🙋 ${st.n}/${st.von}` : ""} · 🎯 ${Math.min(ts.n, ts.ziel)}/${ts.ziel}</div>` : ""}</button>`; }).join("")}</div>`;
+  }
+  /* ---------- Ein Tag ---------- */
+  function tagHtml(t) {
+    const i = tagIdx(t.tag), o = offen(t.tag);
+    let h = `<div class="karte"><div class="tagkopf"><span class="ic">${t.icon}</span><div><div class="klein muted">Tag ${i + 1} von ${TAGE().length} · ${tagTxt(t.tag, true)}</div><h2 style="margin:0">${esc(t.titel)} <span class="fa" style="font-weight:400;color:var(--tinte2)">${esc(t.fa)}</span></h2></div></div>
+      <div class="tagnav"><button class="btn zwei klein" data-tagnav="-1" ${i ? "" : "disabled"}>← gestern</button><span class="klein muted">${t.tag === HEUTE() ? "heute" : ""}</span><button class="btn zwei klein" data-tagnav="1" ${i < TAGE().length - 1 && offen(TAGE()[i + 1].tag) ? "" : "disabled"}>morgen →</button></div></div>`;
+    if (!o) return h + `<div class="karte" style="text-align:center"><div style="font-size:3rem">🔒</div><p>Dieser Tag öffnet sich am ${tagTxt(t.tag, true)}.</p></div>`;
+    h += `<div class="wortkarte" style="margin-top:12px"><div class="klein-h" style="margin:0">📝 Wort des Tages</div><div class="w">${esc(t.wort.fa)} ${sayBtn(t.wort.fa)}</div><div class="s">${esc(t.wort.satz)} ${sayBtn(t.wort.satz)}</div>
+      <div class="klein muted">Benutze das Wort heute in einem eigenen Satz – im Team, im Spiel oder im Chat.</div></div>`;
+    if (!ME.lk) {
+      const st = status(ME.id, t), lab = { wort: "📝 Wort des Tages in einem eigenen Satz", team: "🎯 Beitrag zur Team-Challenge", wh: "🔁 Schritt der großen Wiederholung", spiel: "🎮 beim Spiel mitmachen", blog: "📸 Beitrag im Ferienblog" };
+      h += `<div class="karte" style="margin-top:12px"><h3 style="margin:0">🙋 Deine Aufgaben heute <span class="klein muted">${st.n}/${st.von}</span></h3><div class="check">${st.items.map(x => `<div class="z ${x.ok ? "ok" : ""}"><span class="h">${x.ok ? "✅" : "⬜"}</span><span style="flex:1">${lab[x.k]}${x.k === "wh" && WHSET ? ` – <b>${esc((WHSET.schritte.find(s => s.id === t.wh) || {}).titel || "")}</b>` : ""}</span>
+        ${x.k === "wh" && !x.ok && S.info.whCode ? `<a class="btn klein" href="wiederholung.html?code=${S.info.whCode}" target="_blank" rel="noopener">▶ öffnen</a>` : ""}${x.k === "blog" && !x.ok ? `<button class="btn zwei klein" data-tab="blog">📸 posten</button>` : ""}</div>`).join("")}</div>
+        ${st.n === st.von ? `<p style="margin:8px 0 0;font-weight:800">🌟 Alles geschafft – شاباش!</p>` : ""}</div>`;
+    }
+    h += teamHtml(t);
+    if (t.spiel) h += spielHtml(t);
+    h += `<div class="fe-box"><h3>💬 Gruppenchat <span class="klein muted">frei plaudern – auf Persisch</span></h3>${verlaufHtml(t, "chat")}${eingabeHtml(t, "chat")}</div>`;
+    return h;
+  }
+  function teamHtml(t) {
+    const tm = t.team, ts = teamStand(t), list = msgs(t.tag, "team"), oben = list.filter(m => !m.re);
+    const ichDrin = oben.some(m => m.pid === ME.id) || ME.lk;
+    let h = `<div class="fe-box"><h3>🎯 Team-Challenge <span class="klein ${ts.n >= ts.ziel ? "" : "muted"}" style="font-weight:800">${ts.n >= ts.ziel ? "🎉 geschafft!" : ""}</span></h3>
+      <div class="aufgabe-fa">${esc(tm.fa)} ${sayBtn(tm.fa)}</div><div class="klein">${esc(tm.de)}</div>${tm.beispiel ? `<div class="bsp">مَثَلاً: ${esc(tm.beispiel)}</div>` : ""}
+      <div class="fortschritt"><div class="balken"><i style="width:${Math.min(100, Math.round(100 * ts.n / ts.ziel))}%"></i></div><b>${Math.min(ts.n, ts.ziel)} / ${ts.ziel}</b></div>
+      ${tm.typ === "runde" && ts.fehlt && ts.fehlt.length ? `<div class="warten">⏳ Wir warten noch auf: ${ts.fehlt.map(esc).join(", ")}</div>` : ""}`;
+    if (tm.typ === "runde" && !ichDrin) h += `<div class="warten" style="margin-top:6px">🔒 Die Antworten der anderen siehst du, sobald du selbst geantwortet hast.</div>`;
+    h += verlaufHtml(t, "team", { zu: tm.typ === "runde" && !ichDrin, start: tm.start });
+    h += eingabeHtml(t, "team");
+    return h + `</div>`;
+  }
+  function spielHtml(t) {
+    const sp = t.spiel, mod = moderator(t), ichMod = mod === ME.id;
+    let h = `<div class="fe-box"><h3>🎮 Spiel: ${esc(sp.titel)} <span class="klein">🎙️ moderiert von <b>${esc(mod ? nameVon(mod) : "–")}</b></span></h3><div class="klein">${esc(sp.de)}</div>`;
+    if (ichMod || ME.lk) h += `<div class="modkarte"><b>🎙️ ${ichMod ? "Du moderierst heute!" : "Moderationskarte (nur die Moderation sieht sie)"}</b><div class="klein">${esc(sp.mod)}</div>${sp.material.length ? `<ul style="margin:6px 0 0;padding-right:18px">${sp.material.map(m => `<li>${esc(m)}</li>`).join("")}</ul>` : ""}</div>`;
+    else if (!ME.lk) h += `<div class="knopf-reihe"><span class="klein muted">Moderation hat keine Zeit?</span><button class="btn zwei klein" data-uebernehmen="${t.tag}">🎙️ Ich übernehme</button></div>`;
+    h += verlaufHtml(t, "spiel") + eingabeHtml(t, "spiel");
+    return h + `</div>`;
+  }
+  function darfOk(t, b, m) {
+    if (ME.lk) return true;
+    if (m.pid === ME.id) return false;
+    if (b === "spiel" && moderator(t) === ME.id) return true;
+    if (m.re) { const p = msgs(t.tag, b).find(x => x.id === m.re); if (p && p.pid === ME.id) return true; }
+    return false;
+  }
+  function verlaufHtml(t, b, opt = {}) {
+    const list = msgs(t.tag, b), mod = moderator(t);
+    let h = `<div class="verlauf" data-scroll="v-${t.tag}-${b}">`;
+    if (opt.start) h += `<div class="bl"><div class="wer">🧊 Start</div><div class="txt" dir="rtl">${esc(opt.start)}</div></div>`;
+    if (!list.length && !opt.start) h += `<div class="sysmsg">Noch keine Nachrichten – fang an! 🙂</div>`;
+    list.forEach(m => {
+      const ich = m.pid === ME.id, zu = opt.zu && !ich && !m.lk, p = m.re ? list.find(x => x.id === m.re) : null;
+      h += `<div class="bl ${ich ? "ich" : ""} ${m.lk ? "lk" : ""} ${b === "spiel" && m.pid === mod ? "mod" : ""} ${m.ok ? "ok" : ""} ${m.falsch ? "falsch" : ""} ${zu ? "zu" : ""}">
+        <div class="wer">${m.lk ? "👩‍🏫 " : b === "spiel" && m.pid === mod ? "🎙️ " : ""}${esc(m.name || nameVon(m.pid))}</div>
+        ${p ? `<div class="zitat"><b>${esc(p.name || nameVon(p.pid))}</b> <span class="fa">${esc(String(p.txt).slice(0, 80))}</span></div>` : ""}
+        <div class="txt" dir="auto">${esc(zu ? "•••••• ••••• •••" : m.txt)}</div>${m.falsch ? `<div class="hinweis">${esc(m.falsch)}</div>` : ""}
+        <div class="fuss">${zu ? "" : `<button data-re="${t.tag}|${b}|${m.id}">↩︎ antworten</button>${!zu ? sayBtnKlein(m.txt) : ""}${darfOk(t, b, m) ? `<button data-ok="${t.tag}|${b}|${m.id}">${m.ok ? "✖ ✅ weg" : "✅ richtig"}</button>` : ""}${ich || ME.lk ? `<button data-weg="${t.tag}|${b}|${m.id}">🗑</button>` : ""}`}<span>${zeit(m.ts)}</span></div></div>`;
+    });
+    return h + `</div>`;
+  }
+  const sayBtnKlein = t => /[؀-ۿ]/.test(t) ? `<button data-say="${esc(t)}">🔊</button>` : "";
+  function eingabeHtml(t, b) {
+    const key = t.tag + "|" + b, re = ANTWORT[key];
+    let sperre = "";
+    if (b === "team" && (t.team.typ === "kette" || t.team.typ === "wortkette") && !ME.lk) {
+      const oben = msgs(t.tag, "team").filter(m => !m.re && !m.falsch), letzt = oben[oben.length - 1];
+      if (letzt && letzt.pid === ME.id && t.team.typ === "kette") sperre = "⏳ Du warst zuletzt dran – warte, bis jemand anderes weiterschreibt.";
+    }
+    if (sperre) return `<div class="warten" style="margin-top:8px">${sperre}</div>`;
+    const ph = { team: t.team.typ === "sammeln" ? "ein Wort / eine Sache …" : t.team.typ === "wortkette" ? "nächstes Wort …" : "deine Antwort auf Persisch …", spiel: "Antwort / Frage …", chat: "پیام به گُروه …" }[b];
+    const reM = re ? msgs(t.tag, b).find(m => m.id === re) : null;
+    return `<div class="eingabe">${reM ? `<div class="antwortauf"><span>↩︎ Antwort an <b>${esc(reM.name || nameVon(reM.pid))}</b>: <span class="fa">${esc(String(reM.txt).slice(0, 60))}</span></span><button data-reweg="${key}" style="border:0;background:none;cursor:pointer">✕</button></div>` : ""}
+      <textarea id="ein-${t.tag}-${b}" dir="rtl" maxlength="600" placeholder="${esc(ph)}"></textarea>
+      <div class="knopf-reihe"><button class="btn zwei klein" data-tast="${t.tag}-${b}">⌨️ Tastatur</button><button class="btn zwei klein" data-wb="${t.tag}-${b}">📖 Wörterbuch</button><button class="btn klein" data-senden="${t.tag}|${b}" style="margin-left:auto">📨 Senden</button></div>
+      <div class="tastbox" id="tast-${t.tag}-${b}" style="display:none"></div><div class="wbbox" id="wb-${t.tag}-${b}" style="display:none"></div></div>`;
+  }
+  async function senden(tag, b) {
+    const t = TAGE().find(x => x.tag === tag), ta = $(`#ein-${tag}-${b}`), txt = (ta.value || "").trim();
+    if (!txt) return;
+    if (!/[؀-ۿ]/.test(txt) && !ME.lk) { toast("Bitte auf Persisch schreiben 🙂 – die ⌨️ Tastatur hilft."); return; }
+    const key = tag + "|" + b, re = ANTWORT[key] || null, m = { pid: ME.id, name: ME.name, txt, ts: Date.now() };
+    if (re) m.re = re; if (ME.lk) m.lk = true;
+    if (b === "team" && !re) {
+      const tm = t.team, oben = msgs(tag, "team").filter(x => !x.re && !x.falsch);
+      if (tm.typ === "sammeln") {
+        if (!sammelGueltig(tm, txt)) { toast(tm.plural ? "Bitte ein Wort im Plural (ـها / ـان)." : "Bitte ein Verb im Infinitiv (… ـتَن / ـدَن)."); return; }
+        if (oben.some(x => norm(x.txt) === norm(txt))) { toast("Das hat schon jemand geschrieben – such etwas Neues! 🙂"); return; }
+      }
+      if (tm.typ === "wortkette") {
+        if (norm(txt).includes(" ")) { toast("Nur ein Wort pro Nachricht."); return; }
+        const vor = oben.length ? oben[oben.length - 1].txt : tm.start;
+        const soll = letzterBuchstabe(vor), ist = ersterBuchstabe(txt);
+        if (soll && ist !== soll) { toast(`Das Wort muss mit „${soll}“ anfangen (letzter Buchstabe von „${norm(vor)}“).`); return; }
+        if (oben.some(x => norm(x.txt) === norm(txt)) || norm(tm.start) === norm(txt)) { toast("Dieses Wort gab es schon."); return; }
+      }
+    }
+    try { await gRef(CODE).child(`teams/d/${tag}/${b}`).push(m); ta.value = ""; delete ANTWORT[key]; if (!ME.lk) gRef(CODE).child(`spieler/${ME.id}/last`).set(Date.now()); neu(); }
+    catch (e) { toast("Nicht gesendet – bitte Internet prüfen."); }
+  }
+  /* ---------- Blog ---------- */
+  function blogHtml() {
+    const t = TAGE().find(x => x.tag === (offen(HEUTE()) && tagIdx(HEUTE()) >= 0 ? HEUTE() : TAG)) || TAGE()[0];
+    const posts = arr(S.blog).reverse();
+    let h = "";
+    if (!ME.lk) h += `<div class="karte"><h3 style="margin-top:0">📸 Neuer Beitrag</h3>${t.blog ? `<div class="aufgabe-fa">${esc(t.blog.fa)} ${sayBtn(t.blog.fa)}</div><div class="klein">Idee für heute: ${esc(t.blog.de)}</div>` : `<div class="klein">Was hast du heute erlebt? Ein Foto und ein paar Sätze auf Persisch.</div>`}
+      <div class="knopf-reihe" style="margin-top:8px"><label class="btn zwei klein" style="cursor:pointer">📷 Foto wählen<input type="file" accept="image/*" id="foto" style="display:none"></label>${ENTWURF.bild ? `<button class="btn zwei klein" id="fotoWeg">✕ Foto entfernen</button>` : ""}</div>
+      <div class="vorschau">${ENTWURF.bild ? `<img src="${ENTWURF.bild}" alt="">` : ""}</div>
+      <div class="eingabe"><textarea id="blogText" dir="rtl" maxlength="1000" placeholder="چند جُمله به فارسی …"></textarea>
+      <div class="knopf-reihe"><button class="btn zwei klein" data-tast="blog">⌨️ Tastatur</button><button class="btn zwei klein" data-wb="blog">📖 Wörterbuch</button><button class="btn klein" id="posten" style="margin-left:auto">📤 Veröffentlichen</button></div>
+      <div class="tastbox" id="tast-blog" style="display:none"></div><div class="wbbox" id="wb-blog" style="display:none"></div></div>
+      ${S.info.fotosFrei ? "" : `<p class="klein muted" style="margin-bottom:0">Fotos sieht die Gruppe, sobald die Lehrkraft sie freigegeben hat. Der Text ist sofort sichtbar.</p>`}</div>`;
+    if (!posts.length) h += `<div class="karte" style="margin-top:12px;text-align:center"><div style="font-size:2.4rem">📸</div><p class="muted">Noch keine Beiträge – mach den Anfang!</p></div>`;
+    posts.forEach(p => {
+      const zeigBild = p.hatBild && (p.frei || S.info.fotosFrei || p.pid === ME.id || ME.lk), likes = Object.keys((S.like || {})[p.id] || {}), ich = likes.includes(ME.id), komm = arr((S.komm || {})[p.id]);
+      if (zeigBild && !BILD[p.id]) ladeBild(p.id);
+      const tg = TAGE().find(x => x.tag === p.tag);
+      h += `<div class="post"><div class="kopf2"><b>${esc(p.name)}</b><span class="muted">${tg ? tg.icon + " " + esc(tg.titel) + " · " : ""}${new Date(p.ts).toLocaleDateString("de-DE", { day: "numeric", month: "numeric" })} ${zeit(p.ts)}</span></div>
+        ${p.hatBild ? (zeigBild ? (BILD[p.id] ? `<img src="${BILD[p.id]}" alt="Foto von ${esc(p.name)}">` : `<div class="warte">Foto lädt …</div>`) : `<div class="warte">🖼️ Foto wartet auf Freigabe durch die Lehrkraft</div>`) : ""}
+        ${p.hatBild && !p.frei && !S.info.fotosFrei && (p.pid === ME.id || ME.lk) ? `<div class="klein" style="padding:4px 12px;color:var(--safran)">⏳ ${ME.lk ? "noch nicht freigegeben" : "Nur du siehst das Foto – es wartet auf Freigabe."}</div>` : ""}
+        <div class="ptxt">${esc(p.txt || "")}</div>
+        <div class="aktion"><button class="herz" data-like="${p.id}">${ich ? "❤️" : "🤍"} ${likes.length || ""}</button>${p.txt ? sayBtn(p.txt) : ""}
+          ${ME.lk && p.hatBild && !p.frei ? `<button class="btn klein" data-frei="${p.id}">✅ Foto freigeben</button>` : ""}${p.pid === ME.id || ME.lk ? `<button class="btn zwei klein" data-postweg="${p.id}">🗑 löschen</button>` : ""}</div>
+        <div class="komm">${komm.map(k => `<div class="k"><b>${esc(k.name)}:</b> <span class="fa" dir="auto">${esc(k.txt)}</span>${k.pid === ME.id || ME.lk ? ` <button data-kommweg="${p.id}|${k.id}" style="border:0;background:none;cursor:pointer;font-size:.75rem">🗑</button>` : ""}</div>`).join("")}
+          <div style="display:flex;gap:6px;margin-top:4px"><input class="feld" id="k-${p.id}" dir="rtl" placeholder="نَظَرِ تو …" style="flex:1;font-family:var(--fa);padding:6px 10px"><button class="btn zwei klein" data-komm="${p.id}">💬</button></div></div></div>`;
+    });
+    return h;
+  }
+  function ladeBild(id) { BILD[id] = ""; gRef(CODE).child("teams/bild/" + id).once("value").then(s => { BILD[id] = s.val() || "–"; neu(); }); }
+  function bildVerkleinern(file) {
+    return new Promise((res, rej) => {
+      const img = new Image();
+      img.onload = () => { let w = img.naturalWidth, h = img.naturalHeight; const m = 1000; if (Math.max(w, h) > m) { const f = m / Math.max(w, h); w = Math.round(w * f); h = Math.round(h * f); }
+        const c = document.createElement("canvas"); c.width = w; c.height = h; c.getContext("2d").drawImage(img, 0, 0, w, h);
+        let q = 0.78, d = c.toDataURL("image/jpeg", q); while (d.length > 330000 && q > 0.35) { q -= 0.1; d = c.toDataURL("image/jpeg", q); }
+        URL.revokeObjectURL(img.src); res(d); };
+      img.onerror = () => rej(new Error("Bild nicht lesbar")); img.src = URL.createObjectURL(file);
+    });
+  }
+  async function posten() {
+    const txt = ($("#blogText").value || "").trim();
+    if (!txt && !ENTWURF.bild) return toast("Schreib etwas oder wähle ein Foto.");
+    if (txt && !/[؀-ۿ]/.test(txt)) return toast("Bitte auf Persisch schreiben 🙂");
+    const tag = tagIdx(HEUTE()) >= 0 ? HEUTE() : TAG;
+    $("#posten").disabled = true;
+    try {
+      const r = gRef(CODE).child("teams/blog").push(), id = r.key;
+      if (ENTWURF.bild) await gRef(CODE).child("teams/bild/" + id).set(ENTWURF.bild);
+      await r.set({ pid: ME.id, name: ME.name, txt, ts: Date.now(), tag, hatBild: !!ENTWURF.bild, frei: false });
+      if (ENTWURF.bild) BILD[id] = ENTWURF.bild;
+      ENTWURF.bild = null; $("#blogText").value = ""; toast("📤 Veröffentlicht!"); neu();
+    } catch (e) { $("#posten").disabled = false; toast("Hat nicht geklappt – Foto zu groß oder keine Verbindung?"); }
+  }
+  function gruppeHtml() {
+    const ms = mitglieder(), h0 = HEUTE();
+    const zeilen = ms.map(([id, s]) => { let beitr = 0, pkt = 0, w = 0; TAGE().filter(t => offen(t.tag)).forEach(t => { const st = status(id, t); pkt += st.punkte; w += st.woerter; beitr += st.n; }); const posts = arr(S.blog).filter(p => p.pid === id).length; return { id, name: s.name, beitr, pkt, w, posts, streak: streak(id) }; })
+      .sort((a, b) => b.beitr - a.beitr);
+    const tageFertig = TAGE().filter(t => t.tag <= h0 && teamStand(t).n >= teamStand(t).ziel).length;
+    return `<div class="karte"><h3 style="margin-top:0">👥 Unsere Gruppe (${ms.length})</h3><p class="klein muted" style="margin-top:0">🎯 Team-Challenges geschafft: <b>${tageFertig}</b> · 🔥 = Tage aktiv · ✅ = richtige Antworten in Spielen · ✍️ = persische Wörter</p>
+      ${zeilen.map(z => `<div class="mitglied"><b>${esc(z.name)}${z.id === ME.id ? " (du)" : ""}</b><span title="Tage aktiv">🔥 ${z.streak}</span><span title="richtige Antworten">✅ ${z.pkt}</span><span title="persische Wörter">✍️ ${z.w}</span></div>`).join("") || `<p class="muted">Noch niemand da.</p>`}</div>`;
+  }
+  /* ---------- Verdrahten ---------- */
+  function einfuegen(ta, s) { const a = ta.selectionStart ?? ta.value.length, b = ta.selectionEnd ?? a; ta.value = ta.value.slice(0, a) + s + ta.value.slice(b); ta.focus(); ta.setSelectionRange(a + s.length, a + s.length); }
+  const tastHtml = () => `<div class="tast">${SW.TASTATUR.map(z => `<div class="z">${z.map(k => `<button type="button" data-taste="${esc(k)}">${esc(k)}</button>`).join("")}</div>`).join("")}<div class="z"><button type="button" class="breit" data-taste="⌫">⌫ löschen</button><button type="button" class="breit" data-taste="${SW.ZWNJ}">Halbabstand</button><button type="button" class="breit" data-taste=" " style="min-width:150px">Leerzeichen</button></div></div>`;
+  function tastVerdrahten(box, ta) { $$("[data-taste]", box).forEach(b => { b.onmousedown = e => e.preventDefault(); b.onclick = () => { const k = b.dataset.taste; if (k === "⌫") { const s = ta.selectionStart; if (s > 0) { ta.value = ta.value.slice(0, s - 1) + ta.value.slice(s); ta.setSelectionRange(s - 1, s - 1); } } else einfuegen(ta, k.replace(/^ـ/, "")); }; }); }
+  function verdrahte() {
+    verdrahteSay(app());
+    $$("[data-tab]").forEach(b => b.onclick = () => { TAB = b.dataset.tab; zeichne(); window.scrollTo(0, 0); });
+    $$("[data-tag]").forEach(b => b.onclick = () => { TAG = b.dataset.tag; TAB = "heute"; zeichne(); window.scrollTo(0, 0); });
+    $$("[data-tagnav]").forEach(b => b.onclick = () => { const i = tagIdx(TAG) + +b.dataset.tagnav; if (TAGE()[i]) { TAG = TAGE()[i].tag; zeichne(); window.scrollTo(0, 0); } });
+    $$("[data-senden]").forEach(b => b.onclick = () => { const [t, k] = b.dataset.senden.split("|"); senden(t, k); });
+    $$("[data-re]").forEach(b => b.onclick = () => { const [t, k, id] = b.dataset.re.split("|"); ANTWORT[t + "|" + k] = id; zeichne(); const ta = $(`#ein-${t}-${k}`); if (ta) ta.focus(); });
+    $$("[data-reweg]").forEach(b => b.onclick = () => { delete ANTWORT[b.dataset.reweg]; zeichne(); });
+    $$("[data-ok]").forEach(b => b.onclick = () => { const [t, k, id] = b.dataset.ok.split("|"); const m = msgs(t, k).find(x => x.id === id); gRef(CODE).child(`teams/d/${t}/${k}/${id}/ok`).set(m && m.ok ? null : ME.id); });
+    $$("[data-weg]").forEach(b => b.onclick = () => { if (!confirm("Nachricht löschen?")) return; const [t, k, id] = b.dataset.weg.split("|"); gRef(CODE).child(`teams/d/${t}/${k}/${id}`).set(null); });
+    $$("[data-uebernehmen]").forEach(b => b.onclick = () => { gRef(CODE).child("teams/mod/" + b.dataset.uebernehmen).set(ME.id).then(() => toast("🎙️ Du moderierst heute – deine Karte ist offen.")); });
+    $$("[data-tast]").forEach(b => b.onclick = () => { const k = b.dataset.tast, box = $("#tast-" + k), ta = k === "blog" ? $("#blogText") : $("#ein-" + k); if (!box.innerHTML) { box.innerHTML = tastHtml(); tastVerdrahten(box, ta); } box.style.display = box.style.display === "none" ? "" : "none"; box.classList.add("lt-frei"); });
+    $$("[data-wb]").forEach(b => b.onclick = () => { const box = $("#wb-" + b.dataset.wb); if (!box.dataset.da) { box.dataset.da = 1; WB.einbauen(box, { titel: "📖 Wörterbuch", sofort: true }); } box.style.display = box.style.display === "none" ? "" : "none"; });
+    $$("textarea[id^=ein-]").forEach(ta => ta.addEventListener("keydown", e => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { const [, t, k] = ta.id.match(/^ein-(.+)-(team|spiel|chat)$/) || []; if (t) senden(t, k); } }));
+    const f = $("#foto"); if (f) f.onchange = async () => { const file = f.files[0]; if (!file) return; try { ENTWURF.bild = await bildVerkleinern(file); zeichne(); } catch (e) { toast("Das Foto konnte nicht gelesen werden."); } };
+    if ($("#fotoWeg")) $("#fotoWeg").onclick = () => { ENTWURF.bild = null; zeichne(); };
+    if ($("#posten")) $("#posten").onclick = posten;
+    $$("[data-like]").forEach(b => b.onclick = () => { const id = b.dataset.like, ich = ((S.like || {})[id] || {})[ME.id]; gRef(CODE).child(`teams/like/${id}/${ME.id}`).set(ich ? null : true); });
+    $$("[data-komm]").forEach(b => b.onclick = () => { const id = b.dataset.komm, inp = $("#k-" + id), txt = (inp.value || "").trim(); if (!txt) return; if (!/[؀-ۿ]/.test(txt) && !ME.lk) return toast("Bitte auf Persisch kommentieren 🙂"); gRef(CODE).child(`teams/komm/${id}`).push({ pid: ME.id, name: ME.name, txt, ts: Date.now() }); inp.value = ""; });
+    $$("[data-kommweg]").forEach(b => b.onclick = () => { const [p, k] = b.dataset.kommweg.split("|"); gRef(CODE).child(`teams/komm/${p}/${k}`).set(null); });
+    $$("[data-frei]").forEach(b => b.onclick = () => gRef(CODE).child(`teams/blog/${b.dataset.frei}/frei`).set(true).then(() => toast("✅ Foto freigegeben")));
+    $$("[data-postweg]").forEach(b => b.onclick = () => { if (!confirm("Beitrag löschen?")) return; const id = b.dataset.postweg; gRef(CODE).child("teams/blog/" + id).set(null); gRef(CODE).child("teams/bild/" + id).set(null); gRef(CODE).child("teams/komm/" + id).set(null); gRef(CODE).child("teams/like/" + id).set(null); });
+    if (LEITUNG) verdrahteLeitung();
+  }
+
+  /* =====================================================================
+     LEITUNG
+     ===================================================================== */
+  async function startLeitung() {
+    $("#kopfTitel").textContent = "❄️ Ferien-Challenge – Leitung";
+    firebase.auth().onAuthStateChanged(async u => {
+      if (!u) { app().innerHTML = `<div class="karte" style="margin-top:20px"><h2>Nur für Lehrkräfte</h2><p>Bitte zuerst in der <a href="konsole.html">Konsole</a> anmelden.</p></div>`; return; }
+      if (CODE) { ME = { id: "lk", name: "Lehrkraft", lk: true }; return starteListener(); }
+      app().innerHTML = `<div class="karte" style="margin-top:18px"><h2 style="margin-top:0">📋 Meine Ferien-Gruppen</h2><div id="liste"><p class="muted klein">Lade …</p></div></div>
+        <div class="karte" style="margin-top:12px"><h2 style="margin-top:0">➕ Neue Ferien-Gruppe freischalten</h2>
+        <p>${esc(DATA.titel)}: ${TAGE().length} Tage (${tagTxt(DATA.start)} – ${tagTxt(DATA.ende)}). Jeden Tag Wort des Tages, ein Schritt der großen Wiederholung (Anfänger L1–L10), Team-Challenge, an manchen Tagen ein Spiel, das die Gruppe selbst moderiert, Gruppenchat und Ferienblog mit Fotos. Die Wiederholung wird automatisch mit angelegt.</p>
+        <div class="klein-h">Gruppe</div><input class="feld" id="gruppe" placeholder="z. B. Fortgeschrittene I" style="max-width:320px">
+        <label style="display:flex;gap:8px;align-items:center;margin-top:10px"><input type="checkbox" id="fotosFrei"> Fotos sofort für alle sichtbar (ohne meine Freigabe)</label>
+        <div class="btnreihe" style="margin-top:14px"><button class="btn" id="neu">➕ Freischalten</button></div></div>`;
+      $("#neu").onclick = async () => {
+        const gruppe = $("#gruppe").value.trim(); if (!gruppe) return toast("Bitte einen Gruppennamen eingeben.");
+        $("#neu").disabled = true;
+        try {
+          const bis = new Date(DATA.ende + "T23:59:00").getTime();
+          const wh = await LT.neueRunde(c => F.ref(`live/wiederholung/${c}`), { erstellt: Date.now(), phase: "spiel", set: DATA.wiederholung || "a-l1-10", bis, titel: "Ferien-Wiederholung · " + gruppe });
+          const c = await LT.neueRunde(gRef, { erstellt: Date.now(), phase: "spiel", info: { set: DATA.id, gruppe, whCode: wh, fotosFrei: $("#fotosFrei").checked, erstellt: Date.now() } });
+          location.href = "?leitung=1&code=" + c;
+        } catch (e) { $("#neu").disabled = false; toast("Das hat nicht geklappt: " + (e.message || e)); }
+      };
+      try {
+        const alle = (await F.mitTimeout(F.ref("live/ferien").orderByChild("erstellt").limitToLast(30).once("value"), 10000)).val() || {};
+        const e = Object.entries(alle).filter(([, g]) => g && g.info).sort((a, b) => (b[1].erstellt || 0) - (a[1].erstellt || 0));
+        $("#liste").innerHTML = e.length ? e.map(([c, g]) => `<div class="mitglied" style="grid-template-columns:auto 1fr auto auto"><b style="font-size:1.2rem;letter-spacing:.1em">${c}</b><span>${esc(g.info.gruppe || "")} <span class="klein muted">· ${Object.values(g.spieler || {}).filter(s => s && s.name).length} TN · Wiederholung ${esc(g.info.whCode || "–")}</span></span><a class="btn zwei klein" href="?code=${c}&lk=1" target="_blank">👀 Gruppe ansehen</a><a class="btn klein" href="?leitung=1&code=${c}">Übersicht ➜</a></div>`).join("") : `<p class="muted klein">Noch keine Gruppe freigeschaltet.</p>`;
+      } catch (err) { $("#liste").innerHTML = `<p class="klein muted">Liste konnte nicht geladen werden.</p>`; }
+    });
+  }
+  function zeichneLeitung() {
+    const url = location.origin + location.pathname + "?code=" + CODE, ms = mitglieder(), h0 = HEUTE();
+    const offeneFotos = arr(S.blog).filter(p => p.hatBild && !p.frei);
+    let h = `<div class="karte" style="margin-top:14px;display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center"><div>
+        <div class="klein muted">${esc(S.info.gruppe || "")} · Code für die Gruppe</div><div class="lk-code">${CODE}</div><div class="klein" style="word-break:break-all">${esc(url)}</div>
+        <div class="knopf-reihe"><button class="btn zwei klein" id="kopie">📋 Text für die Gruppe kopieren</button><a class="btn klein" href="?code=${CODE}&lk=1" target="_blank">👀 Gruppe ansehen & moderieren</a>${S.info.whCode ? `<a class="btn zwei klein" href="wiederholung.html?leitung=1&code=${S.info.whCode}" target="_blank">🔁 Wiederholung (${S.info.whCode})</a>` : ""}</div>
+        <label class="klein" style="display:flex;gap:6px;align-items:center;margin-top:8px"><input type="checkbox" id="fotosFrei" ${S.info.fotosFrei ? "checked" : ""}> Fotos ohne Freigabe sofort für alle sichtbar</label>
+        <div style="margin-top:6px"><a class="klein" href="?leitung=1">← alle Ferien-Gruppen</a></div></div><div id="qr"></div></div>`;
+    if (offeneFotos.length) {
+      h += `<div class="karte" style="margin-top:12px"><h3 style="margin-top:0">🖼️ Fotos zur Freigabe (${offeneFotos.length})</h3><div class="freigabe">${offeneFotos.map(p => { if (!BILD[p.id]) ladeBild(p.id);
+        return `<div class="f">${BILD[p.id] ? `<img src="${BILD[p.id]}" alt="">` : `<div style="height:130px;display:flex;align-items:center;justify-content:center">lädt …</div>`}<div style="padding:6px 8px"><b>${esc(p.name)}</b> · ${new Date(p.ts).toLocaleDateString("de-DE", { day: "numeric", month: "numeric" })}<div class="fa" style="font-size:.95rem">${esc(String(p.txt || "").slice(0, 60))}</div>
+          <div class="knopf-reihe"><button class="btn klein" data-frei="${p.id}">✅ freigeben</button><button class="btn zwei klein" data-postweg="${p.id}">🗑</button></div></div></div>`; }).join("")}</div></div>`;
+    }
+    const tage = TAGE().filter(t => t.tag <= h0 || ALLE);
+    h += `<div class="karte" style="margin-top:12px;overflow:auto"><h3 style="margin-top:0">📊 Wer macht was? (${ms.length} TN)</h3>`;
+    if (!ms.length) h += `<p class="muted">Noch niemand dabei – schick den Code an die Gruppe.</p>`;
+    else {
+      h += `<table class="mat"><tr><th style="text-align:left">Name</th>${TAGE().map(t => `<th title="${esc(t.titel)}">${t.tag.slice(8)}.<br>${t.icon}</th>`).join("")}<th>🔥</th><th>✅</th><th>✍️</th><th>📸</th><th>🔁</th><th>zuletzt</th></tr>`;
+      ms.forEach(([id, s]) => {
+        let pkt = 0, w = 0;
+        const zellen = TAGE().map(t => { if (t.tag > h0 && !ALLE) return `<td class="c0">·</td>`; const st = status(id, t); pkt += st.punkte; w += st.woerter; const k = st.n === 0 ? 0 : Math.min(4, Math.ceil(4 * st.n / st.von)); return `<td class="c${k}" title="${esc(t.titel)}: ${st.n}/${st.von}">${st.n || ""}</td>`; }).join("");
+        const whDone = WHSET ? WHSET.schritte.filter(x => whFertig(id, x.id)).length : 0;
+        h += `<tr><td class="n">${esc(s.name)}</td>${zellen}<td>${streak(id)}</td><td>${pkt}</td><td>${w}</td><td>${arr(S.blog).filter(p => p.pid === id).length}</td><td>${whDone}/12</td><td class="klein muted">${s.last ? new Date(s.last).toLocaleString("de-DE", { weekday: "short", hour: "2-digit", minute: "2-digit" }) : "–"}</td></tr>`;
+      });
+      h += `</table><p class="klein muted">Zahl = erledigte Tagesaufgaben (Wort des Tages, Team, Wiederholung, Spiel, Blog) · 🔥 Tage aktiv · ✅ richtige Antworten in Spielen · ✍️ persische Wörter · 📸 Blogbeiträge · 🔁 Schritte der Wiederholung</p>`;
+    }
+    h += `</div><div class="karte" style="margin-top:12px"><h3 style="margin-top:0">🎯 Team-Challenges & Spiele</h3>${tage.map(t => { const ts = teamStand(t), mod = t.spiel ? moderator(t) : null, n = msgs(t.tag, "team").length + msgs(t.tag, "spiel").length + msgs(t.tag, "chat").length;
+      return `<div class="mitglied" style="grid-template-columns:auto 1fr auto auto"><span>${t.icon} <b>${t.tag.slice(8)}.${t.tag.slice(5, 7)}.</b></span><span>${esc(t.titel)} <span class="klein muted">· ${n} Nachrichten${mod ? " · 🎙️ " + esc(nameVon(mod)) : ""}</span></span><span>${ts.n >= ts.ziel ? "🎉" : ""} ${Math.min(ts.n, ts.ziel)}/${ts.ziel}</span><a class="btn zwei klein" href="?code=${CODE}&lk=1&tag=${t.tag}" target="_blank">ansehen</a></div>`; }).join("") || `<p class="muted">Die Ferien beginnen am ${tagTxt(DATA.start, true)}.</p>`}</div>`;
+    LT.render(app(), h);
+    try { new QRCode($("#qr"), { text: url, width: 130, height: 130 }); } catch (e) { }
+    verdrahte();
+  }
+  function verdrahteLeitung() {
+    const k = $("#kopie"); if (k) k.onclick = () => {
+      const url = location.origin + location.pathname + "?code=" + CODE;
+      const t = `❄️ Ferien-Challenge (${tagTxt(DATA.start)} – ${tagTxt(DATA.ende)})\n${url}\nCode: ${CODE} – immer mit demselben Vornamen anmelden.\n\nJeden Tag öffnet sich ein neuer Tag:\n• 📝 Wort des Tages – benutzt es in einem eigenen Satz\n• 🔁 an vielen Tagen ein Schritt der großen Wiederholung (Anfänger L1–L10)\n• 🎯 eine Team-Challenge – manchmal seht ihr die Antworten der anderen erst nach eurer eigenen\n• 🎮 an manchen Tagen ein Spiel, das jemand aus der Gruppe moderiert (wechselt täglich)\n• 💬 Gruppenchat und 📸 Ferienblog mit Fotos – kommentiert euch gegenseitig!\nAlles auf Persisch (Tastatur und Wörterbuch sind eingebaut). Verpasste Tage könnt ihr nachholen.\nSchöne Ferien! ☃️`;
+      (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast("📋 Kopiert!")).catch(() => prompt("Bitte kopieren:", t));
+    };
+    const fr = $("#fotosFrei"); if (fr) fr.onchange = () => gRef(CODE).child("info/fotosFrei").set(fr.checked).then(() => toast(fr.checked ? "Fotos sind ab jetzt sofort sichtbar." : "Fotos brauchen ab jetzt deine Freigabe."));
+  }
+
+  /* ---------- Start ---------- */
+  window.FE = { S, get ME() { return ME; }, get DATA() { return DATA; } };
+  F.initFB();
+  F.ladeJSON("assets/ferien/winter-2026.json").then(d => {
+    DATA = d;
+    const t = qs.get("tag"); if (t && d.tage.some(x => x.tag === t)) TAG = t;
+    if (LEITUNG) return startLeitung();
+    if (LK && CODE) return starteLk();
+    zeichneStart();
+    const n = lsGet("farsi_fe_name", ""); if (CODE && n) beitreten(CODE, n);
+  }).catch(e => { app().innerHTML = `<div class="karte" style="margin-top:20px">Konnte die Ferien-Challenge nicht laden.<br><span class="klein muted">${esc(e.message || e)}</span></div>`; });
+})();
+</script>
+</body>
+</html>
