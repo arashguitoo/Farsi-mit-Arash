@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="de" translate="no" class="notranslate">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0f1d33">
+<title>Winter-Challenge · Farsi-Lernpfad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+<style>
+  :root{--nacht1:#0f1d33;--nacht2:#1d3557;--nacht3:#2b4a70;--frost:#eaf2f8;--gold:#e9c46a;--gold2:#f4dfa0;--eis:#a8dadc;--rot:#c8553d;--gruenw:#4f9d69}
+  html,body{background:var(--nacht1)}
+  body{background:var(--nacht1);color:var(--frost);min-height:100vh}
+  body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,var(--nacht1) 0%,var(--nacht2) 60%,var(--nacht3) 100%)}
+  #schnee{position:fixed;inset:0;pointer-events:none;z-index:0}
+  .wi-kopf{position:relative;z-index:2;padding:14px 0 4px}
+  .wi-kopf .wrap{display:flex;align-items:center;gap:12px}
+  .wi-mond{width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fffbe8,#f1e2a8 60%,#d8c27a);box-shadow:0 0 24px rgba(244,223,160,.45);flex:none;display:flex;align-items:center;justify-content:center;font-family:var(--fa);color:#7a6a2e;font-weight:800;text-decoration:none}
+  .wi-kopf h1{font-size:1.08rem;margin:0;color:#fff;line-height:1.2}
+  .wi-kopf .wi-u{font-size:.82rem;color:#bcd0e3}
+  .wi-kopf .rechts{margin-left:auto;text-align:right}
+  .wi-chip{display:inline-block;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:99px;padding:3px 10px;font-weight:800;font-size:.85rem;color:#fff;white-space:nowrap}
+  main.wrap{position:relative;z-index:1;max-width:720px;padding-bottom:80px}
+  .fa,.wi-fa{font-family:var(--fa);direction:rtl;unicode-bidi:isolate}
+  bdi.de{direction:ltr;unicode-bidi:isolate}
+  /* Reiter */
+  .wi-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0 12px}
+  .wi-tabs button{background:rgba(255,255,255,.08);color:#dce8f2;border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:8px 4px;font:inherit;font-weight:800;font-size:.88rem;cursor:pointer;white-space:nowrap}
+  .wi-tabs button.an{background:var(--gold);color:#2b2410;border-color:var(--gold)}
+  /* Kalender */
+  .wi-kal{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  @media(min-width:620px){.wi-kal{grid-template-columns:repeat(5,1fr)}}
+  .wi-tuer{position:relative;aspect-ratio:1/1.08;border-radius:14px;border:1px solid rgba(255,255,255,.16);background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.03));color:#fff;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px;overflow:hidden}
+  .wi-tuer .wi-tn{font-size:1.7rem;font-weight:800;line-height:1}
+  .wi-tuer .wi-td{font-size:.68rem;color:#bcd0e3}
+  .wi-tuer .wi-ti{font-size:1.25rem;line-height:1.1}
+  .wi-tuer .wi-tp{display:flex;gap:3px;margin-top:2px}
+  .wi-tuer .wi-tp i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.25)}
+  .wi-tuer .wi-tp i.ok{background:var(--gold)}
+  .wi-tuer.zu{cursor:default;background:repeating-linear-gradient(135deg,rgba(255,255,255,.05) 0 8px,rgba(255,255,255,.02) 8px 16px);color:#8ea6bf}
+  .wi-tuer.zu .wi-tn{color:#8ea6bf}
+  .wi-tuer.zu::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;background:rgba(200,85,61,.55)}
+  .wi-tuer.zu::before{content:"";position:absolute;top:50%;left:0;right:0;height:2px;background:rgba(200,85,61,.55)}
+  .wi-tuer.heute{border-color:var(--gold);box-shadow:0 0 0 2px rgba(233,196,106,.35),0 0 22px rgba(233,196,106,.35);animation:wi-glimm 2.6s ease-in-out infinite}
+  @keyframes wi-glimm{50%{box-shadow:0 0 0 2px rgba(233,196,106,.55),0 0 30px rgba(233,196,106,.55)}}
+  .wi-tuer.fertig{background:linear-gradient(160deg,rgba(233,196,106,.32),rgba(233,196,106,.08));border-color:rgba(233,196,106,.6)}
+  .wi-tuer.final{border:2px solid var(--gold2);background:linear-gradient(160deg,rgba(233,196,106,.22),rgba(255,255,255,.04))}
+  /* Karten (hell, gut lesbar) */
+  .wi-karte{background:#fbfcfd;color:#1E2326;border-radius:18px;padding:16px;box-shadow:0 8px 30px rgba(0,0,0,.25);position:relative}
+  .wi-karte h2,.wi-karte h3{margin-top:0}
+  .wi-karte .muted{color:#5b6670}
+  .wi-dunkel{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:14px;color:#e8f0f6}
+  .wi-dunkel .muted{color:#a9bdd0}
+  .wi-bonus{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+  .wi-bonus span{border-radius:10px;padding:3px 9px;font-size:.8rem;font-weight:800;background:#eef2f5;color:#5b6670}
+  .wi-bonus span.jetzt{background:var(--gold);color:#2b2410}
+  .wi-aufg{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:12px;border:1px solid #e3e7ea;border-radius:14px;margin-top:10px;background:#fff;cursor:pointer;font:inherit;color:inherit;text-align:left;width:100%}
+  .wi-aufg .wi-ae{font-size:1.6rem}
+  .wi-aufg .wi-at{font-weight:800}
+  .wi-aufg .wi-as{font-size:.82rem;color:#5b6670}
+  .wi-aufg.ok{background:#f6fbf3;border-color:#bcdcb1}
+  .wi-aufg .wi-ap{font-weight:800;color:#8a6d1f;white-space:nowrap}
+  /* Übung */
+  .wi-fort{height:6px;background:#e7ecef;border-radius:99px;overflow:hidden;margin:6px 0 12px}
+  .wi-fort b{display:block;height:100%;background:linear-gradient(90deg,var(--eis),#5fa8d3);border-radius:99px;transition:width .3s}
+  .wi-anl{font-size:.95rem;color:#3c4650;margin-bottom:10px}
+  .wi-hint{font-size:.8rem;color:#5b6670;margin-top:8px}
+  .wi-paare{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .wi-spalte{display:grid;gap:8px;align-content:start}
+  .wi-k{border:2px solid #dfe5ea;background:#fff;border-radius:12px;padding:9px 8px;font:inherit;cursor:pointer;min-height:48px;display:flex;align-items:center;justify-content:center;text-align:center;color:#1E2326;transition:transform .12s}
+  .wi-k.fa{font-family:var(--fa);font-size:1.25rem;direction:rtl}
+  .wi-k.emoji{font-size:1.7rem}
+  .wi-k.de{font-size:1rem;font-weight:700}
+  .wi-k.sel{border-color:#5fa8d3;background:#eaf4fb}
+  .wi-k.ok{border-color:#9cc98c;background:#eef7ea;color:#3d6b31;cursor:default}
+  .wi-k.weg{visibility:hidden}
+  .wi-falsch{animation:wi-wackel .35s}
+  @keyframes wi-wackel{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+  .wi-kisten{display:grid;gap:8px;margin-bottom:12px}
+  .wi-kiste{border:2px dashed #c9d3db;border-radius:14px;padding:8px;min-height:70px;background:#f7f9fb;cursor:pointer;font:inherit;color:inherit;text-align:center}
+  .wi-kiste .wi-kt{font-weight:800;font-size:1.05rem;margin-bottom:4px}
+  .wi-kiste .wi-kt .fa{font-size:1.15rem}
+  .wi-kiste .drin{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;direction:rtl}
+  .wi-kiste .drin span{font-family:var(--fa);background:#eef7ea;border-radius:9px;padding:1px 9px;font-size:1.05rem;color:#3d6b31}
+  .wi-kiste.ziel{border-color:#5fa8d3;background:#eaf4fb}
+  .wi-pool{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+  .wi-pool.fa{direction:rtl}.wi-pool.de{direction:ltr}
+  .wi-pool .wi-k{min-height:44px;padding:6px 13px}
+  .wi-antwort{min-height:62px;border-bottom:2px solid #cfd8df;display:flex;flex-wrap:wrap;gap:7px;align-items:center;padding:6px 2px 10px;margin-bottom:12px}
+  .wi-antwort.fa{direction:rtl}.wi-antwort.de{direction:ltr}
+  .wi-antwort .wi-k{min-height:42px;padding:5px 12px;background:#eaf4fb;border-color:#b8d8ec}
+  .wi-antwort.richtig .wi-k{background:#eef7ea;border-color:#9cc98c}
+  .wi-wort{font-family:var(--fa);font-size:2.6rem;font-weight:800;text-align:center;min-height:62px;direction:rtl}
+  .wi-vorgabe{background:#f3f6f9;border-radius:12px;padding:10px 12px;margin-bottom:10px;font-size:1.12rem;font-weight:700}
+  .wi-vorgabe.fa{font-family:var(--fa);font-size:1.35rem;font-weight:600;direction:rtl;text-align:right}
+  .wi-meldung{min-height:1.4em;font-weight:800;margin-top:8px;text-align:center}
+  .wi-meldung.gut{color:#3d6b31}.wi-meldung.schlecht{color:#b5452f}
+  .wi-loes{background:#fdf6e3;border-radius:12px;padding:8px 12px;margin-top:8px}
+  .wi-knoepfe{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+  .wi-btn{background:#1d3557;color:#fff;border:0;border-radius:12px;padding:11px 20px;font:inherit;font-weight:800;cursor:pointer}
+  .wi-btn.gold{background:var(--gold);color:#2b2410}
+  .wi-btn.hell{background:#eef2f5;color:#1E2326}
+  .wi-btn:disabled{opacity:.45;cursor:default}
+  .wi-oben{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  /* Effekte */
+  .wi-funke{position:fixed;pointer-events:none;z-index:50;font-size:18px;animation:wi-flieg .9s ease-out forwards}
+  @keyframes wi-flieg{0%{opacity:1;transform:translate(0,0) scale(.6)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.2) rotate(90deg)}}
+  .wi-sterne{font-size:2.4rem;letter-spacing:4px;text-align:center}
+  /* Rangliste */
+  .wi-rang{display:grid;grid-template-columns:34px 1fr auto;gap:8px;align-items:center;padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.06);margin-top:6px}
+  .wi-rang.ich{background:rgba(233,196,106,.22);border:1px solid rgba(233,196,106,.5)}
+  .wi-rang .wi-pl{font-weight:800;text-align:center}
+  .wi-rang .wi-pt{font-weight:800;color:var(--gold2)}
+  /* Leitung */
+  .wi-mat{border-collapse:collapse;font-size:.8rem;width:100%}
+  .wi-mat th,.wi-mat td{border:1px solid #e3e7ea;padding:3px 4px;text-align:center}
+  .wi-mat th.wi-n{text-align:left;white-space:nowrap}
+  .wi-mat td.c0{background:#fff}.wi-mat td.c1{background:#fdf1d3}.wi-mat td.c2{background:#f6e3a6}.wi-mat td.c3{background:#c9e4bd}
+  .wi-mat td.zu{background:#f4f6f8;color:#c3ccd4}
+  .wi-scroll{overflow-x:auto}
+  .lk-code{font-size:2.4rem;font-weight:800;letter-spacing:.14em}
+  .wi-feld{width:100%;padding:11px 12px;border-radius:12px;border:1px solid #cfd8df;font:inherit;font-size:1rem;margin:4px 0 10px}
+  #melde-knopf{display:none!important}
+  @media (prefers-reduced-motion: reduce){#schnee{display:none}.wi-tuer.heute{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="schnee"></canvas>
+<header class="wi-kopf"><div class="wrap">
+  <a href="index.html" class="wi-mond" title="Farsi-Lernpfad">فا</a>
+  <div><h1 id="kopfTitel">❄️ Winter-Challenge</h1><div class="wi-u" id="kopfU">Persisch I · Lektion 1–11</div></div>
+  <div class="rechts" id="kopfR"></div>
+</div></header>
+<main class="wrap"><div id="app"><p style="margin-top:30px;color:#bcd0e3">Lade …</p></div></main>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="assets/core.js"></script>
+<script src="assets/live-tools.js"></script>
+<script>
+(function () {
+  const F = window.FARSI, { $, $$, esc, toast } = F, LT = window.LIVE_TOOLS;
+  const qs = new URLSearchParams(location.search);
+  const LEITUNG = !!qs.get("leitung"), PROBE = !!qs.get("probe");
+  let CODE = (qs.get("code") || "").replace(/\D/g, "");
+  const app = () => $("#app");
+  const gRef = c => F.ref(`live/winter/${c}`);
+  const lsGet = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
+  const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } };
+  const pidVon = n => "p_" + n.trim().toLowerCase().replace(/[.#$\[\]\/\s]+/g, "_").slice(0, 30);
+  const nrS = n => String(n).padStart(2, "0");
+  let DATA = null, ME = null, S = { spieler: {}, info: {} };
+
+  /* ---------- Datum & Zeitbonus ---------- */
+  const lokal = d => { const x = d || new Date(); return x.getFullYear() + "-" + String(x.getMonth() + 1).padStart(2, "0") + "-" + String(x.getDate()).padStart(2, "0"); };
+  const HEUTE = () => qs.get("heute") || lokal();
+  const tageZw = (a, b) => Math.round((new Date(b + "T12:00:00") - new Date(a + "T12:00:00")) / 864e5);
+  const faktor = (tagDatum, erledigt) => { const d = Math.max(0, tageZw(tagDatum, erledigt)); return d === 0 ? 2 : d === 1 ? 1 : d === 2 ? 0.5 : 0.25; };
+  const fx = f => f === 0.5 ? "×½" : f === 0.25 ? "×¼" : "×" + f;
+  const offen = t => PROBE || LEITUNG || HEUTE() >= t.datum;
+  const datTxt = s => { const d = new Date(s + "T12:00:00"); return d.getDate() + "." + (d.getMonth() + 1) + "."; };
+  const WT = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
+  const wt = s => WT[new Date(s + "T12:00:00").getDay()];
+
+  /* ---------- Punkte ---------- */
+  const ART = { ws: { e: "📚", t: "Wortschatz" }, gr: { e: "🧩", t: "Grammatik & Satzbau" }, ue: { e: "🔁", t: "Übersetzen" } };
+  function erg(sp, nr, art) { return (((sp || {}).d || {})[nrS(nr)] || {})[art] || null; }
+  function punkteVon(sp) {
+    let sum = 0, tage = 0, aufg = 0;
+    DATA.tage.forEach(t => { let n = 0; ["ws", "gr", "ue"].forEach(a => { const e = erg(sp, t.nr, a); if (e) { sum += e.p * faktor(t.datum, e.datum); n++; aufg++; } }); if (n === 3) tage++; });
+    return { p: Math.round(sum), tage, aufg };
+  }
+  const tagPunkte = (sp, t) => Math.round(["ws", "gr", "ue"].reduce((s, a) => { const e = erg(sp, t.nr, a); return s + (e ? e.p * faktor(t.datum, e.datum) : 0); }, 0));
+  function rangliste() {
+    return Object.entries(S.spieler || {}).filter(([, s]) => s && s.name).map(([id, s]) => Object.assign({ id, name: s.name }, punkteVon(s))).sort((a, b) => b.p - a.p || b.tage - a.tage || a.name.localeCompare(b.name));
+  }
+
+  /* ---------- Zufall pro Person (keine Muster) ---------- */
+  function hash(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+  function rng(seed) { let a = hash(seed); return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  function mischen(arr, r) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+  /* gemischt, aber nie wie die Lösung (und bei Paaren: keine Karte auf derselben Höhe wie ihr Partner) */
+  function mischenAnders(arr, r, verboten) {
+    for (let k = 0; k < 30; k++) { const m = mischen(arr, r); if (!verboten || !verboten(m)) return m; }
+    return arr.slice(1).concat(arr.slice(0, 1));
+  }
+  const norm = s => String(s).replace(/[\u064B-\u0652\u0670]/g, "").replace(/ي/g, "ی").replace(/ك/g, "ک").replace(/[.,،؟?!]/g, "").trim();
+
+  /* ---------- Schnee ---------- */
+  (function schnee() {
+    const c = $("#schnee"); if (!c || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const x = c.getContext("2d"); let W, H, fl = [];
+    const gr = () => { W = c.width = innerWidth * devicePixelRatio; H = c.height = innerHeight * devicePixelRatio; };
+    gr(); addEventListener("resize", gr);
+    const N = Math.min(70, Math.round(innerWidth / 9));
+    for (let i = 0; i < N; i++) fl.push({ x: Math.random() * W, y: Math.random() * H, r: (Math.random() * 1.8 + .6) * devicePixelRatio, v: Math.random() * .5 + .25, w: Math.random() * 6.28 });
+    const sterne = Array.from({ length: 40 }, () => ({ x: Math.random(), y: Math.random() * .45, r: Math.random() * 1.1 + .3, p: Math.random() * 6.28 }));
+    let t0 = 0;
+    function schritt(t) {
+      if (document.hidden) { requestAnimationFrame(schritt); return; }
+      const dt = Math.min(50, t - t0 || 16); t0 = t;
+      x.clearRect(0, 0, W, H);
+      sterne.forEach(s => { x.globalAlpha = .35 + .35 * Math.sin(t / 900 + s.p); x.fillStyle = "#fff"; x.beginPath(); x.arc(s.x * W, s.y * H, s.r * devicePixelRatio, 0, 6.28); x.fill(); });
+      x.globalAlpha = .8; x.fillStyle = "#fff";
+      fl.forEach(f => { f.y += f.v * dt * .06 * devicePixelRatio; f.w += dt * .001; f.x += Math.sin(f.w) * .3 * devicePixelRatio; if (f.y > H + 5) { f.y = -5; f.x = Math.random() * W; } x.beginPath(); x.arc(f.x, f.y, f.r, 0, 6.28); x.fill(); });
+      requestAnimationFrame(schritt);
+    }
+    requestAnimationFrame(schritt);
+  })();
+  function funken(el, viel) {
+    try {
+      const r = el.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2, z = ["✨", "❄️", "⭐", "✨"];
+      for (let i = 0; i < (viel ? 14 : 6); i++) {
+        const s = document.createElement("span"); s.className = "wi-funke"; s.textContent = z[i % z.length];
+        const a = Math.random() * 6.28, d = (viel ? 90 : 45) + Math.random() * 40;
+        s.style.left = cx + "px"; s.style.top = cy + "px"; s.style.setProperty("--dx", Math.cos(a) * d + "px"); s.style.setProperty("--dy", Math.sin(a) * d + "px");
+        document.body.appendChild(s); setTimeout(() => s.remove(), 950);
+      }
+    } catch (e) { }
+  }
+  const wackel = el => { el.classList.remove("wi-falsch"); void el.offsetWidth; el.classList.add("wi-falsch"); F.ton && F.ton("nein"); };
+  let AUD = null;
+  const sag = t => { try { const p = F.audioPfad(t); if (!p) return; if (AUD) AUD.pause(); AUD = new Audio(p); AUD.play().catch(() => { }); } catch (e) { } };   // ohne Audiodatei: still
+
+  /* =====================================================================
+     TEILNEHMENDE
+     ===================================================================== */
+  let ANSICHT = "kal", TAG = null;
+  function zeichneStart(meld) {
+    $("#kopfR").innerHTML = "";
+    app().innerHTML = `<div class="wi-karte" style="margin-top:14px">
+      <div style="text-align:center;font-size:2.6rem">🌙❄️⭐</div>
+      <h2 style="text-align:center;margin:4px 0 2px">Winter-Challenge</h2><div class="fa" style="text-align:center;font-size:1.3rem">${esc(DATA.fa)}</div>
+      <p class="muted" style="text-align:center">${esc(DATA.beschreibung)}</p>
+      <label class="klein">Code</label><input class="wi-feld" id="code" inputmode="numeric" maxlength="4" value="${esc(CODE)}" placeholder="z. B. 4821">
+      <label class="klein">Dein Vorname</label><input class="wi-feld" id="name" maxlength="20" value="${esc(lsGet("farsi_wi_name", "") || "")}" autocomplete="given-name">
+      <div class="wi-knoepfe"><button class="wi-btn gold" id="los">Los geht's ➜</button></div>
+      <p class="klein muted" style="text-align:center">Immer mit demselben Vornamen anmelden – dann geht es auch auf einem anderen Gerät weiter.</p>
+      <p class="klein" style="color:#b5452f;min-height:1.2em;text-align:center">${meld || ""}</p></div>`;
+    $("#los").onclick = () => beitreten($("#code").value.replace(/\D/g, ""), $("#name").value.trim());
+    $$("#code,#name").forEach(i => i.addEventListener("keydown", e => { if (e.key === "Enter") $("#los").click(); }));
+  }
+  async function beitreten(c, n) {
+    if (!/^\d{4}$/.test(c)) return zeichneStart("Der Code hat vier Ziffern.");
+    if (!n) return zeichneStart("Bitte gib deinen Vornamen ein.");
+    n = n.split(/\s+/)[0].slice(0, 20);
+    app().innerHTML = `<p style="margin-top:30px;color:#bcd0e3">Verbinde …</p>`;
+    let info; try { info = (await F.mitTimeout(gRef(c).child("info").once("value"), 8000)).val(); } catch (e) { return zeichneStart("Keine Verbindung – bitte noch einmal versuchen."); }
+    if (!info) return zeichneStart("Diesen Code gibt es nicht.");
+    CODE = c; lsSet("farsi_wi_name", n); history.replaceState(null, "", "?code=" + c);
+    const id = pidVon(n);
+    try { const s = (await gRef(c).child("spieler/" + id + "/name").once("value")).val(); if (!s) await gRef(c).child("spieler/" + id).update({ name: n, ts: Date.now() }); } catch (e) { return zeichneStart("Anmelden hat nicht geklappt."); }
+    ME = { id, name: n };
+    LT.verbindung && LT.verbindung(gRef(c).child("spieler/" + id + "/da"));
+    gRef(c).child("info").on("value", s => { S.info = s.val() || {}; neu(); });
+    gRef(c).child("spieler").on("value", s => { S.spieler = s.val() || {}; neu(); });
+  }
+  let ZT = null; const neu = () => { clearTimeout(ZT); ZT = setTimeout(() => { if (UEBUNG) return; zeichne(); }, 60); };
+  const ich = () => (S.spieler || {})[ME.id] || {};
+
+  function kopfChip() {
+    const r = rangliste(), i = r.findIndex(x => x.id === ME.id), p = i >= 0 ? r[i] : punkteVon(ich());
+    $("#kopfR").innerHTML = PROBE ? `<span class="wi-chip">👀 Vorschau</span>` : `<span class="wi-chip">⭐ ${p.p}</span><div class="wi-u" style="margin-top:3px">${esc(ME.name)}${i >= 0 ? ` · Platz ${i + 1}` : ""}</div>`;
+  }
+  function zeichne() {
+    if (UEBUNG) return;
+    kopfChip();
+    let h = `<div class="wi-tabs">${[["kal", "🗓️ Kalender"], ["rang", "🏆 Rangliste"], ["info", "❔ Regeln"]].map(([k, l]) => `<button data-ans="${k}" class="${ANSICHT === k && !TAG ? "an" : ""}">${l}</button>`).join("")}</div>`;
+    if (TAG) h += tagHtml(DATA.tage.find(t => t.nr === TAG));
+    else if (ANSICHT === "rang") h += rangHtml();
+    else if (ANSICHT === "info") h += infoHtml();
+    else h += kalHtml();
+    app().innerHTML = h;
+    $$("[data-ans]").forEach(b => b.onclick = () => { ANSICHT = b.dataset.ans; TAG = null; zeichne(); });
+    $$("[data-tag]").forEach(b => b.onclick = () => { const t = DATA.tage.find(x => x.nr === +b.dataset.tag); if (!offen(t)) { wackel(b); toast(`Dieses Türchen öffnet sich am ${datTxt(t.datum)}`); return; } TAG = t.nr; zeichne(); scrollTo(0, 0); });
+    $$("[data-auf]").forEach(b => b.onclick = () => starteUebung(TAG, b.dataset.auf));
+    if ($("#zurueck")) $("#zurueck").onclick = () => { TAG = null; zeichne(); };
+  }
+  function kalHtml() {
+    const heute = HEUTE(), sp = ich();
+    const naechste = DATA.tage.find(t => t.datum >= heute);
+    let h = `<div class="wi-dunkel" style="margin-bottom:12px;display:flex;gap:12px;align-items:center"><div style="font-size:2rem">${heute < DATA.von ? "⏳" : heute > DATA.bis ? "🎉" : "🕯️"}</div><div>${heute < DATA.von ? `Das erste Türchen öffnet sich am <b>${datTxt(DATA.von)}</b>.` : heute > DATA.bis ? `Die Challenge ist vorbei – du kannst alle Türchen noch nachholen (×¼).` : `Heute ist Türchen <b>${(naechste || {}).nr || ""}</b> dran. Heute gemacht = <b>doppelte Punkte</b>.`}<div class="klein muted">Am eigenen Tag ×2 · am Tag danach ×1 · dann ×½ · später ×¼</div></div></div>`;
+    h += `<div class="wi-kal">${DATA.tage.map(t => {
+      const n = ["ws", "gr", "ue"].filter(a => erg(sp, t.nr, a)).length, auf = offen(t);
+      return `<button class="wi-tuer ${auf ? "" : "zu"} ${t.datum === heute ? "heute" : ""} ${n === 3 ? "fertig" : ""} ${t.final ? "final" : ""}" data-tag="${t.nr}" aria-label="Türchen ${t.nr}">
+        <span class="wi-tn">${t.nr}</span><span class="wi-ti">${auf ? (n === 3 ? "⭐" : t.icon) : "🎀"}</span><span class="wi-td">${wt(t.datum)} ${datTxt(t.datum)}</span>
+        ${auf ? `<span class="wi-tp">${["ws", "gr", "ue"].map(a => `<i class="${erg(sp, t.nr, a) ? "ok" : ""}"></i>`).join("")}</span>` : ""}</button>`;
+    }).join("")}</div>`;
+    return h;
+  }
+  function tagHtml(t) {
+    const sp = ich(), heute = HEUTE(), f = faktor(t.datum, heute < t.datum ? t.datum : heute);
+    const stufen = [[0, "am " + datTxt(t.datum)], [1, "Tag danach"], [2, "2. Tag danach"], [3, "später"]];
+    const jetzt = Math.min(3, Math.max(0, tageZw(t.datum, heute)));
+    return `<div class="wi-karte">
+      <div class="wi-oben"><button class="wi-btn hell" id="zurueck" style="padding:7px 12px">← Kalender</button><span class="muted klein">${wt(t.datum)} ${datTxt(t.datum)} · ${esc(t.lek)}</span></div>
+      <div style="text-align:center;margin-top:8px"><div style="font-size:2.6rem">${t.icon}</div><h2 style="margin:2px 0">Türchen ${t.nr}: ${esc(t.titel)}</h2><div class="fa" style="font-size:1.35rem">${esc(t.fa)}</div></div>
+      <div class="wi-bonus" style="justify-content:center">${stufen.map(([d, l], i) => `<span class="${i === jetzt ? "jetzt" : ""}">${fx([2, 1, .5, .25][i])} ${l}</span>`).join("")}</div>
+      ${["ws", "gr", "ue"].map((a, i) => { const e = erg(sp, t.nr, a), A = t.aufgaben[i]; const n = A.items.length;
+        return `<button class="wi-aufg ${e ? "ok" : ""}" data-auf="${a}"><span class="wi-ae">${e ? "✅" : ART[a].e}</span><span><span class="wi-at">${i + 1}. ${ART[a].t}</span><br><span class="wi-as">${a === "ue" ? "Deutsch ↔ Persisch" : "nur Persisch"} · ${n} ${n === 1 ? "Schritt" : "Schritte"}${e ? ` · ${e.p}/${e.max} ${fx(faktor(t.datum, e.datum))}` : ""}</span></span><span class="wi-ap">${e ? "⭐ " + Math.round(e.p * faktor(t.datum, e.datum)) : "▶"}</span></button>`; }).join("")}
+      <p class="klein muted" style="text-align:center;margin-bottom:0">${["ws", "gr", "ue"].every(a => erg(sp, t.nr, a)) ? `Türchen geschafft: <b>⭐ ${tagPunkte(sp, t)}</b> Punkte. Du kannst jede Aufgabe noch einmal üben – die Punkte bleiben.` : `Jetzt gemacht: Punkte ${fx(f)}`}</p></div>`;
+  }
+  function rangHtml() {
+    const r = rangliste();
+    return `<div class="wi-dunkel"><h3 style="margin:0 0 4px">🏆 Rangliste</h3><p class="klein muted" style="margin:0 0 6px">Punkte aus allen Türchen, mit Zeitbonus.</p>
+      ${r.length ? r.map((x, i) => `<div class="wi-rang ${ME && x.id === ME.id ? "ich" : ""}"><span class="wi-pl">${["🥇", "🥈", "🥉"][i] || i + 1}</span><span>${esc(x.name)} <span class="klein muted">· ${x.tage} Türchen</span></span><span class="wi-pt">⭐ ${x.p}</span></div>`).join("") : `<p class="muted">Noch niemand dabei.</p>`}</div>`;
+  }
+  function infoHtml() {
+    return `<div class="wi-karte"><h3>❔ So geht's</h3>
+      <ul style="padding-left:20px;margin:0">
+      <li>Vom <b>${datTxt(DATA.von)}</b> bis <b>${datTxt(DATA.bis)}</b> öffnet sich jeden Tag ein Türchen. Frühere Türchen bleiben offen.</li>
+      <li>Jedes Türchen hat <b>3 kurze Aufgaben</b> (zusammen ca. 10 Minuten): 📚 Wortschatz und 🧩 Grammatik nur auf Persisch, 🔁 Übersetzen Deutsch ↔ Persisch.</li>
+      <li>Pro Schritt gibt es bis zu <b>10 Punkte</b> – beim ersten Versuch richtig zählt am meisten.</li>
+      <li><b>Zeitbonus:</b> am Tag des Türchens ×2, am Tag danach ×1, dann ×½, später ×¼. Nachholen geht immer.</li>
+      <li>Beim Satzbau gilt: Subjekt und Zeitangabe dürfen die Plätze tauschen (<bdi class="fa">مَن دیروز رَفتَم</bdi> = <bdi class="fa">دیروز مَن رَفتَم</bdi>), und ohne <bdi class="fa">مَن</bdi>, <bdi class="fa">تو</bdi> usw. ist der Satz auch richtig (<bdi class="fa">دیروز رَفتَم</bdi>).</li>
+      <li>Am <b>${datTxt(DATA.bis)}</b> wartet das große Finale mit allem aus Lektion 1–11.</li></ul></div>`;
+  }
+
+  /* ---------- Übung ---------- */
+  let UEBUNG = null;
+  function starteUebung(nr, art) {
+    const t = DATA.tage.find(x => x.nr === nr), A = t.aufgaben[["ws", "gr", "ue"].indexOf(art)];
+    UEBUNG = { t, art, A, i: 0, pk: [], schon: erg(ich(), nr, art) };
+    zeigeItem();
+  }
+  function rahmen(inhalt, anl) {
+    const U = UEBUNG, n = U.A.items.length;
+    return `<div class="wi-karte"><div class="wi-oben"><button class="wi-btn hell" id="abbr" style="padding:7px 12px">✕</button><b>${ART[U.art].e} ${ART[U.art].t}</b><span class="muted klein">${U.i + 1}/${n}</span></div>
+      <div class="wi-fort"><b style="width:${(U.i / n) * 100}%"></b></div><div class="wi-anl">${anl}</div>${inhalt}<div class="wi-meldung" id="meld"></div><div class="wi-knoepfe" id="kn"></div></div>`;
+  }
+  function verdrahteRahmen() { $("#abbr").onclick = () => { if (UEBUNG.i > 0 && !confirm("Aufgabe abbrechen? Punkte gibt es erst am Ende der Aufgabe.")) return; UEBUNG = null; zeichne(); }; }
+  const R = () => rng((ME ? ME.id : "x") + "|" + UEBUNG.t.nr + "|" + UEBUNG.art + "|" + UEBUNG.i);
+  function itemFertig(fehler, aufgedeckt) {
+    const p = aufgedeckt ? 2 : fehler === 0 ? 10 : fehler === 1 ? 6 : 3;
+    UEBUNG.pk.push(p);
+    const m = $("#meld"); m.className = "wi-meldung " + (p >= 6 ? "gut" : "");
+    m.innerHTML = p === 10 ? '✨ <bdi class="fa">آفَرین!</bdi> Perfekt – 10 Punkte' : p === 6 ? "👍 Gut – 6 Punkte" : aufgedeckt ? "Weiter so – 2 Punkte" : "Geschafft – 3 Punkte";
+    if (p === 10) funken(m, true);
+    $("#kn").innerHTML = `<button class="wi-btn gold" id="weiter">${UEBUNG.i + 1 < UEBUNG.A.items.length ? "Weiter ➜" : "Fertig ✓"}</button>`;
+    $("#weiter").onclick = () => { UEBUNG.i++; UEBUNG.i < UEBUNG.A.items.length ? zeigeItem() : ende(); };
+    $("#weiter").focus();
+  }
+  function zeigeItem() {
+    const it = UEBUNG.A.items[UEBUNG.i];
+    ({ paare: itemPaare, sort: itemSort, reihe: itemReihe, bauen: itemBauen })[it.typ](it);
+    verdrahteRahmen(); scrollTo(0, 0);
+  }
+  const kl = typ => typ === "emoji" ? "emoji" : typ === "de" ? "de" : "fa";
+
+  function itemPaare(it) {
+    const r = R(), L = mischen(it.paare.map((p, i) => i), r);
+    const Rr = mischenAnders(it.paare.map((p, i) => i), r, m => m.some((x, k) => x === L[k]));
+    app().innerHTML = rahmen(`<div class="wi-paare"><div class="wi-spalte">${L.map(i => `<button class="wi-k ${kl(it.links)}" data-l="${i}" ${it.links === "de" ? 'dir="ltr"' : ""}>${esc(it.paare[i][0])}</button>`).join("")}</div>
+      <div class="wi-spalte">${Rr.map(i => `<button class="wi-k ${kl(it.rechts)}" data-r="${i}">${esc(it.paare[i][1])}</button>`).join("")}</div></div>`,
+      "Finde die Paare: tippe links eine Karte an und dann rechts die passende.");
+    let sel = null, fehler = 0, fertig = 0;
+    $$("[data-l]").forEach(b => b.onclick = () => { if (b.classList.contains("ok")) return; $$("[data-l]").forEach(x => x.classList.remove("sel")); b.classList.add("sel"); sel = +b.dataset.l; if (it.links === "fa") sag(it.paare[sel][0]); });
+    $$("[data-r]").forEach(b => b.onclick = () => {
+      if (b.classList.contains("ok")) return;
+      const j = +b.dataset.r;
+      if (sel == null) { if (it.rechts === "fa") sag(it.paare[j][1]); wackel(b); toast("Erst links eine Karte antippen."); return; }
+      if (j === sel) {
+        const l = $(`[data-l="${sel}"]`); l.classList.remove("sel"); l.classList.add("ok"); b.classList.add("ok"); funken(b); if (it.rechts === "fa") sag(it.paare[j][1]);
+        sel = null; fertig++; if (fertig === it.paare.length) itemFertig(fehler);
+      } else { fehler++; wackel(b); }
+    });
+  }
+  function itemSort(it) {
+    const r = R(), alle = []; it.kisten.forEach((k, ki) => k.woerter.forEach(w => alle.push({ w, ki })));
+    const m = mischen(alle, r), kis = mischen(it.kisten.map((k, i) => i), r);
+    app().innerHTML = rahmen(`<div class="wi-kisten" style="grid-template-columns:repeat(${it.kisten.length},1fr)">${kis.map(ki => `<button class="wi-kiste" data-k="${ki}"><div class="wi-kt"><span class="fa">${esc(it.kisten[ki].titel)}</span></div><div class="drin" id="drin${ki}"></div></button>`).join("")}</div>
+      <div class="wi-pool fa">${m.map((x, i) => `<button class="wi-k fa" data-w="${i}">${esc(x.w)}</button>`).join("")}</div>`,
+      "Sortiere: tippe ein Wort an und dann die passende Kiste.");
+    let sel = null, fehler = 0, rest = m.length;
+    $$("[data-w]").forEach(b => b.onclick = () => { $$("[data-w]").forEach(x => x.classList.remove("sel")); b.classList.add("sel"); sel = +b.dataset.w; $$(".wi-kiste").forEach(k => k.classList.add("ziel")); sag(m[sel].w); });
+    $$("[data-k]").forEach(b => b.onclick = () => {
+      if (sel == null) { wackel(b); toast("Erst ein Wort antippen."); return; }
+      const x = m[sel], w = $(`[data-w="${sel}"]`);
+      if (+b.dataset.k === x.ki) { $("#drin" + x.ki).insertAdjacentHTML("beforeend", `<span>${esc(x.w)}</span>`); w.classList.add("weg"); funken(b); sel = null; $$(".wi-kiste").forEach(k => k.classList.remove("ziel")); rest--; if (!rest) itemFertig(fehler <= 1 ? fehler : 2); }
+      else { fehler++; wackel(b); }
+    });
+  }
+  function itemReihe(it) {
+    const r = R(), n = it.reihe.length, m = mischenAnders(it.reihe.map((x, i) => i), r, x => x.every((v, k) => v === k) || x.every((v, k) => v === n - 1 - k));
+    const buchst = it.sep === "";
+    app().innerHTML = rahmen(`${it.hinweis ? `<div style="text-align:center;font-size:1.6rem;margin-bottom:6px" dir="ltr">${esc(it.hinweis)}</div>` : ""}
+      <div class="${buchst ? "wi-wort" : "wi-antwort fa"}" id="ant"></div><div class="wi-pool fa">${m.map(i => `<button class="wi-k fa" data-i="${i}" style="${buchst ? "font-size:1.6rem;min-width:52px" : ""}">${esc(it.reihe[i])}</button>`).join("")}</div>`,
+      buchst ? "Baue das Wort: tippe die Buchstaben in der richtigen Reihenfolge an (von rechts nach links)." : "Bring alles in die richtige Reihenfolge: tippe das Erste zuerst an.");
+    let k = 0, fehler = 0;
+    $$("[data-i]").forEach(b => b.onclick = () => {
+      if (+b.dataset.i === k || it.reihe[+b.dataset.i] === it.reihe[k]) {
+        b.classList.add("weg"); k++;
+        if (buchst) $("#ant").textContent = it.reihe.slice(0, k).join(""); else $("#ant").insertAdjacentHTML("beforeend", `<span class="wi-k fa ok">${esc(it.reihe[k - 1])}</span>`);
+        funken(b); if (k === n) { if (!buchst) sag(it.reihe.join("، ")); itemFertig(fehler <= 1 ? fehler : 2); }
+      } else { fehler++; wackel(b); }
+    });
+  }
+  function itemBauen(it) {
+    const r = R(), de = it.dir === "fa2de", tiles = [...it.teile, ...it.extra];
+    const m = mischenAnders(tiles.map((x, i) => i), r, x => x.slice(0, it.teile.length).every((v, k) => v === k));
+    const vorgabe = it.dir === "de2fa" ? `<div class="wi-vorgabe" dir="ltr">🇩🇪 ${esc(it.de)}</div>` : de ? `<div class="wi-vorgabe fa"><button class="wi-btn hell" id="hoer" style="padding:4px 10px;float:left;font-size:1rem">🔊</button>${esc(it.fa)}</div>` : "";
+    const anl = it.dir === "fa" ? "Baue einen richtigen Satz aus den Kacheln. Eine Kachel passt nicht." : it.dir === "de2fa" ? "Übersetze ins Persische: tippe die Kacheln in der richtigen Reihenfolge an." : "Übersetze ins Deutsche: tippe die Kacheln in der richtigen Reihenfolge an.";
+    app().innerHTML = rahmen(`${vorgabe}<div class="wi-antwort ${de ? "de" : "fa"}" id="ant"></div><div class="wi-pool ${de ? "de" : "fa"}" id="pool">${m.map(i => `<button class="wi-k ${de ? "de" : "fa"}" data-t="${i}">${esc(tiles[i])}</button>`).join("")}</div>
+      ${!de ? `<div class="wi-hint">Tipp: Subjekt und Zeitangabe dürfen tauschen, und ohne Pronomen (z. B. ohne <bdi class="fa">مَن</bdi>) ist der Satz auch richtig.</div>` : ""}`, anl);
+    if ($("#hoer")) $("#hoer").onclick = () => sag(it.fa);
+    let lage = [], fehler = 0, fertig = false;
+    const male = () => {
+      $("#ant").innerHTML = lage.map((i, k) => `<button class="wi-k ${de ? "de" : "fa"}" data-a="${k}">${esc(tiles[i])}</button>`).join("");
+      $$("#pool [data-t]").forEach(b => b.classList.toggle("weg", lage.includes(+b.dataset.t)));
+      $$("[data-a]").forEach(b => b.onclick = () => { if (fertig) return; lage.splice(+b.dataset.a, 1); male(); });
+      $("#kn").innerHTML = fertig ? $("#kn").innerHTML : `<button class="wi-btn" id="pruef" ${lage.length ? "" : "disabled"}>Prüfen</button>`;
+      if ($("#pruef")) $("#pruef").onclick = pruefe;
+    };
+    $$("#pool [data-t]").forEach(b => b.onclick = () => { if (fertig || lage.includes(+b.dataset.t)) return; lage.push(+b.dataset.t); if (!de) sag(tiles[+b.dataset.t]); male(); });
+    function pruefe() {
+      const a = lage.map(i => de ? tiles[i].toLowerCase() : norm(tiles[i]));
+      const ok = it.ok.some(v => v.length === a.length && v.every((w, k) => (de ? w.toLowerCase() : norm(w)) === a[k]));
+      if (ok) {
+        fertig = true; $("#ant").classList.add("richtig"); funken($("#ant"), fehler === 0);
+        if (!de) sag(it.loesung); else sag(it.fa);
+        if (a.length !== it.teile.length || it.ok[0].some((w, k) => (de ? w : norm(w)) !== a[k])) $("#ant").insertAdjacentHTML("afterend", `<div class="wi-loes klein">✓ Auch richtig! Musterlösung: <span class="${de ? "" : "fa"}">${esc(it.loesung)}</span></div>`);
+        itemFertig(fehler);
+      } else {
+        fehler++; wackel($("#ant"));
+        if (fehler >= 3) {
+          fertig = true; const m = $("#meld"); m.className = "wi-meldung schlecht"; m.textContent = "So ist es richtig:";
+          $("#ant").insertAdjacentHTML("afterend", `<div class="wi-loes"><span class="${de ? "" : "fa"}" style="font-size:1.2rem">${esc(it.loesung)}</span></div>`);
+          if (!de) sag(it.loesung);
+          setTimeout(() => itemFertig(fehler, true), 30);
+        } else { const m = $("#meld"); m.className = "wi-meldung schlecht"; m.textContent = fehler === 1 ? "Noch nicht ganz – tippe eine Kachel an, um sie zurückzulegen." : "Fast! Noch ein Versuch."; }
+      }
+    }
+    male();
+  }
+  async function ende() {
+    const U = UEBUNG, p = U.pk.reduce((a, b) => a + b, 0), max = U.A.items.length * 10, heute = HEUTE(), f = faktor(U.t.datum, heute);
+    let gespeichert = false;
+    if (PROBE && !U.schon) { const sp = S.spieler.probe = S.spieler.probe || { name: "Vorschau" }; sp.d = sp.d || {}; (sp.d[nrS(U.t.nr)] = sp.d[nrS(U.t.nr)] || {})[U.art] = { p, max, datum: heute, ts: Date.now() }; }
+    if (!PROBE && !U.schon && ME) {
+      try { await gRef(CODE).child(`spieler/${ME.id}/d/${nrS(U.t.nr)}/${U.art}`).set({ p, max, datum: heute, ts: Date.now() }); gespeichert = true; } catch (e) { toast("Speichern hat nicht geklappt – bitte Verbindung prüfen."); }
+    }
+    const sterne = p / max >= .9 ? 3 : p / max >= .6 ? 2 : 1;
+    app().innerHTML = `<div class="wi-karte" style="text-align:center"><div class="wi-sterne" id="st">${"⭐".repeat(sterne)}${"☆".repeat(3 - sterne)}</div>
+      <h2 style="margin:6px 0" class="${sterne >= 2 ? "fa" : ""}">${sterne === 3 ? "آفَرین!" : sterne === 2 ? "خِیلی خوب!" : "Geschafft!"}</h2>
+      <p style="font-size:1.1rem">${p} von ${max} Punkten${U.schon ? "" : ` · Zeitbonus <b>${fx(f)}</b> = <b>⭐ ${Math.round(p * f)}</b>`}</p>
+      ${U.schon ? `<p class="muted klein">Das war eine Übungsrunde – gezählt werden die Punkte vom ersten Mal (⭐ ${Math.round(U.schon.p * faktor(U.t.datum, U.schon.datum))}).</p>` : PROBE ? `<p class="muted klein">Vorschau – nichts wird gespeichert.</p>` : gespeichert ? "" : `<p class="muted klein">Nicht gespeichert.</p>`}
+      <div class="wi-knoepfe"><button class="wi-btn gold" id="zumTag">Zum Türchen ${U.t.nr}</button></div></div>`;
+    funken($("#st"), true); setTimeout(() => funken($("#st"), true), 300);
+    $("#zumTag").onclick = () => { TAG = U.t.nr; UEBUNG = null; zeichne(); };
+    UEBUNG = { fertig: true };
+  }
+
+  /* =====================================================================
+     LEITUNG
+     ===================================================================== */
+  function startLeitung() {
+    $("#kopfTitel").textContent = "❄️ Winter-Challenge – Leitung";
+    F.initFB();
+    firebase.auth().onAuthStateChanged(async u => {
+      if (!u) { app().innerHTML = `<div class="wi-karte" style="margin-top:14px"><h2>Nur für Lehrkräfte</h2><p>Bitte zuerst in der <a href="konsole.html">Konsole</a> anmelden.</p></div>`; return; }
+      if (CODE) {
+        gRef(CODE).child("info").on("value", s => { S.info = s.val() || {}; zeichneLeitung(); });
+        gRef(CODE).child("spieler").on("value", s => { S.spieler = s.val() || {}; zeichneLeitung(); });
+        return;
+      }
+      app().innerHTML = `<div class="wi-karte" style="margin-top:14px"><h2>📋 Meine Winter-Challenges</h2><div id="liste"><p class="muted klein">Lade …</p></div></div>
+        <div class="wi-karte" style="margin-top:12px"><h2>➕ Neue Gruppe freischalten</h2>
+        <p>${esc(DATA.titel)}: ${DATA.tage.length} Türchen (${datTxt(DATA.von)} – ${datTxt(DATA.bis)}), jeden Tag Wortschatz · Grammatik · Übersetzen zu Lektion 1–11, Zeitbonus und Rangliste.</p>
+        <label class="klein">Gruppe</label><input class="wi-feld" id="gruppe" placeholder="z. B. Persisch I · WiSe 26/27" style="max-width:360px">
+        <div class="wi-knoepfe" style="justify-content:flex-start"><button class="wi-btn gold" id="neu">➕ Freischalten</button><a class="wi-btn hell" href="?probe=1" target="_blank" style="text-decoration:none">👀 Vorschau (alle Türchen offen)</a></div></div>`;
+      $("#neu").onclick = async () => {
+        const gruppe = $("#gruppe").value.trim(); if (!gruppe) return toast("Bitte einen Gruppennamen eingeben.");
+        $("#neu").disabled = true;
+        try { const c = await LT.neueRunde(gRef, { erstellt: Date.now(), phase: "spiel", info: { set: DATA.id, gruppe, erstellt: Date.now() } }); location.href = "?leitung=1&code=" + c; }
+        catch (e) { $("#neu").disabled = false; toast("Das hat nicht geklappt: " + (e.message || e)); }
+      };
+      try {
+        const alle = (await F.mitTimeout(F.ref("live/winter").orderByChild("erstellt").limitToLast(30).once("value"), 10000)).val() || {};
+        const e = Object.entries(alle).filter(([, g]) => g && g.info).sort((a, b) => (b[1].erstellt || 0) - (a[1].erstellt || 0));
+        $("#liste").innerHTML = e.length ? e.map(([c, g]) => `<div style="display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #eef1f3"><b style="font-size:1.2rem;letter-spacing:.1em">${c}</b><span>${esc(g.info.gruppe || "")} <span class="klein muted">· ${Object.values(g.spieler || {}).filter(s => s && s.name).length} TN</span></span><a class="wi-btn" style="text-decoration:none;padding:7px 12px" href="?leitung=1&code=${c}">Übersicht ➜</a></div>`).join("") : `<p class="muted klein">Noch keine Gruppe freigeschaltet.</p>`;
+      } catch (err) { $("#liste").innerHTML = `<p class="klein muted">Liste konnte nicht geladen werden.</p>`; }
+    });
+  }
+  function zeichneLeitung() {
+    const url = location.origin + location.pathname + "?code=" + CODE, r = rangliste(), heute = HEUTE();
+    const txt = `❄️ Winter-Challenge Persisch I (18.12.–06.01.)\nJeden Tag ein Türchen mit 3 kurzen Aufgaben (ca. 10 Min.) zu Lektion 1–11.\nAm eigenen Tag gibt es doppelte Punkte – Nachholen geht immer.\n\nLink: ${url}\nCode: ${CODE}\nAnmelden mit deinem Vornamen.`;
+    let h = `<div class="wi-karte" style="margin-top:14px;display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center"><div>
+      <div class="klein muted">${esc(S.info.gruppe || "")} · Code für die Gruppe</div><div class="lk-code">${CODE}</div><div class="klein" style="word-break:break-all">${esc(url)}</div>
+      <div class="wi-knoepfe" style="justify-content:flex-start"><button class="wi-btn" id="kopie">📋 Einladungstext kopieren</button><a class="wi-btn hell" style="text-decoration:none" href="?probe=1" target="_blank">👀 Vorschau</a><a class="wi-btn hell" style="text-decoration:none" href="?leitung=1">← alle</a></div></div><div id="qr"></div></div>`;
+    h += `<div class="wi-karte" style="margin-top:12px"><h3>🏆 Rangliste (${r.length} TN)</h3>${r.length ? `<table class="wi-mat" style="font-size:.9rem"><tr><th>#</th><th class="wi-n">Name</th><th>⭐ Punkte</th><th>Türchen komplett</th><th>Aufgaben</th></tr>${r.map((x, i) => `<tr><td>${i + 1}</td><td class="wi-n" style="text-align:left">${esc(x.name)}</td><td><b>${x.p}</b></td><td>${x.tage}/${DATA.tage.length}</td><td>${x.aufg}/${DATA.tage.length * 3}</td></tr>`).join("")}</table>` : `<p class="muted">Noch niemand angemeldet.</p>`}</div>`;
+    h += `<div class="wi-karte" style="margin-top:12px"><h3>🗓️ Wer hat welchen Tag gemacht?</h3><p class="klein muted" style="margin-top:-6px">Zahl = Punkte des Türchens mit Zeitbonus · Farbe = wie viele der 3 Aufgaben erledigt · Tippe auf eine Zelle für Details.</p>
+      <div class="wi-scroll"><table class="wi-mat"><tr><th class="wi-n">Name</th>${DATA.tage.map(t => `<th title="${esc(t.titel)}">${t.nr}<br><span style="font-weight:400;color:#8a96a0">${datTxt(t.datum)}</span></th>`).join("")}<th>⭐</th></tr>
+      ${r.map(x => { const sp = S.spieler[x.id]; return `<tr><td class="wi-n">${esc(x.name)}</td>${DATA.tage.map(t => { const n = ["ws", "gr", "ue"].filter(a => erg(sp, t.nr, a)).length; const zu = t.datum > heute && !n; return `<td class="${zu ? "zu" : "c" + n}" data-det="${x.id}|${t.nr}" style="cursor:${n ? "pointer" : "default"}">${n ? tagPunkte(sp, t) : zu ? "·" : ""}</td>`; }).join("")}<td><b>${x.p}</b></td></tr>`; }).join("")}
+      ${r.length ? `<tr><td class="wi-n"><b>erledigt</b></td>${DATA.tage.map(t => `<td><b>${r.filter(x => ["ws", "gr", "ue"].every(a => erg(S.spieler[x.id], t.nr, a))).length}</b></td>`).join("")}<td></td></tr>` : ""}</table></div><div id="det" class="klein" style="margin-top:8px"></div></div>`;
+    app().innerHTML = h;
+    try { new QRCode($("#qr"), { text: url, width: 120, height: 120 }); } catch (e) { }
+    $("#kopie").onclick = () => (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => toast("📋 Kopiert!")).catch(() => prompt("Bitte kopieren:", txt));
+    $$("[data-det]").forEach(td => td.onclick = () => {
+      const [id, nr] = td.dataset.det.split("|"), sp = S.spieler[id], t = DATA.tage.find(x => x.nr === +nr);
+      $("#det").innerHTML = `<b>${esc(sp.name)} · Türchen ${t.nr} (${esc(t.titel)}, ${datTxt(t.datum)})</b><br>` + ["ws", "gr", "ue"].map(a => { const e = erg(sp, t.nr, a); return `${ART[a].e} ${ART[a].t}: ${e ? `${e.p}/${e.max} am ${datTxt(e.datum)} ${fx(faktor(t.datum, e.datum))} = ⭐ ${Math.round(e.p * faktor(t.datum, e.datum))}` : "–"}`; }).join("<br>");
+    });
+  }
+
+  /* ---------- Start ---------- */
+  window.WI = { get DATA() { return DATA; }, get S() { return S; }, faktor };
+  F.ladeJSON("assets/winter/winter-2026.json").then(d => {
+    DATA = d;
+    if (LEITUNG) return startLeitung();
+    if (PROBE) { ME = { id: "probe", name: "Vorschau" }; S.spieler = {}; $("#kopfU").textContent = "Vorschau · alle Türchen offen · nichts wird gespeichert"; return zeichne(); }
+    if (!F.initFB()) return zeichneStart("Keine Verbindung.");
+    const n = lsGet("farsi_wi_name", "");
+    if (CODE && n) beitreten(CODE, n); else zeichneStart();
+  }).catch(e => { app().innerHTML = `<div class="wi-karte" style="margin-top:20px">Konnte die Challenge nicht laden.<br><span class="klein muted">${esc(e.message || e)}</span></div>`; });
+})();
+</script>
+</body>
+</html>

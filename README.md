@@ -377,6 +377,18 @@ Gruppenchat im WhatsApp-Stil für 2–8 Personen (oder allein). Wer dran ist, be
 - Firebase: `live/chat/{code}` (keine Regeländerung nötig).
 
 
+## 🌙 Winter-Challenge Persisch I (winter.html)
+
+Türchen-Kalender vom 18.12.2026 bis 06.01.2027 zur Wiederholung von Lektion 1–11 (Persisch I), individuell mit Rangliste.
+
+- **Leitung:** `winter.html?leitung=1` (Konsole-Anmeldung) → Gruppe freischalten → Code, Link, QR, Einladungstext; Rangliste und Matrix „wer hat welchen Tag gemacht“ (Zelle antippen = Details je Aufgabe). Vorschau mit allen Türchen: `winter.html?probe=1` (speichert nichts).
+- **TN:** Code + Vorname. Ein Türchen öffnet sich an seinem Datum (lokales Datum des Geräts), frühere bleiben offen.
+- **Jeden Tag 3 Aufgaben:** 📚 Wortschatz (nur Persisch), 🧩 Grammatik & Satzbau (nur Persisch), 🔁 Übersetzen (Deutsch ↔ Persisch). Formate: Paare finden, Sortieren in Kisten, Reihenfolge (bei Buchstaben: Wort bauen), Satz aus Kacheln. Pro Schritt 10 Punkte (1 Fehler 6, mehr 3, Lösung gezeigt 2).
+- **Zeitbonus:** am Tag des Türchens ×2, am Tag danach ×1, dann ×½, später ×¼. Gewertet wird der erste Durchgang; danach ist Üben ohne Punkte möglich.
+- **Satzbau:** Subjekt ↔ Zeitangabe und Sätze ohne Pronomen werden als richtig gewertet (Marker `P:`/`S:`/`Z:` im Generator). Kacheln und Paare werden pro Person anders gemischt, nie in Lösungsreihenfolge.
+- **Inhalte:** `python3 werkzeuge/winter-bauen.py` → `assets/winter/winter-2026.json` (prüft gesperrte Wörter, keine Bedingungssätze, eindeutige Paare). Danach Audio wie üblich (`audio-texte.py` sammelt `assets/winter/`).
+- **Daten:** `live/winter/{code}` – `info`, `spieler/{pid}/d/{tag}/{ws|gr|ue}` = `{p, max, datum, ts}`.
+
 ## ❄️ Ferien-Challenge (ferien.html)
 
 Selbst organisierte Ferienumgebung für eine Gruppe. Konsole → „❄️ Ferien-Challenge“ (`?leitung=1`): Gruppe freischalten → Code (legt automatisch eine große Wiederholung mit Abgabe am letzten Ferientag an). TN: Code + Vorname. Inhalte: `assets/ferien/winter-2026.json`, gebaut mit `python3 werkzeuge/ferien-bauen.py` (20 Tage, danach Audio erzeugen).
