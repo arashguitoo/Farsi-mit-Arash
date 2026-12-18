@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="de" translate="no" class="notranslate">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Lied-Werkstatt · Farsi-Lernpfad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+<style>
+  .wrap{max-width:860px}
+  .li-fa{font-family:var(--fa);direction:rtl;unicode-bidi:isolate;text-align:right}
+  .li-de{direction:ltr;unicode-bidi:isolate;text-align:left}
+  .li-karte{background:#fff;border:1px solid var(--linie);border-radius:16px;padding:14px;margin-top:12px}
+  .li-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0}
+  .li-tabs button{border:1px solid var(--linie);background:#fff;border-radius:12px;padding:9px 4px;font:inherit;font-weight:800;font-size:.9rem;cursor:pointer;white-space:nowrap}
+  .li-tabs button.an{background:var(--lapis);border-color:var(--lapis);color:#fff}
+  @media(max-width:480px){.li-tabs{grid-template-columns:1fr 1fr}}
+  .li-video{position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#111}
+  .li-video iframe,.li-video>div{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .li-video.klein{max-width:420px}
+  .li-schalter{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+  .li-schalter button{border:2px solid var(--linie);background:#fff;border-radius:99px;padding:5px 12px;font:inherit;font-weight:700;font-size:.85rem;cursor:pointer}
+  .li-schalter button.an{border-color:var(--lapis);background:var(--lapis-hell)}
+  .li-zeile{display:grid;gap:2px;padding:9px 12px;border-radius:12px;border:1px solid transparent;cursor:default}
+  .li-zeile:nth-child(odd){background:var(--papier2)}
+  .li-zeile.zeit{cursor:pointer}.li-zeile.zeit:hover{border-color:var(--lapis-hell)}
+  .li-zeile.jetzt{border-color:var(--safran);background:var(--safran-hell)}
+  .li-o{font-family:var(--fa);direction:rtl;text-align:right;font-size:1.3rem;line-height:1.9}
+  .li-h{font-family:var(--fa);direction:rtl;text-align:right;font-size:1.05rem;color:var(--lapis);line-height:1.8}
+  .li-d{direction:ltr;text-align:left;font-size:.95rem;color:var(--tinte2)}
+  .li-t{font-size:.72rem;color:var(--tinte2);direction:ltr;text-align:left}
+  .li-luecke{height:12px}
+  @media(min-width:760px){.li-zeile.drei{grid-template-columns:1fr 1fr 1fr;gap:14px;align-items:center}.li-zeile.drei .li-d{order:0}.li-zeile.drei .li-o{order:2}.li-zeile.drei .li-h{order:1}}
+  .li-kopfzeile{display:none}
+  @media(min-width:760px){.li-kopfzeile.drei{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;font-size:.75rem;font-weight:800;color:var(--tinte2);text-transform:uppercase;padding:0 12px}}
+  .li-k{border:2px solid #dfe5ea;background:#fff;border-radius:12px;padding:9px 12px;font:inherit;cursor:pointer;color:var(--tinte);min-height:46px;transition:transform .12s}
+  .li-k.fa{font-family:var(--fa);direction:rtl;text-align:right;font-size:1.15rem}
+  .li-k.de{direction:ltr;text-align:left}
+  .li-k.sel{border-color:var(--lapis);background:var(--lapis-hell)}
+  .li-k.ok{border-color:#9cc98c;background:#eef7ea;color:#3d6b31;cursor:default}
+  .li-k.weg{display:none}
+  .li-falsch{animation:li-w .35s}@keyframes li-w{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+  .li-stapel{display:grid;gap:8px}
+  .li-fertig{display:grid;gap:6px;margin-bottom:12px}
+  .li-fertig .li-k{background:#eef7ea;border-color:#9cc98c;cursor:default}
+  .li-paare{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .li-sp{display:grid;gap:8px;align-content:start}
+  .li-meld{min-height:1.4em;font-weight:800;text-align:center;margin-top:10px}
+  .li-meld.gut{color:#3d6b31}.li-meld.schlecht{color:#b5452f}
+  .li-reihe{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+  .li-optionen{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px;direction:rtl}
+  .li-satz{font-family:var(--fa);direction:rtl;text-align:center;font-size:1.4rem;line-height:2;background:var(--papier2);border-radius:12px;padding:12px}
+  .li-satz b{display:inline-block;min-width:70px;border-bottom:3px solid var(--lapis);color:var(--lapis)}
+  .li-ed{display:grid;gap:10px}
+  @media(min-width:760px){.li-ed.drei{grid-template-columns:1fr 1fr 1fr}}
+  .li-ed textarea{width:100%;min-height:340px;border:1px solid var(--linie);border-radius:12px;padding:10px;font:inherit;line-height:1.9;resize:vertical}
+  .li-ed textarea.fa{font-family:var(--fa);direction:rtl;text-align:right;font-size:1.05rem}
+  .li-ed textarea.de{direction:ltr}
+  .li-feld{width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--linie);font:inherit;margin:4px 0 10px}
+  .li-feld.fa{font-family:var(--fa);direction:rtl;text-align:right}
+  .li-hinweis{background:var(--lapis-hell);border-radius:12px;padding:9px 12px;font-size:.88rem}
+  .li-warn{background:#fdecea;border-radius:12px;padding:9px 12px;font-size:.88rem;color:#8a2f22}
+  .li-liste-z{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--linie)}
+  #melde-knopf{display:none!important}
+</style>
+</head>
+<body>
+<header class="kopf">
+  <div class="wrap">
+    <a href="index.html" class="medaillon" style="text-decoration:none">فا</a>
+    <div><h1 id="kopfT">🎵 Lied-Werkstatt</h1><div class="unter" id="kopfU">Persisch mit Liedern · Farsi-Lernpfad</div></div>
+    <div class="rechts" id="kopfR"></div>
+  </div>
+</header>
+<main class="wrap" style="padding-bottom:70px"><div id="app"><p class="muted" style="margin-top:30px">Lade …</p></div></main>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="assets/core.js"></script>
+<script src="assets/live-tools.js"></script>
+<script>
+(function () {
+  const F = window.FARSI, { $, $$, esc, toast } = F, LT = window.LIVE_TOOLS;
+  const qs = new URLSearchParams(location.search);
+  const LEITUNG = !!qs.get("leitung");
+  let CODE = (qs.get("code") || "").replace(/\D/g, "");
+  const app = () => $("#app");
+  const gRef = c => F.ref(`live/lied/${c}`);
+  const mischen = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const mischenAnders = (a, schlecht) => { for (let k = 0; k < 30; k++) { const m = mischen(a); if (!schlecht(m)) return m; } return a.slice(1).concat(a.slice(0, 1)); };
+  const wackel = el => { el.classList.remove("li-falsch"); void el.offsetWidth; el.classList.add("li-falsch"); };
+
+  /* ---------- Lied-Daten aus den drei Textfeldern ---------- */
+  const zeitVon = s => { const m = String(s).match(/^\s*\[(\d{1,2}):(\d{2})\]\s*/); return m ? { t: +m[1] * 60 + +m[2], rest: String(s).slice(m[0].length) } : { t: null, rest: String(s) }; };
+  function zeilenAus(o, h, d) {
+    const O = o.replace(/\r/g, "").split("\n"), Hh = h.replace(/\r/g, "").split("\n"), D = d.replace(/\r/g, "").split("\n");
+    while (O.length && !O[O.length - 1].trim()) O.pop();
+    return O.map((z, i) => { const { t, rest } = zeitVon(z); return rest.trim() ? { t, o: rest.trim(), h: (Hh[i] || "").trim(), d: (D[i] || "").trim() } : { leer: true }; });
+  }
+  function vokAus(txt) {
+    return txt.replace(/\r/g, "").split("\n").map(z => z.split(/\s*=\s*/).map(x => x.trim()).filter(Boolean)).filter(p => p.length >= 2)
+      .map(p => p.length >= 3 ? { u: p[0], h: p[1], d: p.slice(2).join(" = ") } : { u: "", h: p[0], d: p[1] });
+  }
+  const ytId = u => { const m = String(u || "").match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/); return m ? m[1] : (/^[\w-]{11}$/.test(String(u || "").trim()) ? String(u).trim() : ""); };
+  const strophen = Z => { const b = []; let cur = []; Z.forEach(z => { if (z.leer) { if (cur.length) b.push(cur); cur = []; } else cur.push(z); }); if (cur.length) b.push(cur);
+    return b.flatMap(s => { if (s.length <= 8) return [s]; const out = []; for (let i = 0; i < s.length; i += 6) out.push(s.slice(i, i + 6)); return out; }); };
+
+  /* ---------- YouTube ---------- */
+  let YT_P = null, YT_BEREIT = null;
+  function ytLaden() { if (YT_BEREIT) return YT_BEREIT; YT_BEREIT = new Promise(res => { if (window.YT && YT.Player) return res(); window.onYouTubeIframeAPIReady = res; const s = document.createElement("script"); s.src = "https://www.youtube.com/iframe_api"; document.head.appendChild(s); setTimeout(res, 6000); }); return YT_BEREIT; }
+  async function video(el, id) {
+    if (!id) { el.outerHTML = `<p class="klein muted">Kein Video hinterlegt.</p>`; return; }
+    el.innerHTML = `<div id="ytp"></div>`;
+    await ytLaden();
+    if (window.YT && YT.Player) YT_P = new YT.Player("ytp", { videoId: id, host: "https://www.youtube-nocookie.com", playerVars: { rel: 0, playsinline: 1, modestbranding: 1 } });
+    else el.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+  }
+  const springe = t => { try { if (YT_P && YT_P.seekTo) { YT_P.seekTo(t, true); YT_P.playVideo(); } } catch (e) { } };
+  let MITLAUF = null;
+  function mitlaufen(Z) {
+    clearInterval(MITLAUF);
+    if (!Z.some(z => z.t != null)) return;
+    MITLAUF = setInterval(() => { try { if (!YT_P || !YT_P.getCurrentTime) return; const t = YT_P.getCurrentTime(); let k = -1; Z.forEach((z, i) => { if (z.t != null && z.t <= t + .3) k = i; });
+      $$(".li-zeile").forEach(r => r.classList.toggle("jetzt", +r.dataset.i === k)); } catch (e) { } }, 500);
+  }
+
+  /* =====================================================================
+     TEILNEHMENDE
+     ===================================================================== */
+  let L = null, TAB = "lesen", SICHT = { o: true, h: true, d: true };
+  function startTN() {
+    if (!CODE) return zeigeCode();
+    F.initFB();
+    gRef(CODE).child("info").once("value").then(s => { L = s.val(); if (!L) return zeigeCode("Diesen Code gibt es nicht."); $("#kopfT").textContent = "🎵 " + (L.titel || "Lied"); $("#kopfU").textContent = L.kuenstler || ""; zeichneTN(); })
+      .catch(() => zeigeCode("Keine Verbindung – bitte noch einmal versuchen."));
+  }
+  function zeigeCode(m) {
+    app().innerHTML = `<div class="li-karte" style="margin-top:16px;max-width:420px"><h2 style="margin-top:0">🎵 Lied öffnen</h2><label class="klein">Code</label><input class="li-feld" id="c" inputmode="numeric" maxlength="4"><button class="btn" id="go">Öffnen</button><p class="klein" style="color:#b5452f">${m || ""}</p></div>`;
+    $("#go").onclick = () => { const c = $("#c").value.replace(/\D/g, ""); if (c.length === 4) location.href = "?code=" + c; };
+  }
+  function zeichneTN() {
+    const Z = L.zeilen || [];
+    let h = `<div class="li-video" id="vid"></div>
+      <div class="li-tabs">${[["lesen", "🎵 Mitlesen"], ["streifen", "🧩 Streifen"], ["vok", "🔤 Vokabeln"], ["luecke", "✍️ Lücken"]].map(([k, l]) => `<button data-tab="${k}" class="${TAB === k ? "an" : ""}">${l}</button>`).join("")}</div><div id="ueb"></div>`;
+    app().innerHTML = h;
+    video($("#vid"), L.yt);
+    $$("[data-tab]").forEach(b => b.onclick = () => { TAB = b.dataset.tab; $$("[data-tab]").forEach(x => x.classList.toggle("an", x === b)); uebung(); });
+    uebung();
+  }
+  function uebung() {
+    clearInterval(MITLAUF);
+    ({ lesen: tabLesen, streifen: tabStreifen, vok: tabVok, luecke: tabLuecke })[TAB]();
+  }
+  function tabLesen() {
+    const Z = L.zeilen || [], hatH = Z.some(z => z.h), hatD = Z.some(z => z.d), drei = SICHT.o && SICHT.h && SICHT.d && hatH && hatD;
+    $("#ueb").innerHTML = `<div class="li-schalter">${[["o", "Original"], ["h", "Hochpersisch"], ["d", "Deutsch"]].filter(([k]) => k === "o" || (k === "h" ? hatH : hatD)).map(([k, l]) => `<button data-s="${k}" class="${SICHT[k] ? "an" : ""}">${SICHT[k] ? "👁" : "🙈"} ${l}</button>`).join("")}</div>
+      ${Z.some(z => z.t != null) ? `<p class="klein muted" style="margin-top:0">Tippe auf eine Zeile – das Video springt dorthin.</p>` : ""}
+      <div class="li-kopfzeile ${drei ? "drei" : ""}"><span>Deutsch</span><span style="text-align:right">Hochpersisch</span><span style="text-align:right">Original</span></div>
+      <div>${Z.map((z, i) => z.leer ? `<div class="li-luecke"></div>` : `<div class="li-zeile ${drei ? "drei" : ""} ${z.t != null ? "zeit" : ""}" data-i="${i}">
+        ${SICHT.o ? `<div class="li-o">${esc(z.o)}</div>` : ""}${SICHT.h && z.h ? `<div class="li-h">${esc(z.h)}</div>` : ""}${SICHT.d && z.d ? `<div class="li-d">${esc(z.d)}</div>` : ""}
+        ${z.t != null && !drei ? `<div class="li-t">▶ ${Math.floor(z.t / 60)}:${String(z.t % 60).padStart(2, "0")}</div>` : ""}</div>`).join("")}</div>`;
+    $$("[data-s]").forEach(b => b.onclick = () => { SICHT[b.dataset.s] = !SICHT[b.dataset.s]; if (!SICHT.o && !SICHT.h && !SICHT.d) SICHT.o = true; tabLesen(); });
+    $$(".li-zeile.zeit").forEach(r => r.onclick = () => springe(Z[+r.dataset.i].t));
+    mitlaufen(Z);
+  }
+  /* Streifen in die richtige Reihenfolge bringen – beim Hören */
+  let ST_I = 0;
+  function tabStreifen() {
+    const B = strophen(L.zeilen || []);
+    if (!B.length) { $("#ueb").innerHTML = `<p class="muted">Noch keine Zeilen.</p>`; return; }
+    ST_I = Math.min(ST_I, B.length - 1);
+    const S = B[ST_I], n = S.length, m = mischenAnders(S.map((z, i) => i), x => x.every((v, k) => v === k));
+    $("#ueb").innerHTML = `<div class="li-karte"><div style="display:flex;justify-content:space-between;align-items:center"><b>Teil ${ST_I + 1} von ${B.length}</b><span class="klein muted">${n} Zeilen</span></div>
+      <p class="klein" style="margin:6px 0 10px">Spiel das Lied ab und tippe die Zeilen in der Reihenfolge an, in der du sie hörst.</p>
+      <div class="li-fertig" id="fertig"></div><div class="li-stapel">${m.map(i => `<button class="li-k fa" data-z="${i}">${esc(S[i].o)}</button>`).join("")}</div>
+      <div class="li-meld" id="meld"></div><div class="li-reihe">${ST_I > 0 ? `<button class="btn zwei" id="zur">← Teil ${ST_I}</button>` : ""}<button class="btn zwei" id="neu">🔀 neu mischen</button>${ST_I < B.length - 1 ? `<button class="btn" id="vor">Teil ${ST_I + 2} →</button>` : ""}</div></div>`;
+    let k = 0, fehler = 0;
+    $$("[data-z]").forEach(b => b.onclick = () => {
+      const i = +b.dataset.z;
+      if (i === k || S[i].o === S[k].o) { b.classList.add("weg"); $("#fertig").insertAdjacentHTML("beforeend", `<div class="li-k fa">${esc(S[k].o)}</div>`); k++; F.ton && F.ton("ok");
+        if (k === n) { const m = $("#meld"); m.className = "li-meld gut"; m.textContent = fehler === 0 ? "✨ Perfekt – alles in der richtigen Reihenfolge!" : `✓ Geschafft – ${fehler} ${fehler === 1 ? "Fehler" : "Fehler"}`; } }
+      else { fehler++; wackel(b); F.ton && F.ton("nein"); }
+    });
+    if ($("#zur")) $("#zur").onclick = () => { ST_I--; tabStreifen(); };
+    if ($("#vor")) $("#vor").onclick = () => { ST_I++; tabStreifen(); };
+    $("#neu").onclick = tabStreifen;
+  }
+  /* Vokabeln: Umgangssprache ↔ Hochpersisch und Persisch ↔ Deutsch */
+  let VOK_MODUS = null;
+  function tabVok() {
+    const V = L.vok || [], hatU = V.filter(v => v.u && v.u !== v.h).length >= 2;
+    if (V.length < 2) { $("#ueb").innerHTML = `<p class="muted">Für dieses Lied sind noch keine Vokabeln eingetragen.</p>`; return; }
+    if (!VOK_MODUS) VOK_MODUS = hatU ? "uh" : "fd";
+    const pool = VOK_MODUS === "uh" ? V.filter(v => v.u && v.u !== v.h).map(v => [v.u, v.h]) : V.map(v => [v.u || v.h, v.d]);
+    const runde = mischen(pool).slice(0, 6), L1 = mischen(runde.map((_, i) => i)), R1 = mischenAnders(runde.map((_, i) => i), x => x.some((v, k) => v === L1[k]));
+    const rechtsDe = VOK_MODUS === "fd";
+    $("#ueb").innerHTML = `<div class="li-karte">${hatU ? `<div class="li-schalter" style="margin-top:0"><button data-m="uh" class="${VOK_MODUS === "uh" ? "an" : ""}">Umgangssprache ↔ Hochpersisch</button><button data-m="fd" class="${VOK_MODUS === "fd" ? "an" : ""}">Persisch ↔ Deutsch</button></div>` : ""}
+      <p class="klein" style="margin:4px 0 10px">Finde die Paare: tippe links ein Wort an und dann rechts das passende.</p>
+      <div class="li-paare" dir="ltr"><div class="li-sp">${L1.map(i => `<button class="li-k fa" data-l="${i}">${esc(runde[i][0])}</button>`).join("")}</div>
+      <div class="li-sp">${R1.map(i => `<button class="li-k ${rechtsDe ? "de" : "fa"}" data-r="${i}">${esc(runde[i][1])}</button>`).join("")}</div></div>
+      <div class="li-meld" id="meld"></div><div class="li-reihe"><button class="btn zwei" id="noch">🔀 neue Runde</button></div></div>`;
+    $$("[data-m]").forEach(b => b.onclick = () => { VOK_MODUS = b.dataset.m; tabVok(); });
+    $("#noch").onclick = tabVok;
+    let sel = null, ok = 0, fehler = 0;
+    $$("[data-l]").forEach(b => b.onclick = () => { if (b.classList.contains("ok")) return; $$("[data-l]").forEach(x => x.classList.remove("sel")); b.classList.add("sel"); sel = +b.dataset.l; });
+    $$("[data-r]").forEach(b => b.onclick = () => {
+      if (b.classList.contains("ok")) return; if (sel == null) { wackel(b); return; }
+      if (+b.dataset.r === sel) { $(`[data-l="${sel}"]`).classList.replace("sel", "ok"); b.classList.add("ok"); sel = null; ok++; F.ton && F.ton("ok");
+        if (ok === runde.length) { const m = $("#meld"); m.className = "li-meld gut"; m.textContent = fehler ? `✓ Geschafft – ${fehler} Fehler` : "✨ Perfekt!"; } }
+      else { fehler++; wackel(b); F.ton && F.ton("nein"); }
+    });
+  }
+  /* Lücken: ein Wort der Zeile fehlt – beim Hören ergänzen */
+  function tabLuecke() {
+    const Z = (L.zeilen || []).filter(z => !z.leer), alle = [...new Set(Z.flatMap(z => z.o.split(/\s+/)).map(w => w.replace(/[،.؟!«»:]/g, "")).filter(w => w.length >= 2))];
+    const kand = Z.filter(z => z.o.split(/\s+/).filter(w => w.replace(/[،.؟!«»:]/g, "").length >= 2).length >= 2);
+    if (!kand.length || alle.length < 3) { $("#ueb").innerHTML = `<p class="muted">Dafür braucht das Lied mehr Zeilen.</p>`; return; }
+    const z = kand[Math.floor(Math.random() * kand.length)], w = z.o.split(/\s+/), kand2 = w.map((x, i) => [x.replace(/[،.؟!«»:]/g, ""), i]).filter(([x]) => x.length >= 2);
+    const [richtig, pos] = kand2[Math.floor(Math.random() * kand2.length)];
+    const falsch = mischen(alle.filter(x => x !== richtig)).slice(0, 2), opts = mischen([richtig, ...falsch]);
+    $("#ueb").innerHTML = `<div class="li-karte"><p class="klein" style="margin:0 0 10px">Hör die Zeile im Lied und tippe das fehlende Wort an.</p>
+      <div class="li-satz">${w.map((x, i) => i === pos ? `<b>&nbsp;…&nbsp;</b>` : esc(x)).join(" ")}</div>${z.d ? `<p class="klein muted li-de" style="margin-top:6px">🇩🇪 ${esc(z.d)}</p>` : ""}
+      <div class="li-optionen">${opts.map(o => `<button class="li-k fa" data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div><div class="li-meld" id="meld"></div>
+      <div class="li-reihe">${z.t != null ? `<button class="btn zwei" id="hin">▶ zur Stelle springen</button>` : ""}<button class="btn" id="weiter">Nächste Zeile ➜</button></div></div>`;
+    if ($("#hin")) $("#hin").onclick = () => springe(z.t);
+    $("#weiter").onclick = tabLuecke;
+    let fertig = false;
+    $$("[data-o]").forEach(b => b.onclick = () => { if (fertig) return;
+      if (b.dataset.o === richtig) { fertig = true; b.classList.add("ok"); $(".li-satz b").textContent = richtig; const m = $("#meld"); m.className = "li-meld gut"; m.textContent = "✓ Richtig!"; F.ton && F.ton("ok"); }
+      else { wackel(b); F.ton && F.ton("nein"); const m = $("#meld"); m.className = "li-meld schlecht"; m.textContent = "Noch einmal hören …"; } });
+  }
+
+  /* =====================================================================
+     LEITUNG
+     ===================================================================== */
+  function startLeitung() {
+    $("#kopfT").textContent = "🎵 Lied-Werkstatt – Leitung";
+    F.initFB();
+    firebase.auth().onAuthStateChanged(async u => {
+      if (!u) { app().innerHTML = `<div class="li-karte"><h2 style="margin-top:0">Nur für Lehrkräfte</h2><p>Bitte zuerst in der <a href="konsole.html">Konsole</a> anmelden.</p></div>`; return; }
+      if (CODE) return editor();
+      app().innerHTML = `<div class="li-karte"><h2 style="margin-top:0">📋 Meine Lieder</h2><div id="liste"><p class="klein muted">Lade …</p></div>
+        <div class="btnreihe" style="margin-top:12px"><button class="btn" id="neu">➕ Neues Lied anlegen</button></div></div>
+        <div class="li-karte"><h3 style="margin-top:0">So funktioniert's</h3><ol style="padding-left:20px;margin:0">
+        <li>Neues Lied anlegen → Titel, Interpret:in und YouTube-Link eintragen.</li>
+        <li>Den Liedtext Zeile für Zeile einfügen, daneben deine Hochpersisch-Fassung und die deutsche Übersetzung – <b>gleiche Zeile = gleiche Zeile</b>. Leerzeile = neue Strophe.</li>
+        <li>Optional: Zeitmarke vor eine Zeile setzen, z. B. <code>[0:35]</code> – dann springt das Video beim Antippen dorthin und die Zeile leuchtet beim Abspielen mit.</li>
+        <li>Vokabeln: eine pro Zeile, <code>umgangssprachlich = hochpersisch = deutsch</code> (oder nur <code>persisch = deutsch</code>).</li>
+        <li>Speichern – die Gruppe öffnet das Lied mit dem Code. Daraus entstehen automatisch: Mitlesen, Streifen ordnen, Vokabelpaare und Lücken.</li></ol></div>`;
+      $("#neu").onclick = async () => { $("#neu").disabled = true; try { const c = await LT.neueRunde(gRef, { erstellt: Date.now(), phase: "spiel", info: { titel: "Neues Lied", kuenstler: "", yt: "", zeilen: [], vok: [] } }); location.href = "?leitung=1&code=" + c; } catch (e) { $("#neu").disabled = false; toast("Das hat nicht geklappt."); } };
+      try {
+        const alle = (await F.mitTimeout(F.ref("live/lied").orderByChild("erstellt").limitToLast(50).once("value"), 10000)).val() || {};
+        const e = Object.entries(alle).filter(([, g]) => g && g.info).sort((a, b) => (b[1].erstellt || 0) - (a[1].erstellt || 0));
+        $("#liste").innerHTML = e.length ? e.map(([c, g]) => `<div class="li-liste-z"><b style="letter-spacing:.1em">${c}</b><span>${esc(g.info.titel || "")} <span class="klein muted">${esc(g.info.kuenstler || "")} · ${(g.info.zeilen || []).filter(z => !z.leer).length} Zeilen</span></span><a class="btn zwei klein" href="?leitung=1&code=${c}" style="text-decoration:none">Bearbeiten</a></div>`).join("") : `<p class="klein muted">Noch keine Lieder.</p>`;
+      } catch (err) { $("#liste").innerHTML = `<p class="klein muted">Liste konnte nicht geladen werden.</p>`; }
+    });
+  }
+  async function editor() {
+    const info = (await gRef(CODE).child("info").once("value")).val() || {};
+    const Z = info.zeilen || [], tz = z => z.t != null ? `[${Math.floor(z.t / 60)}:${String(z.t % 60).padStart(2, "0")}] ` : "";
+    const url = location.origin + location.pathname + "?code=" + CODE;
+    app().innerHTML = `<div class="li-karte" style="display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center"><div><div class="klein muted">Code für die Gruppe</div><div style="font-size:2.2rem;font-weight:800;letter-spacing:.12em">${CODE}</div><div class="klein" style="word-break:break-all">${esc(url)}</div>
+      <div class="btnreihe" style="margin-top:8px"><button class="btn zwei klein" id="kopie">📋 Link kopieren</button><a class="btn zwei klein" href="${url}" target="_blank" style="text-decoration:none">👀 Ansicht der Gruppe</a><a class="btn zwei klein" href="?leitung=1" style="text-decoration:none">← alle Lieder</a></div></div><div id="qr"></div></div>
+      <div class="li-karte"><div class="li-ed drei" style="grid-template-columns:1fr 1fr 1fr">
+        <div><label class="klein">Titel</label><input class="li-feld" id="titel" value="${esc(info.titel || "")}"></div>
+        <div><label class="klein">Interpret:in</label><input class="li-feld" id="kuenstler" value="${esc(info.kuenstler || "")}"></div>
+        <div><label class="klein">YouTube-Link</label><input class="li-feld" id="yt" dir="ltr" value="${esc(info.yt ? "https://youtu.be/" + info.yt : "")}" placeholder="https://www.youtube.com/watch?v=…"></div></div>
+      <div class="li-hinweis">Eine Zeile links = dieselbe Zeile in den anderen Feldern. Leerzeile = neue Strophe. Zeitmarke optional am Zeilenanfang im Original: <code>[0:35]</code>.</div>
+      <div class="li-ed drei" style="margin-top:10px">
+        <div><label class="klein">Original (wie gesungen)</label><textarea class="fa" id="to" dir="rtl" spellcheck="false">${esc(Z.map(z => z.leer ? "" : tz(z) + z.o).join("\n"))}</textarea></div>
+        <div><label class="klein">Hochpersisch</label><textarea class="fa" id="th" dir="rtl" spellcheck="false">${esc(Z.map(z => z.leer ? "" : z.h || "").join("\n"))}</textarea></div>
+        <div><label class="klein">Deutsch</label><textarea class="de" id="td" dir="ltr">${esc(Z.map(z => z.leer ? "" : z.d || "").join("\n"))}</textarea></div></div>
+      <div id="pruef" style="margin-top:8px"></div>
+      <label class="klein" style="display:block;margin-top:12px">Vokabeln – eine pro Zeile: <span dir="ltr">umgangssprachlich = hochpersisch = deutsch</span> (oder <span dir="ltr">persisch = deutsch</span>)</label>
+      <textarea class="li-feld fa" id="tv" dir="rtl" style="min-height:160px;line-height:1.9" spellcheck="false">${esc((info.vok || []).map(v => [v.u, v.h, v.d].filter(Boolean).join(" = ")).join("\n"))}</textarea>
+      <div class="btnreihe"><button class="btn" id="speichern">💾 Speichern</button><button class="btn zwei" id="loeschen">🗑 Lied löschen</button></div>
+      <p class="klein muted">Liedtexte bitte nur für die eigene Gruppe verwenden und den Link nicht öffentlich teilen.</p></div>`;
+    try { new QRCode($("#qr"), { text: url, width: 110, height: 110 }); } catch (e) { }
+    $("#kopie").onclick = () => (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(() => toast("📋 Kopiert!")).catch(() => prompt("Bitte kopieren:", url));
+    const pruefe = () => {
+      const n = t => t.replace(/\r/g, "").split("\n").length, o = $("#to").value, h = $("#th").value, d = $("#td").value;
+      const no = n(o.replace(/\s+$/, "")), nh = h.trim() ? n(h.replace(/\s+$/, "")) : 0, nd = d.trim() ? n(d.replace(/\s+$/, "")) : 0;
+      const warn = [nh && nh !== no ? `Hochpersisch hat ${nh} Zeilen, das Original ${no}.` : "", nd && nd !== no ? `Deutsch hat ${nd} Zeilen, das Original ${no}.` : ""].filter(Boolean);
+      $("#pruef").innerHTML = warn.length ? `<div class="li-warn">⚠️ ${warn.join(" ")} Leerzeilen zählen mit.</div>` : no > 1 ? `<div class="klein muted">✓ ${no} Zeilen, alle drei Spalten passen zusammen.</div>` : "";
+    };
+    ["#to", "#th", "#td"].forEach(s => $(s).addEventListener("input", pruefe)); pruefe();
+    $("#speichern").onclick = async () => {
+      const yt = ytId($("#yt").value); if ($("#yt").value.trim() && !yt) return toast("Der YouTube-Link wurde nicht erkannt.");
+      const neu = { titel: $("#titel").value.trim() || "Lied", kuenstler: $("#kuenstler").value.trim(), yt, zeilen: zeilenAus($("#to").value, $("#th").value, $("#td").value), vok: vokAus($("#tv").value), geaendert: Date.now() };
+      try { await gRef(CODE).child("info").set(neu); toast("💾 Gespeichert – " + neu.zeilen.filter(z => !z.leer).length + " Zeilen, " + neu.vok.length + " Vokabeln"); } catch (e) { toast("Speichern hat nicht geklappt."); }
+    };
+    $("#loeschen").onclick = async () => { if (!confirm("Dieses Lied wirklich löschen? Der Code funktioniert danach nicht mehr.")) return; await gRef(CODE).remove(); location.href = "?leitung=1"; };
+  }
+
+  /* ---------- Start ---------- */
+  window.LIED = { zeilenAus, vokAus, ytId, strophen };
+  LEITUNG ? startLeitung() : startTN();
+})();
+</script>
+</body>
+</html>

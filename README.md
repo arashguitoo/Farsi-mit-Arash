@@ -377,6 +377,15 @@ Gruppenchat im WhatsApp-Stil für 2–8 Personen (oder allein). Wer dran ist, be
 - Firebase: `live/chat/{code}` (keine Regeländerung nötig).
 
 
+## 🎵 Lied-Werkstatt (lied.html)
+
+Infrastruktur für Lieder im Unterricht – jedes Lied wird von der Lehrkraft selbst eingetragen.
+
+- **Leitung:** `lied.html?leitung=1` → „Neues Lied“ → Titel, Interpret:in, YouTube-Link; drei Textfelder Original · Hochpersisch · Deutsch (Zeile = Zeile, Leerzeile = neue Strophe, optional `[m:ss]` am Zeilenanfang im Original); Vokabeln je Zeile `umgangssprachlich = hochpersisch = deutsch` oder `persisch = deutsch`. Zeilenzahl wird geprüft.
+- **TN:** `lied.html?code=XXXX` – Video (YouTube, ohne Cookies) + Mitlesen (Spalten ein-/ausblendbar, mit Zeitmarken: Zeile antippen springt, aktuelle Zeile leuchtet), 🧩 Streifen ordnen (je Strophe, nie in Lösungsreihenfolge gemischt), 🔤 Vokabelpaare, ✍️ Lücken.
+- **Daten:** `live/lied/{code}/info` = `{titel, kuenstler, yt, zeilen:[{t,o,h,d}|{leer}], vok:[{u,h,d}]}`.
+- Liedtexte nur für die eigene Gruppe verwenden, Link nicht öffentlich teilen.
+
 ## 🌙 Winter-Challenge Persisch I (winter.html)
 
 Türchen-Kalender vom 18.12.2026 bis 06.01.2027 zur Wiederholung von Lektion 1–11 (Persisch I), individuell mit Rangliste.
