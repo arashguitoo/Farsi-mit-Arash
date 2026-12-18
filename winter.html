@@ -509,14 +509,16 @@
 
   /* ---------- Start ---------- */
   window.WI = { get DATA() { return DATA; }, get S() { return S; }, faktor };
-  F.ladeJSON("assets/winter/winter-2026.json").then(d => {
+  // bei kurzen Server-Störungen (z. B. 503) bis zu dreimal neu versuchen
+  const ladeMitWiederholung = async (url, n = 4) => { for (let i = 1; ; i++) { try { return await F.ladeJSON(url + (i > 1 ? "?v=" + Date.now() : "")); } catch (e) { if (i >= n) throw e; await new Promise(r => setTimeout(r, 1200 * i)); } } };
+  ladeMitWiederholung("assets/winter/winter-2026.json").then(d => {
     DATA = d;
     if (LEITUNG) return startLeitung();
     if (PROBE) { ME = { id: "probe", name: "Vorschau" }; S.spieler = {}; $("#kopfU").textContent = "Vorschau · alle Türchen offen · nichts wird gespeichert"; return zeichne(); }
     if (!F.initFB()) return zeichneStart("Keine Verbindung.");
     const n = lsGet("farsi_wi_name", "");
     if (CODE && n) beitreten(CODE, n); else zeichneStart();
-  }).catch(e => { app().innerHTML = `<div class="wi-karte" style="margin-top:20px">Konnte die Challenge nicht laden.<br><span class="klein muted">${esc(e.message || e)}</span></div>`; });
+  }).catch(e => { app().innerHTML = `<div class="wi-karte" style="margin-top:20px">Konnte die Challenge nicht laden – bitte gleich noch einmal versuchen.<br><span class="klein muted">${esc(e.message || e)}</span><div class="wi-knoepfe" style="justify-content:flex-start"><button class="wi-btn" onclick="location.reload()">🔄 Neu laden</button></div></div>`; });
 })();
 </script>
 </body>
